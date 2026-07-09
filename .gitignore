@@ -1,0 +1,27 @@
+# Build output
+/build/
+build/
+*.uf2
+*.elf
+*.bin
+*.hex
+*.map
+*.dis
+*.o
+*.a
+
+# SDK import file (copied in per-machine from $PICO_SDK_PATH)
+pico_sdk_import.cmake
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Editor / OS
+.vscode/
+.cache/
+*.swp
+.DS_Store
