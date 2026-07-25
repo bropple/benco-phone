@@ -19,3 +19,4 @@ void  ringer_task(void);                 // drives cadence + safety timeout
 
 // Low-level (exposed for test/CLI): not normally called directly.
 void  ringer_hv_enable(bool en);
+bool  ringer_hv_enabled(void);           // last commanded HV_EN state (for STATUS)

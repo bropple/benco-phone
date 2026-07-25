@@ -5,9 +5,12 @@
 // runtime polarity / which pad a wire lands on.
 #pragma once
 
-// ---- Rotary dial (J5, contacts pull to GND, on-board pull-ups R8/R9) --------
-#define PIN_DIAL_PULSE     0   // GPIO0  : impulse contact  (active-low, opens N times/digit)
-#define PIN_DIAL_OFFNORM   1   // GPIO1  : off-normal contact (active-low while dialing)
+// ---- Rotary dial (J5, on-board pull-ups R8/R9) ------------------------------
+// Bench-confirmed polarity (differs per contact — see the flags at the bottom):
+//   PULSE   idles HIGH, each impulse pulls it LOW  -> active-low  (N dips/digit)
+//   OFFNORM idles LOW,  operating the dial drives it HIGH -> active-high
+#define PIN_DIAL_PULSE     0   // GPIO0  : impulse contact  (active-low)
+#define PIN_DIAL_OFFNORM   1   // GPIO1  : off-normal contact (active-high while dialing)
 
 // ---- Hook switch (optical interrupter -> U7 buffer -> 3V3 logic) ------------
 #define PIN_HOOK_SW        2   // GPIO2  : 3V3 logic from SN74LVC1G34 buffer
@@ -31,5 +34,7 @@
 
 // ---- Runtime polarity knobs (set after first bench session) -----------------
 #define HOOK_OFFHOOK_ACTIVE_HIGH   1   // (?) 1: GPIO2 high == handset lifted (off-hook)
-#define DIAL_CONTACTS_ACTIVE_LOW   1   // contacts close to GND -> read 0 == "closed/made"
+// Dial contacts have OPPOSITE rest states on this hardware (bench-confirmed):
+#define DIAL_PULSE_ACTIVE_LOW      1   // pulse idles HIGH; a pulse pulls GPIO0 LOW
+#define DIAL_OFFNORM_ACTIVE_HIGH   1   // off-normal idles LOW; dialing drives GPIO1 HIGH
 #define STATUS_LED_PRESENT         1   // set 0 if LED1 isn't on a GPIO

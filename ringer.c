@@ -114,7 +114,9 @@ void ringer_set_volume_pct(int pct) {
     rebuild_table();                              // safe: not in the audio hot path
 }
 
-void ringer_hv_enable(bool en) { gpio_put(PIN_HV_EN, en ? 1 : 0); }
+static bool s_hv_on = false;             // mirrors the HV_EN line for STATUS/readback
+void ringer_hv_enable(bool en) { gpio_put(PIN_HV_EN, en ? 1 : 0); s_hv_on = en; }
+bool ringer_hv_enabled(void)   { return s_hv_on; }
 
 void ringer_start(void) {
     if (s_state != RS_IDLE) return;

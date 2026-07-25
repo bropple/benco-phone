@@ -14,6 +14,7 @@
 #include "dial.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 // ---------------------------------------------------------------------------
@@ -101,8 +102,10 @@ static void cdc_print(const char *s) {
 }
 
 static void handle_command(char *line) {
-    // upper-case the verb
-    for (char *p = line; *p && *p != ' '; ++p)
+    // upper-case the WHOLE line, not just the verb: multi-word commands (HV ON/OFF)
+    // carry their keyword after the space, so a verb-only pass left "hv on" as
+    // "HV on" and it never matched. No command has a case-sensitive argument.
+    for (char *p = line; *p; ++p)
         if (*p >= 'a' && *p <= 'z') *p -= 32;
 
     if      (strncmp(line, "RING", 4) == 0)  { ringer_start(); cdc_print("ACK RING\r\n"); }
@@ -116,12 +119,13 @@ static void handle_command(char *line) {
     else if (strncmp(line, "HV OFF",6) == 0) { ringer_hv_enable(false); cdc_print("ACK HV=OFF\r\n"); }
     else if (strncmp(line, "STATUS",6) == 0) {
         char b[80];
-        snprintf(b, sizeof b, "ringing=%d offhook=%d dialing=%d\r\n",
-                 ringer_is_active(), hook_state, dial_in_progress());
+        snprintf(b, sizeof b, "ringing=%d hv=%d offhook=%d dialing=%d\r\n",
+                 ringer_is_active(), ringer_hv_enabled(), hook_state, dial_in_progress());
         cdc_print(b);
     }
+    else if (strncmp(line, "DPIN", 4) == 0) { dial_selftest(); }   // bring-up: probe dial pins
     else if (strncmp(line, "HELP", 4) == 0 || line[0] == '?') {
-        cdc_print("cmds: RING | STOP | VOL <0-100> | HV ON|OFF | STATUS\r\n");
+        cdc_print("cmds: RING | STOP | VOL <0-100> | HV ON|OFF | STATUS | DPIN\r\n");
     }
     else if (line[0]) cdc_print("ERR unknown (try HELP)\r\n");
 }
