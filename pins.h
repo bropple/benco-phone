@@ -20,16 +20,18 @@
 #define PIN_STATUS_LED     3   // GPIO3  : (?) best guess — confirm which GPIO LED1 ties to.
                                //          If LED1 is a hard-wired power indicator, ignore this.
 
-// ---- Bell ringer SPWM (through Si8640 isolator to the HV H-bridge) ----------
-// GPIO4 = PWM slice 2 chan A, GPIO5 = PWM slice 2 chan B  -> same slice = phase-locked.
-#define PIN_PWM_A          4   // GPIO4  : PWM2A -> IR2104(U20) IN, leg A
-#define PIN_PWM_B          5   // GPIO5  : PWM2B -> IR2104(U21) IN, leg B
+// ---- Bell ringer drive (through Si8640 isolator to the HV H-bridge) ---------
+// Driven as plain SIO outputs: 20 Hz diagonal alternation, one line per leg.
+// (Names kept as PWM_A/PWM_B to match the schematic nets and the old SPWM build.)
+#define PIN_PWM_A          4   // GPIO4  : -> IR2104(U20) IN, leg A
+#define PIN_PWM_B          5   // GPIO5  : -> IR2104(U21) IN, leg B
 #define PIN_HV_EN          6   // GPIO6  : -> isolator -> HV boost enable (Q10/Q11)
 
-// ---- I2S audio (PIO + DMA, wired next session) -----------------------------
-#define PIN_I2S_BCLK      10   // GPIO10
+// ---- I2S audio -------------------------------------------------------------
+// BCLK/LRCLK must stay consecutive: the mic PIO program side-sets them as a pair.
+#define PIN_I2S_BCLK      10   // GPIO10 : mic + (future) earpiece bit clock
 #define PIN_I2S_LRCLK     11   // GPIO11 (must be BCLK+1 for the standard I2S PIO program)
-#define PIN_I2S_DOUT      12   // GPIO12 : -> earpiece amp (MAX98357 DIN)
+#define PIN_I2S_DOUT      12   // GPIO12 : -> earpiece amp (MAX98357 DIN)  [not yet driven]
 #define PIN_I2S_DIN       13   // GPIO13 : <- mic (ICS-43434 SD)
 
 // ---- Runtime polarity knobs (set after first bench session) -----------------
@@ -38,3 +40,5 @@
 #define DIAL_PULSE_ACTIVE_LOW      1   // pulse idles HIGH; a pulse pulls GPIO0 LOW
 #define DIAL_OFFNORM_ACTIVE_HIGH   1   // off-normal idles LOW; dialing drives GPIO1 HIGH
 #define STATUS_LED_PRESENT         1   // set 0 if LED1 isn't on a GPIO
+// ICS-43434 L/R strap: tied to GND = mic talks in the LEFT slot, tied to VDD = right.
+#define MIC_ON_LEFT_CHANNEL        1   // (?) flip if `MIC` reads dead silence

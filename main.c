@@ -1,17 +1,23 @@
 // main.c — BENCO USB Rotary Phone, body-board firmware (Rev dash).
 //
-// This build covers the two pieces we set out to nail down:
-//   * SPWM bell ringer  (100 kHz carrier, 20 Hz, software volume, safe HV sequencing)
-//   * USB HID            (rotary dial -> keypad digits, hook -> telephony + ring cancel)
-//   * CDC command line   (RING / STOP / VOL / HV / STATUS) to drive + test the ringer
+// Subsystems in this build:
+//   * Square-wave bell ringer (20 Hz diagonal alternation, safe HV sequencing)
+//   * USB HID                 (rotary dial -> keypad digits, hook -> telephony + ring cancel)
+//   * CDC command line        (RING / STOP / VOL / HV / STATUS / MIC / BOOTSEL)
+//   * UAC2 microphone         (ICS-43434 -> isochronous IN; see usb_audio.c)
 //
-// Deferred to next session: UAC1 audio (I2S in/out) + sidetone/bandlimit DSP.
+// Still to come: earpiece output on GPIO12 (MAX98357A) + sidetone/bandlimit DSP.
 
 #include "pico/stdlib.h"
+#include "pico/bootrom.h"
 #include "tusb.h"
 #include "pins.h"
 #include "ringer.h"
 #include "dial.h"
+#include "mic.h"
+#include "usb_audio.h"
+#include "trace.h"
+#include "hardware/watchdog.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -96,9 +102,22 @@ static bool poll_hook_edge(bool *now_offhook) {  // returns true on a debounced 
 // ---------------------------------------------------------------------------
 // CDC command line
 // ---------------------------------------------------------------------------
+// Write the whole string, draining the TX FIFO as needed. tud_cdc_write() only
+// accepts what fits in CFG_TUD_CDC_TX_BUFSIZE (256 B) and silently discards the
+// rest, so multi-line output (MICRAW) has to pump tud_task() between chunks.
+// Bounded by a deadline: a host that isn't reading must not wedge the main loop.
 static void cdc_print(const char *s) {
-    tud_cdc_write(s, strlen(s));
-    tud_cdc_write_flush();
+    size_t len = strlen(s), sent = 0;
+    absolute_time_t deadline = make_timeout_time_ms(200);
+    while (sent < len) {
+        sent += tud_cdc_write(s + sent, (uint32_t)(len - sent));
+        tud_cdc_write_flush();
+        if (sent < len) {
+            if (!tud_cdc_connected()) break;
+            if (absolute_time_diff_us(get_absolute_time(), deadline) <= 0) break;
+            tud_task();                      // let the stack ship a packet, then continue
+        }
+    }
 }
 
 static void handle_command(char *line) {
@@ -119,13 +138,122 @@ static void handle_command(char *line) {
     else if (strncmp(line, "HV OFF",6) == 0) { ringer_hv_enable(false); cdc_print("ACK HV=OFF\r\n"); }
     else if (strncmp(line, "STATUS",6) == 0) {
         char b[80];
-        snprintf(b, sizeof b, "ringing=%d hv=%d offhook=%d dialing=%d\r\n",
-                 ringer_is_active(), ringer_hv_enabled(), hook_state, dial_in_progress());
+        snprintf(b, sizeof b,
+                 "ringing=%d hv=%d offhook=%d dialing=%d audio=%d mute=%d gain=%d\r\n",
+                 ringer_is_active(), ringer_hv_enabled(), hook_state, dial_in_progress(),
+                 usb_audio_streaming(), usb_audio_muted(), usb_audio_gain());
         cdc_print(b);
+    }
+    else if (strncmp(line, "DECLICK ON", 10) == 0)  { mic_set_declick(true);  cdc_print("ACK DECLICK=ON\r\n"); }
+    else if (strncmp(line, "DECLICK OFF",11) == 0)  { mic_set_declick(false); cdc_print("ACK DECLICK=OFF (raw error rate visible in MIC clicks=)\r\n"); }
+    else if (strncmp(line, "BAND OFF", 8) == 0)  { usb_audio_set_band(BAND_OFF);   cdc_print("ACK BAND=off (raw full band, DC block only)\r\n"); }
+    else if (strncmp(line, "BAND WIDE", 9) == 0) { usb_audio_set_band(BAND_WIDE);  cdc_print("ACK BAND=wide (80 Hz - 8 kHz)\r\n"); }
+    else if (strncmp(line, "BAND PHONE",10)== 0 ||
+             strncmp(line, "BAND ON", 7) == 0)   { usb_audio_set_band(BAND_PHONE); cdc_print("ACK BAND=phone (300 - 3400 Hz)\r\n"); }
+    else if (strncmp(line, "TRACE", 5) == 0 && strstr(line, "CLEAR")) {
+        // Escape hatch: forget the recorded hang and come back in normal mode.
+        trace_mark_clean();
+        cdc_print("ACK TRACE cleared - rebooting into normal mode\r\n");
+        ringer_stop();
+        absolute_time_t t = make_timeout_time_ms(50);
+        while (absolute_time_diff_us(get_absolute_time(), t) > 0) tud_task();
+        watchdog_reboot(0, 0, 0);
+        // never returns
+    }
+    else if (strncmp(line, "TRACE", 5) == 0) {
+        char b[128];
+        if (g_last_trace < 0) {
+            snprintf(b, sizeof b, "TRACE clean boot (no watchdog reset since power-on)\r\n");
+        } else {
+            snprintf(b, sizeof b, "TRACE last breadcrumb before hang: 0x%02x = %s\r\n",
+                     (unsigned)g_last_trace, trace_name(g_last_trace));
+        }
+        cdc_print(b);
+        snprintf(b, sizeof b,
+                 "      safe mode (audio hidden) = %d, hangs = %u, sdk wd-reboot flag = %d\r\n",
+                 g_usb_safe_mode, (unsigned)g_trace.hangs, g_last_wd_reboot);
+        cdc_print(b);
+        const char *pm = trace_panic_msg();
+        if (pm) {
+            snprintf(b, sizeof b, "      SDK panic() fired: \"%.90s\"\r\n", pm);
+            cdc_print(b);
+        } else if (g_last_trace >= 0) {
+            cdc_print("      no panic() -- it looped/deadlocked rather than asserting\r\n");
+        }
+    }
+    else if (strncmp(line, "MICGAIN", 7) == 0) { // must precede the "MIC" test
+        int g = atoi(line + 7);
+        if (g) usb_audio_set_gain(g);
+        char b[64];
+        snprintf(b, sizeof b, "ACK MICGAIN=%d (x%d, range %d-%d)\r\n",
+                 usb_audio_gain(), usb_audio_gain(),
+                 USB_AUDIO_GAIN_MIN, USB_AUDIO_GAIN_MAX);
+        cdc_print(b);
+    }
+    else if (strncmp(line, "MICRAW", 6) == 0) {   // must precede the "MIC" test
+        uint32_t raw[MIC_RAW_SNAP];
+        size_t n = mic_raw_snapshot(raw, MIC_RAW_SNAP);
+        char b[96];
+        cdc_print("MICRAW undecoded slot words (L R per frame):\r\n");
+        for (size_t i = 0; i + 1 < n; i += 2) {
+            snprintf(b, sizeof b, "  %02u  L=%08lx  R=%08lx\r\n",
+                     (unsigned)(i / 2), (unsigned long)raw[i], (unsigned long)raw[i + 1]);
+            cdc_print(b);
+        }
+        // Per-bit 1-density over the mic's slot, one hex digit per bit, MSB first.
+        // '0' = bit never set, 'f' = always set, mid values = toggling.
+        uint16_t h[32];
+        mic_bit_histogram(h);
+        char line2[40];
+        for (int bit = 31, k = 0; bit >= 0; bit--, k++)
+            line2[k] = "0123456789abcdef"[(h[bit] * 15u) / MIC_BLOCK_FRAMES];
+        line2[32] = 0;
+        snprintf(b, sizeof b, "  bits(MSB..LSB): %s\r\n", line2);
+        cdc_print(b);
+    }
+    else if (strncmp(line, "MIC", 3) == 0) {
+        mic_stats_t st;
+        mic_stats_read(&st);
+        // %FS in hundredths via integer math — this build has no float printf.
+        uint32_t pk = (uint32_t)(((uint64_t)st.peak * 10000u) / MIC_FULL_SCALE);
+        uint32_t rm = (uint32_t)(((uint64_t)st.rms  * 10000u) / MIC_FULL_SCALE);
+        char b[128];
+        snprintf(b, sizeof b,
+                 "MIC fs=%u blocks=%u peak=%d (%u.%02u%%FS) rms=%d (%u.%02u%%FS) ovr=%u drop=%u clicks=%u (declick=%d)\r\n",
+                 (unsigned)mic_sample_rate_hz(), (unsigned)st.blocks,
+                 (int)st.peak, (unsigned)(pk / 100), (unsigned)(pk % 100),
+                 (int)st.rms,  (unsigned)(rm / 100), (unsigned)(rm % 100),
+                 (unsigned)st.overruns, (unsigned)st.dropped,
+                 (unsigned)st.clicks, mic_declick());
+        cdc_print(b);
+        snprintf(b, sizeof b, "    usb: streaming=%d mute=%d gain=x%d vol=%ddB band=%s frames=%u under=%u drift=%u eprec=%u\r\n",
+                 usb_audio_streaming(), usb_audio_muted(), usb_audio_gain(),
+                 usb_audio_volume_db(), usb_audio_band_name(),
+                 (unsigned)usb_audio_frames(), (unsigned)usb_audio_underruns(),
+                 (unsigned)usb_audio_drift_drops(), (unsigned)usb_audio_ep_recoveries());
+        cdc_print(b);
+    }
+    else if (strncmp(line, "BOOTSEL", 7) == 0 || strncmp(line, "DFU", 3) == 0) {
+        // Reboot into the ROM UF2 bootloader — no BOOTSEL button, no unplugging.
+        cdc_print("ACK BOOTSEL - rebooting to UF2 mode\r\n");
+        ringer_stop();          // HV down and bell grounded BEFORE we lose control of the GPIOs
+        trace_mark_clean();     // a deliberate reboot is not a hang
+        // Let the ACK actually reach the host before the USB device vanishes.
+        // Blocking is fine here: we still pump tud_task(), and we're about to reset.
+        absolute_time_t t = make_timeout_time_ms(50);
+        while (absolute_time_diff_us(get_absolute_time(), t) > 0) tud_task();
+#if STATUS_LED_PRESENT
+        reset_usb_boot(1u << PIN_STATUS_LED, 0);   // LED blinks as bootloader activity
+#else
+        reset_usb_boot(0, 0);
+#endif
+        // never returns
     }
     else if (strncmp(line, "DPIN", 4) == 0) { dial_selftest(); }   // bring-up: probe dial pins
     else if (strncmp(line, "HELP", 4) == 0 || line[0] == '?') {
-        cdc_print("cmds: RING | STOP | VOL <0-100> | HV ON|OFF | STATUS | DPIN\r\n");
+        cdc_print("cmds: RING | STOP | VOL <0-100> | HV ON|OFF | STATUS\r\n"
+                  "      MIC | MICRAW | MICGAIN <1-64> | BAND OFF|WIDE|PHONE | DECLICK ON|OFF\r\n"
+                  "      TRACE [CLEAR] | DPIN | BOOTSEL\r\n");
     }
     else if (line[0]) cdc_print("ERR unknown (try HELP)\r\n");
 }
@@ -149,6 +277,10 @@ static void cdc_task(void) {
 // main
 // ---------------------------------------------------------------------------
 int main(void) {
+    // FIRST: recover the breadcrumb from a previous life and decide whether to
+    // come back up with audio hidden. Must precede any watchdog use.
+    trace_boot_check();
+
     // HOOK input
     gpio_init(PIN_HOOK_SW);
     gpio_set_dir(PIN_HOOK_SW, GPIO_IN);
@@ -158,11 +290,18 @@ int main(void) {
     gpio_set_dir(PIN_STATUS_LED, GPIO_OUT);
 #endif
 
-    ringer_init();        // HV_EN low, bell grounded, carrier idling at 0% duty
+    ringer_init();        // HV_EN low, both legs low, bell grounded
     dial_init();
+    mic_init();           // PIO + DMA I2S capture starts immediately
+    usb_audio_init();     // UAC2 mic endpoint (streams only when the host opens it)
     ringer_set_volume_pct(60);
 
+    TRACE(TR_PRE_TUD_INIT);
     tud_init(0);          // device rhport 0
+
+    // 2 s is far longer than any legitimate main-loop pass; if we blow it, we
+    // hung, and the reboot both recovers the board and preserves the breadcrumb.
+    watchdog_enable(2000, 1);
 
     hook_state   = hook_offhook_raw();
     hook_changed = get_absolute_time();
@@ -170,9 +309,12 @@ int main(void) {
     absolute_time_t led_t = get_absolute_time();
 
     while (true) {
+        watchdog_update();
+        TRACE(TR_MAIN_LOOP);
         tud_task();          // USB device stack
         cdc_task();          // parse RING/STOP/VOL/...
         ringer_task();       // cadence + safety timeout
+        mic_task();          // decode captured I2S blocks
 
         // dial -> keypad
         int d = dial_poll();

@@ -25,3 +25,9 @@ compile_commands.json
 .cache/
 *.swp
 .DS_Store
+
+# Bench audio captures and analysis renders. Kept local: these are multi-MB WAVs
+# and git would carry them forever. The measurements taken from them are recorded
+# in CLAUDE.md and in the source comments, which is what actually needs preserving.
+audiotest/
+*.wav

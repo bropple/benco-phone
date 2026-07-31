@@ -1,49 +1,67 @@
-// ringer.c — sinusoidal-PWM bell ringer.
+// ringer.c — 20 Hz square-wave bell ringer.
 //
 // Topology recap (body board HV section):
-//   GPIO4 (PWM2A) -> [isolator] -> IR2104(U20).IN -> half-bridge leg A (Q1/Q2)
-//   GPIO5 (PWM2B) -> [isolator] -> IR2104(U21).IN -> half-bridge leg B (Q3/Q4)
+//   GPIO4 (LEG_A) -> [isolator] -> IR2104(U20).IN -> half-bridge leg A (Q1/Q2)
+//   GPIO5 (LEG_B) -> [isolator] -> IR2104(U21).IN -> half-bridge leg B (Q3/Q4)
 //   Bell coils hang differentially between leg A and leg B outputs.
 //   GPIO6 (HV_EN) -> [isolator] -> enables the 12V->170V boost module.
 //
-// The IR2104 generates its own complementary HO/LO with internal deadtime, so we
-// feed ONE duty per leg. Driving the legs anti-phase makes the differential bell
-// voltage  V = (dutyA - dutyB) * Vbus = m*sin(wt)*Vbus  — a clean 20 Hz sine that
-// the coil inductance filters out of the 100 kHz carrier.
+// Each IR2104 takes ONE input and generates its own complementary HO/LO with
+// internal deadtime, so a leg's GPIO is simply "which way is this half-bridge
+// pointing": high = that terminal to +170V, low = that terminal to HGND.
 //
-//   dutyA = 0.5 + 0.5*m*sin(phase)
-//   dutyB = 0.5 - 0.5*m*sin(phase)   == 1.0 - dutyA   -> levelB = TOP - levelA
+// Drive scheme: direct diagonal alternation.
+//   leg A high / leg B low   -> bell sees +Vbus     (assert window)
+//   both legs low            -> bell shorted to HGND (dead time / silent remainder)
+//   leg A low  / leg B high  -> bell sees -Vbus     (assert window)
+//   both legs low            -> dead time again
+// Repeat at RING_DRIVE_HZ. A telephone bell is a mechanical resonator with a
+// biased armature — it only needs alternating polarity near 20 Hz, not a
+// reconstructed sine.
 //
-// Idle/safe state: both legs at 0% -> both IR2104 INs low -> both low-side FETs on
+// WHY THIS REPLACED THE 100 kHz SPWM (see ringer.c.spwm for the old version):
+// each H-bridge output node carries a 47 nF film cap directly to ground, ahead
+// of the series filter inductors. A 100 kHz carrier hard-switches those caps
+// every cycle: CV^2*f = 47nF * 170^2 * 100k ~= 136 W, which collapsed the rail
+// from 170 V to ~62 V. Square-wave drive cuts transitions from ~200k/sec to
+// ~80/sec, making that loss negligible (well under 0.1 W).
+//
+// Idle/safe state: both legs low -> both IR2104 INs low -> both low-side FETs on
 // -> both bell terminals pulled to HGND (bell shorted to ground, no switching).
+//
+// ---- IR2104 BOOTSTRAP DROOP — READ BEFORE RAISING DRIVE_MAX_PCT ------------
+// Holding a leg high keeps that IR2104's high side on continuously, and its
+// bootstrap cap gets no refresh for the whole assert window. Droop = I*t/C with
+// C_boot = 1uF (measured on this board) and IQBS <= 150 uA:
+//
+//   VOL 100 -> 22.5 ms assert -> 3.4 V droop -> ~11.3 V starts, ~7.9 V ends
+//   VOL  80 -> 18.0 ms assert -> 2.7 V droop -> ends ~8.6 V
+//   VOL  60 -> 13.5 ms assert -> 2.0 V droop -> ends ~9.3 V
+//   VOL  40 ->  9.0 ms assert -> 1.4 V droop -> ends ~10.0 V
+//
+// The IR2104 Vbs falling UVLO is ~8.2 V typical. So even with the 90% cap,
+// VOL 100 lands BELOW it and the high side may drop out near the end of each
+// half-cycle. VOL <= ~80 stays above UVLO; the VOL 40 bring-up point has
+// comfortable margin. Scope Vbs at the top of the volume range before trusting
+// it. If you need full-scale drive, the fix is either a larger C_boot or a
+// brief mid-window refresh pulse (pull the asserted leg low ~75 us partway
+// through) — at ~160 transitions/sec that is still nowhere near the old loss.
 
 #include "ringer.h"
 #include "pins.h"
 #include "pico/stdlib.h"
-#include "hardware/pwm.h"
-#include "hardware/clocks.h"
-#include <math.h>
 
-// ---- Carrier / sine parameters ---------------------------------------------
-// PWM period in sysclk ticks. At the default 125 MHz sysclk: 125e6/1250 = 100 kHz.
-#define PWM_TOP        1250u                 // 1250 duty levels (~10.3 bits)
-#define CARRIER_HZ     (clock_get_hz(clk_sys) / PWM_TOP)  // = 100 kHz at default clk
-#define TABLE_LEN      256u                  // sine samples per ring cycle (pow2)
-#define RING_FREQ_HZ   20u
-// Timer step so that TABLE_LEN steps == one 20 Hz cycle. 1e6/(20*256) ≈ 195 us
-// -> effective ring freq ≈ 20.03 Hz (0.16% high; inaudible on a mechanical bell).
-#define STEP_PERIOD_US (1000000 / (RING_FREQ_HZ * TABLE_LEN))
+// Half-cycle length: one diagonal's slot, assert window + silent remainder.
+#define HALF_PERIOD_US  (1000000u / (RING_DRIVE_HZ * 2u))   // 25000 us at 20 Hz
 
-// Modulation-index ceiling. Capped below 1.0 so duty never reaches 0%/100%, which
-// would starve the IR2104 high-side bootstrap (it refreshes while the low-side is on).
-#define M_MAX          0.90f
+// Assert window and the silent remainder that follows it, recomputed by
+// ringer_set_volume_pct(). Read from the alarm callback, so keep them volatile.
+static volatile uint32_t s_assert_us = 0;
+static volatile uint32_t s_gap_us    = HALF_PERIOD_US;
 
-static uint16_t s_tableA[TABLE_LEN];         // precomputed leg-A compare values
-static volatile uint16_t s_idx = 0;
-static uint        s_slice;
-static repeating_timer_t s_timer;
-static bool        s_timer_running = false;
-static float       s_m = 0.60f;              // default modulation index
+static volatile bool     s_drive_on  = false;   // gate for the alarm callback
+static volatile uint8_t  s_phase     = 0;       // 0:A on 1:gap 2:B on 3:gap
+static alarm_id_t        s_alarm     = 0;
 
 // Cadence FSM
 typedef enum { RS_IDLE, RS_ARMING, RS_BURST_ON, RS_BURST_OFF } ring_state_t;
@@ -51,36 +69,61 @@ static ring_state_t s_state = RS_IDLE;
 static absolute_time_t s_phase_deadline;     // next cadence transition
 static absolute_time_t s_session_deadline;   // hard safety stop
 
-// ---- sine table ------------------------------------------------------------
-static void rebuild_table(void) {
-    for (uint i = 0; i < TABLE_LEN; i++) {
-        float ph    = (2.0f * (float)M_PI * (float)i) / (float)TABLE_LEN;
-        float dutyA = 0.5f + 0.5f * s_m * sinf(ph);
-        int   lvl   = (int)lroundf(dutyA * (float)PWM_TOP);
-        if (lvl < 1)            lvl = 1;             // never quite 0%
-        if (lvl > (int)PWM_TOP - 1) lvl = PWM_TOP-1; // never quite 100%
-        s_tableA[i] = (uint16_t)lvl;
+// ---- leg primitives --------------------------------------------------------
+// Every assert drops the opposite leg FIRST, so the two diagonals can never be
+// asserted together even if a phase is ever entered out of order.
+static inline void legs_off(void) {
+    gpio_put(PIN_PWM_A, 0);
+    gpio_put(PIN_PWM_B, 0);
+}
+static inline void assert_a(void) {
+    gpio_put(PIN_PWM_B, 0);
+    gpio_put(PIN_PWM_A, 1);
+}
+static inline void assert_b(void) {
+    gpio_put(PIN_PWM_A, 0);
+    gpio_put(PIN_PWM_B, 1);
+}
+
+// ---- 20 Hz alternation ------------------------------------------------------
+// Returning a NEGATIVE value reschedules relative to when this alarm was due to
+// fire (not when it returns), so the ring frequency doesn't drift with ISR latency.
+static int64_t drive_cb(alarm_id_t id, void *ud) {
+    (void)id; (void)ud;
+
+    if (!s_drive_on) {          // cancelled underneath us — park and stop
+        legs_off();
+        return 0;
     }
+    if (s_assert_us == 0) {     // VOL 0: stay silent, don't spin the alarm
+        legs_off();
+        s_phase = 0;
+        return -(int64_t)HALF_PERIOD_US;
+    }
+
+    uint32_t next;
+    switch (s_phase) {
+        case 0:  assert_a();  next = s_assert_us; s_phase = 1; break;
+        case 1:  legs_off();  next = s_gap_us;    s_phase = 2; break;
+        case 2:  assert_b();  next = s_assert_us; s_phase = 3; break;
+        default: legs_off();  next = s_gap_us;    s_phase = 0; break;
+    }
+    return -(int64_t)next;
 }
 
-// ---- 5.12 kHz step ISR: walk the table, write both legs anti-phase ----------
-static bool step_cb(repeating_timer_t *rt) {
-    (void)rt;
-    uint16_t a = s_tableA[s_idx];
-    pwm_set_both_levels(s_slice, a, PWM_TOP - a);   // chA = a, chB = TOP-a
-    s_idx = (s_idx + 1u) & (TABLE_LEN - 1u);
-    return true;
-}
-
-static void spwm_run(bool on) {
-    if (on && !s_timer_running) {
-        s_idx = 0;
-        add_repeating_timer_us(-(int)STEP_PERIOD_US, step_cb, NULL, &s_timer);
-        s_timer_running = true;
-    } else if (!on && s_timer_running) {
-        cancel_repeating_timer(&s_timer);
-        s_timer_running = false;
-        pwm_set_both_levels(s_slice, 0, 0);          // back to safe grounded idle
+static void drive_run(bool on) {
+    if (on && !s_drive_on) {
+        legs_off();
+        s_phase    = 0;
+        s_drive_on = true;
+        // First tick after one dead time, so the rail sees both legs low briefly
+        // before the first diagonal lands.
+        s_alarm = add_alarm_in_us(RING_DEADTIME_US, drive_cb, NULL, true);
+    } else if (!on && s_drive_on) {
+        s_drive_on = false;      // clear BEFORE cancelling: an already-latched
+        cancel_alarm(s_alarm);   // callback then parks and declines to reschedule
+        s_alarm = 0;
+        legs_off();              // back to safe grounded idle
     }
 }
 
@@ -91,27 +134,31 @@ void ringer_init(void) {
     gpio_set_dir(PIN_HV_EN, GPIO_OUT);
     gpio_put(PIN_HV_EN, 0);
 
-    // PWM pins on slice 2 (both channels share one counter -> phase-locked).
-    gpio_set_function(PIN_PWM_A, GPIO_FUNC_PWM);
-    gpio_set_function(PIN_PWM_B, GPIO_FUNC_PWM);
-    s_slice = pwm_gpio_to_slice_num(PIN_PWM_A);   // == 2
+    // Both legs as plain outputs, parked low (bell grounded, no switching).
+    gpio_init(PIN_PWM_A);
+    gpio_init(PIN_PWM_B);
+    gpio_set_dir(PIN_PWM_A, GPIO_OUT);
+    gpio_set_dir(PIN_PWM_B, GPIO_OUT);
+    legs_off();
 
-    pwm_config c = pwm_get_default_config();
-    pwm_config_set_clkdiv_int(&c, 1);             // full sysclk -> 100 kHz carrier
-    pwm_config_set_wrap(&c, PWM_TOP - 1);         // counts 0..1249 -> 1250-tick period
-    pwm_init(s_slice, &c, false);                 // start stopped
-    pwm_set_both_levels(s_slice, 0, 0);           // safe idle (both legs grounded)
-    pwm_set_enabled(s_slice, true);               // carrier runs; 0% duty = no ring
-
-    rebuild_table();
     s_state = RS_IDLE;
 }
 
 void ringer_set_volume_pct(int pct) {
     if (pct < 0)   pct = 0;
     if (pct > 100) pct = 100;
-    s_m = (M_MAX * (float)pct) / 100.0f;
-    rebuild_table();                              // safe: not in the audio hot path
+
+    // pct maps onto 0..DRIVE_MAX_PCT of the half-cycle.
+    uint32_t assert_us =
+        (uint32_t)(((uint64_t)HALF_PERIOD_US * (uint32_t)DRIVE_MAX_PCT * (uint32_t)pct) / 10000u);
+
+    // Hard floor on the silent remainder, so dead time survives even if
+    // DRIVE_MAX_PCT is ever tuned up to 100.
+    const uint32_t max_assert = HALF_PERIOD_US - RING_DEADTIME_US;
+    if (assert_us > max_assert) assert_us = max_assert;
+
+    s_assert_us = assert_us;
+    s_gap_us    = HALF_PERIOD_US - assert_us;
 }
 
 static bool s_hv_on = false;             // mirrors the HV_EN line for STATUS/readback
@@ -127,7 +174,7 @@ void ringer_start(void) {
 }
 
 void ringer_stop(void) {
-    spwm_run(false);
+    drive_run(false);
     ringer_hv_enable(false);                        // drop the rail
     s_state = RS_IDLE;
 }
@@ -148,12 +195,12 @@ void ringer_task(void) {
     switch (s_state) {
         case RS_ARMING:                             // rail settled -> first burst
         case RS_BURST_OFF:                          // silent gap done -> ring again
-            spwm_run(true);
+            drive_run(true);
             s_phase_deadline = make_timeout_time_ms(RING_ON_MS);
             s_state = RS_BURST_ON;
             break;
         case RS_BURST_ON:                           // 2 s ring done -> silent gap
-            spwm_run(false);
+            drive_run(false);
             s_phase_deadline = make_timeout_time_ms(RING_OFF_MS);
             s_state = RS_BURST_OFF;
             break;
