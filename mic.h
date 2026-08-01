@@ -38,7 +38,13 @@ typedef struct {
     uint32_t dropped;     // mono samples dropped because the FIFO was full
 } mic_stats_t;
 
-void     mic_init(void);                 // start PIO + DMA capture
+void     mic_init(void);                 // start PIO + DMA capture (run before spk_init)
+
+// The I2S state machine is full duplex and lives here; spk.c attaches its TX DMA
+// to the same SM. Only valid after mic_init().
+#include "hardware/pio.h"
+PIO      mic_pio(void);
+uint     mic_sm(void);
 void     mic_task(void);                 // decode completed blocks; call from main loop
 bool     mic_running(void);
 uint32_t mic_sample_rate_hz(void);

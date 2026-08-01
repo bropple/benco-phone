@@ -13,6 +13,10 @@
 //
 // The mic occupies ONE channel slot, selected by its L/R strap (see
 // MIC_ON_LEFT_CHANNEL in pins.h). The other slot is captured and discarded.
+//
+// This file owns the PIO state machine, which is FULL DUPLEX: the same program
+// clocks the mic in and the earpiece out. spk.c attaches its TX DMA to the same
+// SM via mic_pio()/mic_sm(), so mic_init() must run before spk_init().
 
 #include "mic.h"
 #include "pins.h"
@@ -20,7 +24,7 @@
 #include "hardware/pio.h"
 #include "hardware/dma.h"
 #include "hardware/clocks.h"
-#include "i2s_mic.pio.h"
+#include "i2s_duplex.pio.h"
 
 #define MIC_PIO          pio0
 #define MIC_SM           0
@@ -207,13 +211,15 @@ static void mic_dma_init(void) {
 
 // ---- PIO -------------------------------------------------------------------
 static void mic_pio_init(void) {
-    uint off = pio_add_program(MIC_PIO, &i2s_mic_program);
+    uint off = pio_add_program(MIC_PIO, &i2s_duplex_program);
 
     pio_gpio_init(MIC_PIO, PIN_I2S_BCLK);
     pio_gpio_init(MIC_PIO, PIN_I2S_LRCLK);
     pio_gpio_init(MIC_PIO, PIN_I2S_DIN);
+    pio_gpio_init(MIC_PIO, PIN_I2S_DOUT);
     pio_sm_set_consecutive_pindirs(MIC_PIO, MIC_SM, PIN_I2S_BCLK, 2, true);   // clocks out
     pio_sm_set_consecutive_pindirs(MIC_PIO, MIC_SM, PIN_I2S_DIN,  1, false);  // data in
+    pio_sm_set_consecutive_pindirs(MIC_PIO, MIC_SM, PIN_I2S_DOUT, 1, true);   // data out
 
     // The mic tri-states DIN during the slot it doesn't own; pull it down so the
     // discarded slot reads as silence instead of floating.
@@ -227,18 +233,24 @@ static void mic_pio_init(void) {
     gpio_set_drive_strength(PIN_I2S_LRCLK, GPIO_DRIVE_STRENGTH_2MA);
     gpio_set_slew_rate(PIN_I2S_BCLK,  GPIO_SLEW_RATE_SLOW);
     gpio_set_slew_rate(PIN_I2S_LRCLK, GPIO_SLEW_RATE_SLOW);
+    // DOUT runs down the same cable as DIN, so it is an aggressor on exactly the
+    // line we just spent effort cleaning up. Same treatment.
+    gpio_set_drive_strength(PIN_I2S_DOUT, GPIO_DRIVE_STRENGTH_2MA);
+    gpio_set_slew_rate(PIN_I2S_DOUT, GPIO_SLEW_RATE_SLOW);
 
-    pio_sm_config c = i2s_mic_program_get_default_config(off);
+    pio_sm_config c = i2s_duplex_program_get_default_config(off);
     sm_config_set_sideset_pins(&c, PIN_I2S_BCLK);       // +0 = BCLK, +1 = LRCLK
     sm_config_set_in_pins(&c, PIN_I2S_DIN);
-    sm_config_set_in_shift(&c, false, true, 32);        // shift left = MSB first, autopush @32
-    sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_RX);      // 8-deep RX FIFO
+    sm_config_set_out_pins(&c, PIN_I2S_DOUT, 1);
+    sm_config_set_in_shift(&c,  false, true, 32);       // shift left = MSB first, autopush @32
+    sm_config_set_out_shift(&c, false, true, 32);       // shift left = MSB first, autopull @32
+    // No FIFO join: full duplex needs both halves, 4 entries each.
 
-    // 64 BCLK/frame * 2 PIO cycles per BCLK = 128 cycles per frame.
+    // 64 BCLK/frame * 4 PIO cycles per BCLK = 256 cycles per frame.
     sm_config_set_clkdiv(&c, (float)clock_get_hz(clk_sys) /
-                             (float)(MIC_SAMPLE_RATE_HZ * 128u));
+                             (float)(MIC_SAMPLE_RATE_HZ * 256u));
 
-    pio_sm_init(MIC_PIO, MIC_SM, off + i2s_mic_offset_entry_point, &c);
+    pio_sm_init(MIC_PIO, MIC_SM, off + i2s_duplex_offset_entry_point, &c);
     pio_sm_set_enabled(MIC_PIO, MIC_SM, true);
 }
 
@@ -250,6 +262,8 @@ void mic_init(void) {
 }
 
 bool     mic_running(void)        { return s_running; }
+PIO      mic_pio(void)            { return MIC_PIO; }
+uint     mic_sm(void)             { return MIC_SM; }
 uint32_t mic_sample_rate_hz(void) { return MIC_SAMPLE_RATE_HZ; }
 
 // Capture runs continuously once enabled. It is NOT gated on the host opening the

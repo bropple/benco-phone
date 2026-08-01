@@ -47,8 +47,10 @@
 // is a straight >>8 from the ICS-43434's 24-bit words.
 // Must track MIC_SAMPLE_RATE_HZ in mic.h -- the mic clock IS the audio clock.
 #define CFG_TUD_AUDIO_FUNC_1_SAMPLE_RATE              16000
-#define CFG_TUD_AUDIO_FUNC_1_DESC_LEN                 TUD_AUDIO_MIC_ONE_CH_DESC_LEN
-#define CFG_TUD_AUDIO_FUNC_1_N_AS_INT                 TUD_AUDIO_MIC_ONE_CH_DESC_N_AS_INT
+// Hand-rolled mono-in + mono-out block; usb_descriptors.c static-asserts that
+// this matches the array it actually emits.
+#define CFG_TUD_AUDIO_FUNC_1_DESC_LEN                 230
+#define CFG_TUD_AUDIO_FUNC_1_N_AS_INT                 2      // capture + playback
 #define CFG_TUD_AUDIO_FUNC_1_CTRL_BUF_SZ              64
 
 #define CFG_TUD_AUDIO_ENABLE_EP_IN                    1
@@ -62,4 +64,16 @@
                                            CFG_TUD_AUDIO_FUNC_1_N_CHANNELS_TX)
 #define CFG_TUD_AUDIO_FUNC_1_EP_IN_SZ_MAX             CFG_TUD_AUDIO_EP_SZ_IN
 #define CFG_TUD_AUDIO_FUNC_1_EP_IN_SW_BUF_SZ          CFG_TUD_AUDIO_EP_SZ_IN
+
+// Playback: host -> earpiece. Same rate/format as capture; the endpoint is
+// declared ADAPTIVE because we have no feedback endpoint, and spk.c's elastic
+// buffer absorbs the host-vs-PIO clock mismatch.
+#define CFG_TUD_AUDIO_ENABLE_EP_OUT                   1
+#define CFG_TUD_AUDIO_FUNC_1_N_BYTES_PER_SAMPLE_RX    2
+#define CFG_TUD_AUDIO_FUNC_1_N_CHANNELS_RX            1
+#define CFG_TUD_AUDIO_EP_SZ_OUT        TUD_AUDIO_EP_SIZE(CFG_TUD_AUDIO_FUNC_1_SAMPLE_RATE, \
+                                           CFG_TUD_AUDIO_FUNC_1_N_BYTES_PER_SAMPLE_RX,     \
+                                           CFG_TUD_AUDIO_FUNC_1_N_CHANNELS_RX)
+#define CFG_TUD_AUDIO_FUNC_1_EP_OUT_SZ_MAX            CFG_TUD_AUDIO_EP_SZ_OUT
+#define CFG_TUD_AUDIO_FUNC_1_EP_OUT_SW_BUF_SZ         (CFG_TUD_AUDIO_EP_SZ_OUT * 2)
 #endif // BENCO_USB_AUDIO

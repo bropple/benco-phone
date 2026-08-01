@@ -15,6 +15,7 @@
 #include "ringer.h"
 #include "dial.h"
 #include "mic.h"
+#include "spk.h"
 #include "usb_audio.h"
 #include "trace.h"
 #include "hardware/watchdog.h"
@@ -144,6 +145,32 @@ static void handle_command(char *line) {
                  usb_audio_streaming(), usb_audio_muted(), usb_audio_gain());
         cdc_print(b);
     }
+    else if (strncmp(line, "SPKEQ FLAT", 10) == 0)  { spk_set_voice(SPK_VOICE_FLAT);  cdc_print("ACK SPKEQ=flat\r\n"); }
+    else if (strncmp(line, "SPKEQ WARM", 10) == 0)  { spk_set_voice(SPK_VOICE_WARM);  cdc_print("ACK SPKEQ=warm (LP 3 kHz)\r\n"); }
+    else if (strncmp(line, "SPKEQ PHONE", 11) == 0) { spk_set_voice(SPK_VOICE_PHONE); cdc_print("ACK SPKEQ=phone (300-3400 Hz)\r\n"); }
+    else if (strncmp(line, "SPKVOL", 6) == 0) {
+        int v = atoi(line + 6);
+        spk_set_volume_pct(v);
+        char b[72];
+        snprintf(b, sizeof b, "ACK SPKVOL=%d%% amplitude (master, applies to all sources)\r\n",
+                 spk_volume_pct());
+        cdc_print(b);
+    }
+    else if (strncmp(line, "TONE OFF", 8) == 0) { spk_silence(); cdc_print("ACK TONE=off\r\n"); }
+    else if (strncmp(line, "TONE", 4) == 0) {
+        // TONE <hz> [level%]   -- level defaults to 25 %FS
+        char *p2 = line + 4;
+        uint32_t hz = (uint32_t)atoi(p2);
+        while (*p2 == ' ') p2++;
+        while (*p2 && *p2 != ' ') p2++;
+        int lvl = atoi(p2);
+        if (lvl <= 0) lvl = 25;
+        spk_tone(hz, lvl);
+        char b[80];
+        snprintf(b, sizeof b, "ACK TONE=%uHz level=%d%%FS (src=%d)\r\n",
+                 (unsigned)spk_tone_hz(), spk_level(), (int)spk_source());
+        cdc_print(b);
+    }
     else if (strncmp(line, "DECLICK ON", 10) == 0)  { mic_set_declick(true);  cdc_print("ACK DECLICK=ON\r\n"); }
     else if (strncmp(line, "DECLICK OFF",11) == 0)  { mic_set_declick(false); cdc_print("ACK DECLICK=OFF (raw error rate visible in MIC clicks=)\r\n"); }
     else if (strncmp(line, "BAND OFF", 8) == 0)  { usb_audio_set_band(BAND_OFF);   cdc_print("ACK BAND=off (raw full band, DC block only)\r\n"); }
@@ -226,6 +253,15 @@ static void handle_command(char *line) {
                  (unsigned)st.overruns, (unsigned)st.dropped,
                  (unsigned)st.clicks, mic_declick());
         cdc_print(b);
+        snprintf(b, sizeof b,
+                 "    spk: src=%d tone=%uHz level=%d%%FS vol=%d%% eq=%s under=%u | usbout=%d mute=%d "
+                 "frames=%u buf=%u over=%u dry=%u\r\n",
+                 (int)spk_source(), (unsigned)spk_tone_hz(), spk_level(),
+                 spk_volume_pct(), spk_voice_name(), (unsigned)spk_underruns(),
+                 usb_audio_out_streaming(), usb_audio_out_muted(),
+                 (unsigned)usb_audio_out_frames(), (unsigned)spk_usb_level(),
+                 (unsigned)spk_usb_overruns(), (unsigned)spk_usb_underruns());
+        cdc_print(b);
         snprintf(b, sizeof b, "    usb: streaming=%d mute=%d gain=x%d vol=%ddB band=%s frames=%u under=%u drift=%u eprec=%u\r\n",
                  usb_audio_streaming(), usb_audio_muted(), usb_audio_gain(),
                  usb_audio_volume_db(), usb_audio_band_name(),
@@ -253,6 +289,7 @@ static void handle_command(char *line) {
     else if (strncmp(line, "HELP", 4) == 0 || line[0] == '?') {
         cdc_print("cmds: RING | STOP | VOL <0-100> | HV ON|OFF | STATUS\r\n"
                   "      MIC | MICRAW | MICGAIN <1-64> | BAND OFF|WIDE|PHONE | DECLICK ON|OFF\r\n"
+                  "      TONE <hz> [level%] | TONE OFF | SPKVOL <0-100> | SPKEQ FLAT|WARM|PHONE\r\n"
                   "      TRACE [CLEAR] | DPIN | BOOTSEL\r\n");
     }
     else if (line[0]) cdc_print("ERR unknown (try HELP)\r\n");
@@ -292,7 +329,8 @@ int main(void) {
 
     ringer_init();        // HV_EN low, both legs low, bell grounded
     dial_init();
-    mic_init();           // PIO + DMA I2S capture starts immediately
+    mic_init();           // full-duplex I2S SM + RX DMA (must precede spk_init)
+    spk_init();           // earpiece TX DMA on the same state machine
     usb_audio_init();     // UAC2 mic endpoint (streams only when the host opens it)
     ringer_set_volume_pct(60);
 
@@ -315,6 +353,8 @@ int main(void) {
         cdc_task();          // parse RING/STOP/VOL/...
         ringer_task();       // cadence + safety timeout
         mic_task();          // decode captured I2S blocks
+        spk_task();          // refill earpiece TX blocks
+        usb_audio_task();    // sweep stale iso endpoints (see usb_audio.c)
 
         // dial -> keypad
         int d = dial_poll();

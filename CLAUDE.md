@@ -17,16 +17,20 @@ This drop implements three subsystems:
    an HID telephony report; CDC command line triggers/tests the ringer.
 3. **Microphone capture** — ICS-43434 I2S mic via PIO + DMA, 16 kHz / 24-bit mono,
    with a level meter on the `MIC` command for bring-up.
-4. **USB microphone** — UAC2 mono in, 16 kHz / 16-bit, isochronous async IN. The
-   host sees a standard mic; no driver needed on Windows 10+/macOS/Linux.
+4. **USB headset** — UAC2 mono in AND out, 16 kHz / 16-bit isochronous. The host
+   sees a standard capture + playback device; no driver needed on
+   Windows 10+/macOS/Linux.
+5. **Earpiece** — MAX98357A driven from the same full-duplex I2S state machine as
+   the mic. Test tone, master level, and a playback voicing (`spk.c`).
 
 **Note: UAC2, not UAC1.** TinyUSB's audio driver only emits Audio Class 2.0
 descriptors (`bcdADC 0x0200`); earlier notes in this file said UAC1. UAC2 is
 driverless on current hosts and fine at full speed, so this is not a limitation.
 
-**The earpiece is still NOT implemented.** GPIO12 (DOUT -> MAX98357A) is not
-driven, there is no audio OUT endpoint, and there is no sidetone. The phone can
-send audio to the host but cannot receive it. That's the next subsystem.
+**There is still no sidetone.** Audio flows host<->phone in both directions, but
+the mic is not mixed into the earpiece locally, so you don't hear yourself. That
+is the next DSP job, and it needs the acoustic-feedback question answered first
+(see the full-duplex notes at the top of `spk.c`).
 
 ## ⚠️ Hardware safety — READ
 The body board has a **170 V rail** feeding an H-bridge bell ringer. When editing
@@ -50,9 +54,13 @@ side) is the real guarantee. Don't rely on code alone.
 - `ringer.c/.h`     — square-wave ringer: 20 Hz diagonal alternation + cadence FSM
 - `dial.c/.h`       — rotary dial pulse-decode FSM
 - `mic.c/.h`        — ICS-43434 capture: PIO+DMA ping-pong, 24-bit decode, level stats
-- `usb_audio.c/.h`  — UAC2 mic endpoint: DC block + gain + 16-bit, iso IN feed
+                      (also owns the full-duplex I2S state machine)
+- `spk.c/.h`        — MAX98357A earpiece: TX DMA, tone generator, level, voicing
+- `usb_audio.c/.h`  — UAC2 in+out endpoints, DSP, and the iso-endpoint workarounds
 - `trace.c/.h`      — breadcrumbs in uninitialized RAM + panic hook; `TRACE` command
-- `i2s_mic.pio`     — I2S RX state machine (RP2040 is I2S master; see its bit-alignment note)
+- `i2s_duplex.pio`  — full-duplex I2S state machine (mic in + earpiece out; see its
+                      bit-alignment note). ONE state machine on purpose: two would need
+                      hand-maintained cycle alignment.
 - `schematics/`     — Base + Upper/Lower Handset PDFs (mic U31, earpiece MAX98357A U32)
 - `usb_descriptors.c` — composite CDC + HID descriptors (keyboard + telephony hook)
 - `tusb_config.h`   — TinyUSB config (CDC + HID + UAC2 audio IN)
@@ -92,6 +100,28 @@ These are runtime-only; they compile fine as-is. Confirm on hardware, then edit:
    board and the right slot reads all zeros, so `MIC_ON_LEFT_CHANNEL 1` is correct.
    Bit alignment is CONFIRMED too — see MIC_DATA_SHIFT in mic.c.)
 
+## Open TODOs
+1. **Quantify what the hardware fixes actually bought.** `phone4` measured 0 impulses/sec
+   (down from 291). Re-run a capture with `DECLICK OFF` and read `MIC`'s `clicks=`: if it
+   is still ~0, the lower BCLK + slow-slew pads fixed the cable errors AT SOURCE and the
+   declicker is only insurance. That decides whether Rev A's termination resistors /
+   extra caps / twisted pairs are a requirement or just margin — worth knowing before
+   spending board area. Five-second test, do it before bodging anything.
+2. **Revisit 16 kHz for Rev A.** `MIC_SAMPLE_RATE_HZ` = 16 kHz is below the ICS-43434's
+   specified 23 kHz minimum. It works on this unit; that is not a guarantee across parts,
+   batches or temperature. If the hardware signal-integrity fixes hold up, move to 24000u
+   — in spec, and still half the original BCLK. One constant plus regenerated band-pass
+   coefficients; the static assert in usb_audio.c blocks a mismatched build.
+3. **Series resistor at the earpiece (Rev A).** The MAX98357A's *minimum* hardware
+   gain is 3 dB (R43 = 100K; the others are 6/9/12/15 dB), and that is still far too
+   loud against an ear — comfortable listening lands near `SPKVOL 10` with the host
+   slider low as well. All that attenuation is currently digital, and every halving
+   throws away a bit of a 16-bit source. Provision an inline series resistor at the
+   speaker (0R stuffed by default) so the pad can be padded in hardware and the
+   digital path can run nearer unity.
+4. **Sidetone.** Mic into earpiece so the user hears themselves. Needs the acoustic
+   feedback margin measured first — see the full-duplex notes at the top of `spk.c`.
+
 ## Bring-up order (do NOT skip)
 1. USB-only, **12 V disconnected**. Flash, confirm enumeration, exercise dial/hook via
    the CDC terminal and confirm HID keystrokes. No HV.
@@ -114,6 +144,11 @@ These are runtime-only; they compile fine as-is. Confirm on hardware, then edit:
   already removes most of the hiss. `WIDE` is 80 Hz-7 kHz, `OFF` is DC blocking only.
 - `DECLICK ON|OFF` toggles the median declicker (default ON). `MIC` reports `clicks=`
   per interval — turn declick OFF to measure the raw cable error rate, ON to repair it.
+- `TONE <hz> [level%]` / `TONE OFF` — earpiece test tone, independent of USB.
+- `SPKVOL <0-100>` — master earpiece level, applies to every source. Default 25.
+- `SPKEQ FLAT|WARM|PHONE` — playback voicing. Default WARM (single-pole LP at 3 kHz):
+  the receiver is small and tinny, and a gentle roll-off fixes that without gutting
+  music the way a brick wall would.
 
 ## Signal integrity on the handset cable
 The long handset cable induces impulsive single-bit errors on I2S DIN. Measured on a
@@ -149,9 +184,20 @@ clustered on powers of two. Three mitigations, all in place:
 - Mic capture free-runs; it is deliberately NOT gated on the host opening the
   stream, because TinyUSB builds the first iso packet inside SET_INTERFACE
   (audio_device.c:1899) before `tud_audio_set_itf_cb` (:1951) ever fires.
-- **Do not remove `audio_ep_clear_stale()` in usb_audio.c.** Without it the board
-  hard-hangs (SDK `panic()` = infinite breakpoint) the first time a host opens the
-  mic. Full analysis in the comment above that function.
+- **Do not remove `ep_clear_stale()` / `usb_audio_task()` in usb_audio.c.** Without
+  them the board hard-hangs (SDK `panic()` = infinite breakpoint) the first time a
+  host opens the mic or the earpiece. This defect bit twice — once per direction —
+  and the two need different hooks, because TinyUSB arms the IN endpoint from the TX
+  callback but arms the OUT endpoint at audio_device.c:1930, BEFORE
+  `tud_audio_set_itf_cb` at :1951. Hence the main-loop sweep. Full analysis above the
+  function.
+- **Do not enable `CFG_TUD_AUDIO_ENABLE_DECODING`.** It routes the OUT endpoint
+  through `usbd_edpt_xfer_fifo()`, which calls `dcd_edpt_xfer_fifo()` — declared
+  `TU_ATTR_WEAK` and *never implemented for RP2040*. It is not in our binary at all,
+  so the call would jump to a null pointer.
+- **Keep the advertised volume range narrow** (`AUDIO_VOL_MIN_DB`, -30 dB). Hosts map
+  their slider linearly across whatever span we declare; at -90 dB the useful region
+  collapsed into the bottom 3% of travel and the control was unusable.
 
 ## Debugging a hang
 `trace.c` keeps breadcrumbs in `__uninitialized_ram` (survives reset, cleared by a

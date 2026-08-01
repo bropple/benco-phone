@@ -1,0 +1,53 @@
+; i2s_duplex.pio — full-duplex I2S for the ICS-43434 mic and MAX98357A earpiece.
+;
+; The RP2040 is the I2S *master*: this program generates BCLK + LRCLK, samples
+; DIN from the mic, and drives DOUT to the earpiece amp. Both peripherals are
+; slaves hanging off the same two clocks.
+;
+; ONE state machine does both directions on purpose. A separate TX state machine
+; would have to be cycle-aligned to this one by hand and would drift if either
+; program changed; here the alignment is structural and cannot be got wrong.
+;
+; Frame layout: 64 BCLK per frame, 32 per channel slot, 24 valid data bits
+; MSB-first with the standard 1-BCLK delay after the LRCLK edge.
+;
+; FOUR PIO cycles per BCLK (the mic-only version used two) because a bit now
+; needs out + in + a loop instruction. BCLK is unchanged at fs*64 -- only the
+; state-machine clock doubles, to fs*256. The RX sampling instant relative to
+; BCLK is identical to before, so MIC_DATA_SHIFT does not change.
+;
+; Side-set: bit 0 = BCLK (base + 0), bit 1 = LRCLK (base + 1); pins.h keeps them
+; consecutive, which side-set requires.
+;
+; Per bit:  out (BCLK low)  in (BCLK high)  nop (high)  jmp/set (low)
+;   - the mic drives DIN on the falling edge, so `in` samples on the rising one
+;   - we drive DOUT one cycle after the falling edge, giving the amp a full
+;     BCLK half-period of setup before it samples on the rising edge
+
+.program i2s_duplex
+.side_set 2
+
+public entry_point:
+    set x, 30            side 0b00   ; prime bit counter; BCLK low, LRCLK low
+.wrap_target
+    ; ---- left slot (LRCLK = 0) ----
+bitloop_l:
+    out pins, 1          side 0b00   ; BCLK low  : drive TX bit
+    in  pins, 1          side 0b01   ; BCLK high : sample RX bit
+    nop                  side 0b01   ; hold high
+    jmp x-- bitloop_l    side 0b00   ; BCLK low
+    out pins, 1          side 0b00   ; 32nd bit of this slot
+    in  pins, 1          side 0b01
+    nop                  side 0b01
+    set x, 30            side 0b10   ; LRCLK -> 1, one BCLK ahead of the MSB
+    ; ---- right slot (LRCLK = 1) ----
+bitloop_r:
+    out pins, 1          side 0b10
+    in  pins, 1          side 0b11
+    nop                  side 0b11
+    jmp x-- bitloop_r    side 0b10
+    out pins, 1          side 0b10
+    in  pins, 1          side 0b11
+    nop                  side 0b11
+    set x, 30            side 0b00   ; LRCLK -> 0
+.wrap

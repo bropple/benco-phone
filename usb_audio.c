@@ -25,6 +25,7 @@
 #include "tusb.h"
 #include "usb_audio.h"
 #include "mic.h"
+#include "spk.h"
 #include "trace.h"
 #include "hardware/structs/usb.h"
 #include "hardware/structs/usb_dpram.h"
@@ -41,6 +42,10 @@ uint32_t usb_audio_frames(void)      { return 0; }
 uint32_t usb_audio_underruns(void)   { return 0; }
 uint32_t usb_audio_drift_drops(void) { return 0; }
 uint32_t usb_audio_ep_recoveries(void) { return 0; }
+void     usb_audio_task(void)        {}
+bool     usb_audio_out_streaming(void){ return false; }
+bool     usb_audio_out_muted(void)   { return false; }
+uint32_t usb_audio_out_frames(void)  { return 0; }
 void     usb_audio_set_band(band_mode_t m) { (void)m; }
 band_mode_t usb_audio_band(void)      { return BAND_OFF; }
 const char *usb_audio_band_name(void) { return "off"; }
@@ -110,6 +115,13 @@ static inline int32_t bandpass(int32_t x) {
     return x;
 }
 
+// Advertised volume range. NOT the full -90..0 dB the table can express: hosts
+// map their slider linearly across whatever span we advertise, so a 90 dB range
+// crams everything useful into the top few percent of travel and the control is
+// unusable at the bottom. 30 dB puts the top 20 dB across two thirds of the
+// slider, which is what a handset actually needs.
+#define AUDIO_VOL_MIN_DB   (-30)
+
 // Host volume, Q15 linear, indexed by whole dB from -90 (index 0) to 0 (index 90).
 // UAC2 carries volume in 1/256 dB and we advertise 1 dB steps, so a table beats
 // dragging powf() into the image.
@@ -128,39 +140,46 @@ static const uint16_t vol_q15[91] = {
 static int32_t s_vol_q15 = 32768;            // 0 dB
 
 
-#define AUDIO_EP_NUM       (EPNUM_AUDIO_IN & 0x0fu)
-#define AUDIO_EP_ABORT_BIT (1u << USB_EP_ABORT_EP4_IN_LSB)
-TU_VERIFY_STATIC(AUDIO_EP_NUM == 4, "EP_ABORT bit constant assumes endpoint 4");
+#define AUDIO_EP_IN_NUM    (EPNUM_AUDIO_IN  & 0x0fu)
+#define AUDIO_EP_OUT_NUM   (EPNUM_AUDIO_OUT & 0x0fu)
+#define EP_IN_ABORT_BIT    (1u << USB_EP_ABORT_EP4_IN_LSB)
+#define EP_OUT_ABORT_BIT   (1u << USB_EP_ABORT_EP5_OUT_LSB)
+TU_VERIFY_STATIC(AUDIO_EP_IN_NUM  == 4, "EP_ABORT bit constant assumes IN endpoint 4");
+TU_VERIFY_STATIC(AUDIO_EP_OUT_NUM == 5, "EP_ABORT bit constant assumes OUT endpoint 5");
 
 static uint32_t s_ep_recoveries = 0;
 
-// WORKAROUND for a TinyUSB/RP2040 interaction. Confirmed on this board: the
-// firmware died with the SDK panic "ep %02X was already available"
-// (rp2040_usb.c:108), immediately after this file's tx callback returned.
+// WORKAROUND for a TinyUSB/RP2040 defect, hit twice on this board and confirmed
+// both times by the SDK panic "ep %02X was already available" (rp2040_usb.c:108).
 //
-// On SET_INTERFACE, audio_device.c re-arms the iso IN endpoint (line 1899) having
-// first force-cleared usbd's *software* busy flag (line 1872 -- whose own comment
-// reads "THIS IS A WORKAROUND!"). Because TUP_DCD_EDPT_ISO_ALLOC is defined for
-// RP2040, the endpoint-close paths in that function are compiled out, so nothing
-// clears the *hardware* buffer control. If the host reconfigures the interface
-// without ever polling the packet we already armed, AVAIL is still set and the
-// next arm panics -- and on a Pico panic() is an infinite breakpoint loop, i.e.
-// dead USB and a frozen board.
+// On SET_INTERFACE, audio_device.c re-arms an iso endpoint having first
+// force-cleared usbd's *software* busy flag (line 1872, whose own comment reads
+// "THIS IS A WORKAROUND!"). Because TUP_DCD_EDPT_ISO_ALLOC is defined for RP2040
+// the endpoint-close paths are compiled out -- for BOTH directions, see the
+// #ifndef guards at :1786 and :1815 -- so nothing clears the *hardware* buffer.
+// If the host reconfigures without consuming what was queued, AVAIL is still set
+// and the next arm panics. On a Pico panic() is an infinite breakpoint loop: a
+// dead board.
 //
-// usbd_edpt_close() is not an option: dcd_rp2040 never implements
-// dcd_edpt_close(). So clear it here with the datasheet's EP_ABORT sequence,
-// from the last point guaranteed to run before TinyUSB arms the endpoint.
-static void audio_ep_clear_stale(void) {
-    if (!(usb_dpram->ep_buf_ctrl[AUDIO_EP_NUM].in & USB_BUF_CTRL_AVAIL)) return;
+// Timing matters and differs per direction. The IN endpoint is armed from
+// tud_audio_tx_done_pre_load_cb, so we can clean up at the top of that callback.
+// The OUT endpoint is armed at :1930, BEFORE tud_audio_set_itf_cb at :1951, so
+// there is no app hook early enough -- hence usb_audio_task(), which sweeps from
+// the main loop and is therefore always ahead of the next SET_INTERFACE.
+//
+// usbd_edpt_close() is not an option: dcd_rp2040 never implements dcd_edpt_close.
+static void ep_clear_stale(uint32_t epnum, bool is_in, uint32_t abort_bit) {
+    io_rw_32 *bc = is_in ? &usb_dpram->ep_buf_ctrl[epnum].in
+                         : &usb_dpram->ep_buf_ctrl[epnum].out;
+    if (!(*bc & USB_BUF_CTRL_AVAIL)) return;
 
-    hw_set_bits(&usb_hw->abort, AUDIO_EP_ABORT_BIT);
+    hw_set_bits(&usb_hw->abort, abort_bit);
     // Bounded spin: a fix that can itself hang is no fix at all.
-    for (int i = 0; i < 1000 && !(usb_hw->abort_done & AUDIO_EP_ABORT_BIT); i++) {
+    for (int i = 0; i < 1000 && !(usb_hw->abort_done & abort_bit); i++) {
         tight_loop_contents();
     }
-    usb_dpram->ep_buf_ctrl[AUDIO_EP_NUM].in = 0;   // drop the stale AVAIL
-    hw_clear_bits(&usb_hw->abort, AUDIO_EP_ABORT_BIT);
-
+    *bc = 0;                                       // drop the stale AVAIL
+    hw_clear_bits(&usb_hw->abort, abort_bit);
     s_ep_recoveries++;
 }
 
@@ -172,6 +191,12 @@ static uint8_t  s_clk_valid = 1;
 static audio_control_range_4_n_t(1) s_freq_rng;
 
 // ---- stream state -----------------------------------------------------------
+static bool     s_out_streaming = false;
+static uint32_t s_out_frames    = 0;
+static bool     s_out_mute[CFG_TUD_AUDIO_FUNC_1_N_CHANNELS_RX + 1];
+static int16_t  s_out_volume[CFG_TUD_AUDIO_FUNC_1_N_CHANNELS_RX + 1];
+static int32_t  s_out_vol_q15 = 32768;      // host playback volume, linear Q15
+
 static bool     s_streaming  = false;
 static uint32_t s_frames     = 0;
 static uint32_t s_underruns  = 0;
@@ -194,6 +219,16 @@ uint32_t usb_audio_frames(void)    { return s_frames; }
 uint32_t usb_audio_underruns(void) { return s_underruns; }
 uint32_t usb_audio_drift_drops(void) { return s_drift_drops; }
 uint32_t usb_audio_ep_recoveries(void) { return s_ep_recoveries; }
+// Swept from the main loop: an endpoint armed while its stream is closed is
+// stale by definition, and must be cleared before TinyUSB re-arms it.
+void usb_audio_task(void) {
+    if (!s_streaming)     ep_clear_stale(AUDIO_EP_IN_NUM,  true,  EP_IN_ABORT_BIT);
+    if (!s_out_streaming) ep_clear_stale(AUDIO_EP_OUT_NUM, false, EP_OUT_ABORT_BIT);
+}
+
+bool     usb_audio_out_streaming(void) { return s_out_streaming; }
+bool     usb_audio_out_muted(void)     { return s_out_mute[0]; }
+uint32_t usb_audio_out_frames(void)    { return s_out_frames; }
 
 void usb_audio_set_gain(int g) {
     if (g < USB_AUDIO_GAIN_MIN) g = USB_AUDIO_GAIN_MIN;
@@ -241,7 +276,7 @@ bool tud_audio_tx_done_pre_load_cb(uint8_t rhport, uint8_t itf,
     TRACE(TR_TX_ENTER);
 
     // Must happen before TinyUSB arms the endpoint on our return. See above.
-    audio_ep_clear_stale();
+    ep_clear_stale(AUDIO_EP_IN_NUM, true, EP_IN_ABORT_BIT);
 
     // static, not stack: this runs deep inside tud_task() during a control
     // transfer. Single-threaded, so sharing one buffer across calls is safe.
@@ -282,6 +317,36 @@ bool tud_audio_tx_done_pre_load_cb(uint8_t rhport, uint8_t itf,
     return true;
 }
 
+// Host -> earpiece. Drain the endpoint FIFO into spk.c's elastic buffer; the
+// mute is applied here rather than in spk.c so the buffer keeps advancing and
+// unmuting doesn't replay stale audio.
+bool tud_audio_rx_done_pre_read_cb(uint8_t rhport, uint16_t n_bytes_received,
+                                   uint8_t func_id, uint8_t ep_out, uint8_t cur_alt_setting) {
+    (void)rhport; (void)func_id; (void)ep_out; (void)cur_alt_setting;
+
+    static int16_t pcm[CFG_TUD_AUDIO_EP_SZ_OUT / 2];
+    uint16_t n = n_bytes_received;
+    if (n > sizeof(pcm)) n = sizeof(pcm);
+    uint16_t got = tud_audio_read(pcm, n);
+    uint16_t samples = got / (uint16_t)sizeof(int16_t);
+
+    if (s_out_mute[0]) {
+        for (uint16_t i = 0; i < samples; i++) pcm[i] = 0;
+    } else if (s_out_vol_q15 != 32768) {          // host feature-unit volume
+        for (uint16_t i = 0; i < samples; i++)
+            pcm[i] = (int16_t)(((int32_t)pcm[i] * s_out_vol_q15) >> 15);
+    }
+    spk_usb_push(pcm, samples);
+    s_out_frames++;
+    return true;
+}
+
+bool tud_audio_rx_done_post_read_cb(uint8_t rhport, uint16_t n_bytes_received,
+                                    uint8_t func_id, uint8_t ep_out, uint8_t cur_alt_setting) {
+    (void)rhport; (void)n_bytes_received; (void)func_id; (void)ep_out; (void)cur_alt_setting;
+    return true;
+}
+
 bool tud_audio_tx_done_post_load_cb(uint8_t rhport, uint16_t n_bytes_copied,
                                     uint8_t itf, uint8_t ep_in, uint8_t cur_alt_setting) {
     (void)rhport; (void)n_bytes_copied; (void)itf; (void)ep_in; (void)cur_alt_setting;
@@ -297,22 +362,38 @@ bool tud_audio_set_itf_cb(uint8_t rhport, tusb_control_request_t const *p_reques
     (void)rhport;
     TRACE(TR_SETITF_ENTER);
     uint8_t alt = (uint8_t)TU_U16_LOW(p_request->wValue);
+    uint8_t itf = (uint8_t)TU_U16_LOW(p_request->wIndex);
 
-    s_streaming = (alt != 0);
-    if (s_streaming) {                 // fresh stream: clear filter + counters
-        s_dc_acc    = 0;
-        bp_hp1 = bp_hp2 = bp_lp1 = bp_lp2 = 0;
-        s_frames    = 0;
-        s_underruns = 0;
+    // Two AS interfaces now, so the interface number decides which direction.
+    if (itf == ITF_AUDIO_OUT) {
+        s_out_streaming = (alt != 0);
+        if (s_out_streaming) s_out_frames = 0;
+        spk_usb_enable(s_out_streaming);      // also clears the elastic buffer
+    } else {
+        s_streaming = (alt != 0);
+        if (s_streaming) {             // fresh stream: clear filter + counters
+            s_dc_acc    = 0;
+            bp_hp1 = bp_hp2 = bp_lp1 = bp_lp2 = 0;
+            s_frames    = 0;
+            s_underruns = 0;
+        }
     }
     TRACE(TR_SETITF_EXIT);
     return true;
 }
 
 bool tud_audio_set_itf_close_EP_cb(uint8_t rhport, tusb_control_request_t const *p_request) {
-    (void)rhport; (void)p_request;
+    (void)rhport;
     TRACE(TR_CLOSEEP_ENTER);
-    s_streaming = false;
+    uint8_t itf = (uint8_t)TU_U16_LOW(p_request->wIndex);
+    if (itf == ITF_AUDIO_OUT) {
+        s_out_streaming = false;
+        spk_usb_enable(false);
+        ep_clear_stale(AUDIO_EP_OUT_NUM, false, EP_OUT_ABORT_BIT);
+    } else {
+        s_streaming = false;
+        ep_clear_stale(AUDIO_EP_IN_NUM, true, EP_IN_ABORT_BIT);
+    }
     TRACE(TR_CLOSEEP_EXIT);
     return true;
 }
@@ -351,7 +432,33 @@ bool tud_audio_set_req_entity_cb(uint8_t rhport, tusb_control_request_t const *p
 
     TU_VERIFY(p_request->bRequest == AUDIO_CS_REQ_CUR);   // no SET RANGE support
 
-    if (entityID == 2) {                                   // feature unit
+    if (entityID == 6) {                                   // playback feature unit
+        switch (ctrlSel) {
+            case AUDIO_FU_CTRL_MUTE:
+                TU_VERIFY(p_request->wLength == sizeof(audio_control_cur_1_t));
+                TU_VERIFY(channelNum < TU_ARRAY_SIZE(s_out_mute));
+                s_out_mute[channelNum] = ((audio_control_cur_1_t *)pBuff)->bCur;
+                return true;
+            case AUDIO_FU_CTRL_VOLUME: {
+                TU_VERIFY(p_request->wLength == sizeof(audio_control_cur_2_t));
+                TU_VERIFY(channelNum < TU_ARRAY_SIZE(s_out_volume));
+                int16_t cur = (int16_t)((audio_control_cur_2_t *)pBuff)->bCur;
+                if (cur > 0)         cur = 0;
+                if (cur < AUDIO_VOL_MIN_DB * 256) cur = AUDIO_VOL_MIN_DB * 256;
+                s_out_volume[channelNum] = cur;
+                if (channelNum == 0) {            // master drives the gain
+                    int idx = 90 + (cur / 256);
+                    if (idx < 0)  idx = 0;
+                    if (idx > 90) idx = 90;
+                    s_out_vol_q15 = vol_q15[idx];
+                }
+                return true;
+            }
+            default: return false;
+        }
+    }
+
+    if (entityID == 2) {                                   // capture feature unit
         switch (ctrlSel) {
             case AUDIO_FU_CTRL_MUTE:
                 TU_VERIFY(p_request->wLength == sizeof(audio_control_cur_1_t));
@@ -364,7 +471,7 @@ bool tud_audio_set_req_entity_cb(uint8_t rhport, tusb_control_request_t const *p
                 TU_VERIFY(channelNum < TU_ARRAY_SIZE(s_volume));
                 int16_t cur = (int16_t)((audio_control_cur_2_t *)pBuff)->bCur;
                 if (cur > 0)          cur = 0;         // clamp to the advertised
-                if (cur < -90 * 256)  cur = -90 * 256; // -90..0 dB range
+                if (cur < AUDIO_VOL_MIN_DB * 256) cur = AUDIO_VOL_MIN_DB * 256;
                 s_volume[channelNum] = cur;
                 if (channelNum == 0) {                 // master drives the gain
                     int idx = 90 + (cur / 256);
@@ -387,7 +494,7 @@ bool tud_audio_get_req_entity_cb(uint8_t rhport, tusb_control_request_t const *p
     uint8_t ctrlSel    = TU_U16_HIGH(p_request->wValue);
     uint8_t entityID   = TU_U16_HIGH(p_request->wIndex);
 
-    if (entityID == 1) {                                   // input terminal (the mic)
+    if (entityID == 1 || entityID == 5) {                  // input terminals
         TRACE(TR_GETENT_TERM);
         if (ctrlSel == AUDIO_TE_CTRL_CONNECTOR) {
             audio_desc_channel_cluster_t ret = {
@@ -400,7 +507,34 @@ bool tud_audio_get_req_entity_cb(uint8_t rhport, tusb_control_request_t const *p
         return false;
     }
 
-    if (entityID == 2) {                                   // feature unit
+    if (entityID == 6) {                                   // playback feature unit
+        TRACE(TR_GETENT_FU);
+        switch (ctrlSel) {
+            case AUDIO_FU_CTRL_MUTE:
+                TU_VERIFY(channelNum < TU_ARRAY_SIZE(s_out_mute));
+                return tud_control_xfer(rhport, p_request, &s_out_mute[channelNum], 1);
+            case AUDIO_FU_CTRL_VOLUME:
+                TU_VERIFY(channelNum < TU_ARRAY_SIZE(s_out_volume));
+                switch (p_request->bRequest) {
+                    case AUDIO_CS_REQ_CUR:
+                        return tud_control_xfer(rhport, p_request, &s_out_volume[channelNum],
+                                                sizeof(s_out_volume[channelNum]));
+                    case AUDIO_CS_REQ_RANGE: {
+                        audio_control_range_2_n_t(1) ret;
+                        ret.wNumSubRanges = 1;
+                        ret.subrange[0].bMin = AUDIO_VOL_MIN_DB * 256;
+                        ret.subrange[0].bMax =                   0;
+                        ret.subrange[0].bRes =                 256;
+                        return tud_audio_buffer_and_schedule_control_xfer(rhport, p_request,
+                                                                         &ret, sizeof(ret));
+                    }
+                    default: return false;
+                }
+            default: return false;
+        }
+    }
+
+    if (entityID == 2) {                                   // capture feature unit
         TRACE(TR_GETENT_FU);
         switch (ctrlSel) {
             case AUDIO_FU_CTRL_MUTE:
@@ -424,9 +558,9 @@ bool tud_audio_get_req_entity_cb(uint8_t rhport, tusb_control_request_t const *p
                         //   "Unlikely small volume range (=180)".
                         audio_control_range_2_n_t(1) ret;
                         ret.wNumSubRanges = 1;
-                        ret.subrange[0].bMin = -90 * 256;  // -90 dB
-                        ret.subrange[0].bMax =        0;   //   0 dB
-                        ret.subrange[0].bRes =      256;   //   1 dB steps
+                        ret.subrange[0].bMin = AUDIO_VOL_MIN_DB * 256;
+                        ret.subrange[0].bMax =                   0;
+                        ret.subrange[0].bRes =                 256;   // 1 dB steps
                         return tud_audio_buffer_and_schedule_control_xfer(rhport, p_request,
                                                                          &ret, sizeof(ret));
                     }

@@ -17,10 +17,11 @@ add_executable(benco_phone
     mic.c
     usb_audio.c
     trace.c
+    spk.c
 )
 
-# I2S receiver program for the ICS-43434 -> generates i2s_mic.pio.h
-pico_generate_pio_header(benco_phone ${CMAKE_CURRENT_LIST_DIR}/i2s_mic.pio)
+# I2S receiver program for the ICS-43434 -> generates i2s_duplex.pio.h
+pico_generate_pio_header(benco_phone ${CMAKE_CURRENT_LIST_DIR}/i2s_duplex.pio)
 
 # tusb_config.h + descriptors live in this dir
 target_include_directories(benco_phone PRIVATE ${CMAKE_CURRENT_LIST_DIR})
@@ -58,8 +59,9 @@ add_executable(benco_phone_noaudio
     mic.c
     usb_audio.c
     trace.c
+    spk.c
 )
-pico_generate_pio_header(benco_phone_noaudio ${CMAKE_CURRENT_LIST_DIR}/i2s_mic.pio)
+pico_generate_pio_header(benco_phone_noaudio ${CMAKE_CURRENT_LIST_DIR}/i2s_duplex.pio)
 target_compile_definitions(benco_phone_noaudio PRIVATE BENCO_USB_AUDIO=0 PICO_STACK_SIZE=0x1000
                            PICO_PANIC_FUNCTION=benco_panic)
 target_include_directories(benco_phone_noaudio PRIVATE ${CMAKE_CURRENT_LIST_DIR})
