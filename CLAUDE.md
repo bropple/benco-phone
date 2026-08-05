@@ -12,7 +12,7 @@ This drop implements three subsystems:
    through a digital isolator to ring the real electromechanical bell. CONFIRMED
    RINGING on hardware. (An earlier 100 kHz SPWM design was abandoned: it dissipated
    ~136 W hard-switching the 47 nF H-bridge output caps and collapsed the rail to
-   ~62 V. Recover it from git if ever needed: `git show f9294f0:ringer.c`.)
+   ~62 V. Archived with a full write-up in `old/` — read the warning before running it.)
 2. **USB HID + CDC** — rotary dial decodes to keypad keystrokes; hook switch sends
    an HID telephony report; CDC command line triggers/tests the ringer.
 3. **Microphone capture** — ICS-43434 I2S mic via PIO + DMA, 16 kHz / 24-bit mono,
@@ -62,6 +62,7 @@ side) is the real guarantee. Don't rely on code alone.
                       bit-alignment note). ONE state machine on purpose: two would need
                       hand-maintained cycle alignment.
 - `schematics/`     — Base + Upper/Lower Handset PDFs (mic U31, earpiece MAX98357A U32)
+- `old/`            — abandoned implementations, kept for the reasoning. Not built.
 - `usb_descriptors.c` — composite CDC + HID descriptors (keyboard + telephony hook)
 - `tusb_config.h`   — TinyUSB config (CDC + HID + UAC2 audio IN)
 - `main.c`          — init + main loop: USB task, dial→HID, hook events, CDC parser
@@ -121,6 +122,11 @@ These are runtime-only; they compile fine as-is. Confirm on hardware, then edit:
    digital path can run nearer unity.
 4. **Sidetone.** Mic into earpiece so the user hears themselves. Needs the acoustic
    feedback margin measured first — see the full-duplex notes at the top of `spk.c`.
+5. **Revisit playback defaults if the receiver changes.** `SPKEQ WARM` (single-pole LP
+   at 3 kHz) and `SPKVOL 25` are tuned for the small, bright stock earpiece. Swapping in
+   a full-range driver would likely want `SPKEQ FLAT` as the default and a different
+   level — and would also change the answer on the series resistor in item 3, since a
+   different driver has a different sensitivity.
 
 ## Bring-up order (do NOT skip)
 1. USB-only, **12 V disconnected**. Flash, confirm enumeration, exercise dial/hook via
