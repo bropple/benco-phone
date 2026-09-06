@@ -8,18 +8,56 @@
 // the DMA block length, and the band-pass coefficients in usb_audio.c.
 //
 // Dropped from 48 kHz to 16 kHz to fix signal integrity on the long handset cable.
-// Bench analysis of a capture found ~230-290 single-bit errors/sec on DIN, 1-3
-// samples wide, 84% of them during speech, amplitudes clustered on powers of two.
-// fs*64 puts BCLK at 1.024 MHz instead of 3.072 MHz — a 3x slower edge rate.
-//
-// !! OUT OF SPEC !!  The ICS-43434 datasheet specifies 23 kHz to 51.6 kHz, and
-// below roughly 20 kHz WS these parts can drop into sleep and emit nothing. If
-// `MIC` reports peak=0 while blocks climbs, set this to 24000u: still in spec,
-// still halves BCLK to 1.536 MHz. Changing it is a COMPILE ERROR until the
-// band-pass coefficients in usb_audio.c are regenerated for the new rate.
+// !! OUT OF SPEC !!  The ICS-43434 datasheet specifies 23 kHz to 51.6 kHz. Changing
+// this is a COMPILE ERROR until the band-pass coefficients in usb_audio.c are
+// regenerated for the new rate.
 #define MIC_SAMPLE_RATE_HZ  16000u
 
-// Frames per DMA block. 32 frames = 2 ms at 16 kHz; ping-pong buffering gives
+// Bounds for the runtime override below. The low end is well under anything
+// usable and exists only so a fat-fingered RATE cannot stall the state machine;
+// the high end is the ICS-43434's specified 51.6 kHz ceiling rounded down.
+#define MIC_RATE_MIN_HZ     8000u
+#define MIC_RATE_MAX_HZ     48000u
+
+// Boot pad settings for BCLK / LRCLK / DOUT. 4 mA + FAST slew. Note SLOW is the
+// RP2040 reset default, so the old "2 mA + slow slew" setting only ever changed
+// the drive strength -- fast slew was never actually tried until 2026-09-06.
+// This is the configuration every clean measurement in CLAUDE.md was taken under,
+// with the 33R series resistors fitted; ship what was measured.
+// BCLK/LRCLK. Measured optimum, DOUT held at 12 mA FAST, >=bucket14 per Mframe:
+//     4 mA fast : 131.9    (1.82x worse, p=1.4e-12)
+//     8 mA fast :  72.4    <- best
+//    12 mA fast : 314.0    (4.33x worse, p=1e-103)
+// U-SHAPED. Drive strength here is an impedance match, not a "more/less is better"
+// knob: too weak over-damps and is still settling at the latch, too strong rings.
+// The optimum is where Zdriver + 33R ~= the cable's ~100 ohm Z0. Do not nudge this
+// in either direction without re-measuring; both neighbours are much worse.
+#define MIC_PAD_DEFAULT_MA   8u
+#define MIC_PAD_DEFAULT_SLOW false
+
+// DOUT gets its OWN setting, and it is the STRONGEST the pad offers. That is not
+// a typo, and it is the opposite of what "reduce the aggressor" intuition predicts.
+//
+// Measured 2026-09-06, same song, same session, rms held at 0.19 %FS, counting
+// >=bucket14 detections per Mframe with the earpiece playing:
+//     DOUT  2 mA slow : 150.9      <- weakest edge, WORST
+//     DOUT  4 mA fast : 139.3         (not significantly different, p=0.33)
+//     DOUT 12 mA fast :  78.7      <- strongest edge, BEST (0.52x, p=1.3e-14)
+//
+// Why: with the 33R series resistors fitted, what matters is SETTLING, not slew
+// rate. A 2 mA pad has high output impedance; add 33R and the total is far above
+// the cable's Z0, so the line is badly over-damped and the edge is still moving
+// when DIN is latched. A 12 mA pad has low output impedance, so 12 mA + 33R lands
+// near a real source-series match and the edge settles cleanly well before the
+// latch. Crosstalk here is about residual motion at the sampling instant, not
+// about dV/dt.
+//
+// DOUT is ~99% of the remaining error population (it collapses 112x when playback
+// stops), so this one setting matters more than anything else in this header.
+#define MIC_DOUT_DEFAULT_MA   12u
+#define MIC_DOUT_DEFAULT_SLOW false
+
+// Frames per DMA block. 32 frames = 1.33 ms at 24 kHz; ping-pong buffering gives
 // mic_task() a full block period to consume one before it's refilled.
 #define MIC_BLOCK_FRAMES    32u
 
@@ -29,6 +67,14 @@
 // Full-scale magnitude of a 24-bit sample.
 #define MIC_FULL_SCALE      8388607
 
+// Log2 buckets for the click-amplitude histogram: bucket N holds detections whose
+// deviation from the window median landed in [2^N, 2^(N+1)). 25 covers the whole
+// 24-bit range. A single flipped bit N produces a deviation of very nearly 2^N, so
+// real cable errors pile into a few high buckets while the declicker's own
+// false-alarm floor sits down among the low ones -- which is the whole point:
+// the raw count cannot tell those two populations apart, and this can.
+#define MIC_CLICK_BINS 25u
+
 typedef struct {
     uint32_t clicks;      // impulsive single-bit errors repaired by the declicker
     uint32_t blocks;      // blocks decoded since the last read
@@ -36,6 +82,9 @@ typedef struct {
     int32_t  rms;         // RMS over those blocks
     uint32_t overruns;    // DMA blocks lost because mic_task() was too slow
     uint32_t dropped;     // mono samples dropped because the FIFO was full
+    uint32_t elapsed_us;  // wall time covered by this interval, for clicks/sec
+    uint32_t click_hist[MIC_CLICK_BINS];  // log2(deviation) distribution of the clicks
+    int32_t  click_max;   // largest single deviation seen, 24-bit units
 } mic_stats_t;
 
 void     mic_init(void);                 // start PIO + DMA capture (run before spk_init)
@@ -58,9 +107,24 @@ void     mic_capture_enable(bool en);
 bool     mic_capture_enabled(void);
 
 // Median declicker: repairs the impulsive single-bit errors that the long handset
-// cable induces on DIN. On by default; turn it off to measure the raw error rate.
+// cable induces on DIN. On by default. Turning it OFF stops the repair but NOT
+// the detection, so `MIC clicks=` still reports the raw cable error rate -- that
+// is the whole point of the switch.
 void     mic_set_declick(bool en);
 bool     mic_declick(void);
+
+// ---- signal-integrity bench knobs ------------------------------------------
+// Live BCLK/edge-rate controls for SISWEEP. See the long note in mic.c: these
+// move the mic clock only, while every downstream stage stays built for
+// MIC_SAMPLE_RATE_HZ, so an override pitch-shifts audio and is a measurement
+// mode rather than an operating one.
+void     mic_set_sample_rate_hz(uint32_t fs);   // clamped to MIC_RATE_MIN/MAX_HZ
+void     mic_set_pad_drive(uint32_t ma, bool slow);   // BCLK + LRCLK only
+void     mic_set_dout_drive(uint32_t ma, bool slow);  // DOUT alone (the aggressor)
+uint32_t mic_pad_ma(void);
+bool     mic_pad_slow(void);
+uint32_t mic_dout_ma(void);
+bool     mic_dout_slow(void);
 size_t   mic_read(int32_t *dst, size_t max);   // returns samples actually read
 size_t   mic_available(void);
 

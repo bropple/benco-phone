@@ -55,7 +55,7 @@ static volatile spk_src_t s_src   = SPK_SILENT;
 // Elastic buffer for USB playback. The host's frame clock and our PIO clock are
 // independent, so the fill level drifts; we absorb it by dropping when full and
 // repeating the last sample when dry, both counted. ~2 samples/sec, inaudible.
-#define URB_LEN 512u                                  // power of two, 32 ms at 16 kHz
+#define URB_LEN 512u                                  // power of two, 21 ms at 24 kHz
 static int16_t  s_urb[URB_LEN];
 static volatile uint32_t s_uhead = 0, s_utail = 0;
 static volatile uint32_t s_uover = 0, s_uunder = 0;
@@ -167,7 +167,40 @@ static inline int16_t urb_pop(void) {
     return s_ulast;
 }
 
+// xorshift32: cheap, and we only need "many bits changing every frame", not
+// statistical quality.
+static uint32_t s_stress_rng = 0x12345678u;
+static int      s_stress_pct = 0;
+static inline uint32_t xs32(void) {
+    uint32_t x = s_stress_rng;
+    x ^= x << 13; x ^= x >> 17; x ^= x << 5;
+    return s_stress_rng = x;
+}
+
+void spk_stress(int level_pct) {
+    if (level_pct < 0)   level_pct = 0;
+    if (level_pct > 100) level_pct = 100;
+    s_stress_pct = level_pct;
+    s_src = level_pct ? SPK_STRESS : SPK_SILENT;
+}
+int spk_stress_pct(void) { return s_stress_pct; }
+
 static void fill_block(uint32_t *w) {
+    if (s_src == SPK_STRESS) {
+        // Anti-phase: the amp averages the slots to zero and stays silent, while
+        // DOUT sees a full-width random transition every frame. Deliberately
+        // bypasses voice() and the master volume -- the electrical amplitude IS
+        // the experiment, and filtering it would correlate successive samples and
+        // reduce the bit toggling we are trying to maximise.
+        for (uint32_t f = 0; f < SPK_BLOCK_FRAMES; f++) {
+            int32_t v = (int32_t)(xs32() & 0x00FFFFFFu) - 0x800000;
+            if (v < -0x7FFFFF) v = -0x7FFFFF;          // so -v stays in 24-bit range
+            v = (int32_t)(((int64_t)v * s_stress_pct) / 100);
+            w[f * 2u]      = ((uint32_t)(( v) & 0x00FFFFFF)) << SPK_DATA_SHIFT;
+            w[f * 2u + 1u] = ((uint32_t)((-v) & 0x00FFFFFF)) << SPK_DATA_SHIFT;
+        }
+        return;
+    }
     if (s_src == SPK_USB) {
         for (uint32_t f = 0; f < SPK_BLOCK_FRAMES; f++) {
             int32_t s24 = (int32_t)urb_pop() << 8;     // 16-bit -> 24-bit
@@ -256,10 +289,16 @@ void spk_task(void) {
 void spk_tone(uint32_t hz, int level_pct) {
     if (level_pct < 0)   level_pct = 0;
     if (level_pct > 100) level_pct = 100;
-    if (hz > MIC_SAMPLE_RATE_HZ / 2u) hz = MIC_SAMPLE_RATE_HZ / 2u;   // no aliasing
+    // Live rate, not the macro: SISWEEP moves the I2S clock at runtime, so the
+    // phase step has to be computed against the rate in force NOW or the tone
+    // lands an octave out. It is a snapshot -- a later rate change detunes an
+    // already-running tone until spk_tone() is called again, which is why
+    // si_sweep_enter_step() re-issues it at every step.
+    uint32_t fs = mic_sample_rate_hz();
+    if (hz > fs / 2u) hz = fs / 2u;                                   // no aliasing
 
     // phase step for one cycle per (fs/hz) samples, in 32-bit phase units
-    s_phase_inc = (uint32_t)(((uint64_t)hz << 32) / MIC_SAMPLE_RATE_HZ);
+    s_phase_inc = (uint32_t)(((uint64_t)hz << 32) / fs);
     s_hz    = hz;
     s_level = level_pct;
     s_src   = (hz && level_pct) ? SPK_TONE : SPK_SILENT;

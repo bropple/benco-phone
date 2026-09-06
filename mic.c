@@ -67,6 +67,10 @@ static uint32_t s_stat_blocks = 0;
 static int32_t  s_stat_peak   = 0;
 static uint64_t s_stat_sumsq  = 0;
 static uint32_t s_stat_count  = 0;
+// Wall clock over the reported interval, so click counts can be normalised to
+// errors/sec. Comparing two runs by raw count only works if both ran the same
+// length, which nobody types accurately by hand.
+static absolute_time_t s_stat_t0;
 
 // ---- bring-up diagnostics --------------------------------------------------
 static uint32_t s_raw[MIC_RAW_SNAP];         // first words of the last block, verbatim
@@ -80,12 +84,16 @@ static volatile bool s_hist_arm = true;      // MICRAW requests one histogram pa
 // with amplitudes clustered on powers of two. Lowering BCLK (see
 // MIC_SAMPLE_RATE_HZ) attacks the cause; this repairs whatever still gets
 // through, and doubles as the instrument that tells us how well that worked.
+// It is still LOAD-BEARING as of 2026-09-06: at 24 kHz with broadband audio playing
+// out of the earpiece, ~230 single-bit errors/Mframe still arrive (they vanish if the
+// aggressor is only a slow sine, which is how an earlier test missed them). Audio
+// sounds clean because this repairs them. See CLAUDE.md.
 //
 // A 9-tap running median with a robust (MAD-derived) sigma: a sample more than
 // DECLICK_K sigma off the window median AND more than DECLICK_MIN_DEV away in
 // absolute terms is replaced by the median. Median and MAD are both immune to
 // the outlier they are being used to detect, which a mean/stddev pair is not.
-// Costs 4 samples of latency (0.25 ms at 16 kHz).
+// Costs 4 samples of latency (0.17 ms at 24 kHz).
 //
 // Thresholds are TUNED, not guessed. Swept against a bench capture whose error
 // rate had been measured independently at ~290/sec:
@@ -106,6 +114,17 @@ static int32_t  dcl_win[DECLICK_TAPS];
 static bool     s_declick = true;
 static uint32_t s_clicks  = 0;
 
+// Amplitude distribution of the detections. The bare count is not a usable
+// measure of cable quality: bench data (2026-09-05, 32 kHz, 33R series
+// resistors) put it at a flat ~10/sec across a 4x range of pad drive AND across
+// a 20x range of signal level, including near-silence -- i.e. it was reporting
+// this detector's own false-alarm rate, not the cable. What DID move with the
+// pad settings was the amplitude: slow slew produced deviations up to 99.96%FS
+// against a 0.26%FS noise floor, fast slew capped them near 26%FS. So log the
+// magnitudes, not just the tally.
+static uint32_t s_click_hist[MIC_CLICK_BINS];
+static int32_t  s_click_max = 0;
+
 static void isort9(int32_t *v) {
     for (uint32_t i = 1; i < DECLICK_TAPS; i++) {
         int32_t k = v[i]; int32_t j = (int32_t)i - 1;
@@ -125,8 +144,12 @@ static int32_t declick_push(int32_t x) {
     int32_t med = tmp[DECLICK_HALF];
 
     int32_t c = dcl_win[DECLICK_HALF];
-    if (!s_declick) return c;
 
+    // Detection runs UNCONDITIONALLY; s_declick gates only the repair. `DECLICK
+    // OFF` is the instrument setting -- it has to keep counting or `MIC clicks=`
+    // reads a flat 0 and the raw cable error rate is unmeasurable. (This used to
+    // bail out here, which quietly made the documented "DECLICK OFF, then read
+    // clicks=" measurement always report zero errors.)
     for (uint32_t i = 0; i < DECLICK_TAPS; i++) {
         int32_t d = dcl_win[i] - med;
         tmp[i] = (d < 0) ? -d : d;
@@ -137,7 +160,16 @@ static int32_t declick_push(int32_t x) {
 
     int32_t dev = c - med;
     if (dev < 0) dev = -dev;
-    if (dev > DECLICK_K * sigma && dev > DECLICK_MIN_DEV) { s_clicks++; return med; }
+    if (dev > DECLICK_K * sigma && dev > DECLICK_MIN_DEV) {
+        s_clicks++;
+        // Bucket by log2(dev): a single flipped bit N lands almost exactly on 2^N.
+        // The |1u guards __builtin_clz(0), which is undefined.
+        uint32_t bin = 31u - (uint32_t)__builtin_clz((uint32_t)dev | 1u);
+        if (bin >= MIC_CLICK_BINS) bin = MIC_CLICK_BINS - 1u;
+        s_click_hist[bin]++;
+        if (dev > s_click_max) s_click_max = dev;
+        return s_declick ? med : c;      // count either way, substitute only if on
+    }
     return c;
 }
 
@@ -209,6 +241,78 @@ static void mic_dma_init(void) {
     dma_channel_start(s_dma_a);
 }
 
+// ---- runtime knobs (signal-integrity bench sweep) ---------------------------
+// BCLK is fs*64 and the PIO burns 4 cycles per BCLK, so the sample rate is the
+// single knob that sets edge rate on the handset cable. These let SISWEEP walk
+// rate and pad drive without a reflash, which is the only practical way to find
+// where the cable actually breaks down: one flash, one table.
+//
+// A live rate change rewrites the clock divider ONLY. The state machine keeps
+// shifting 32-bit words and the ping-pong DMA chain never loses word alignment,
+// so capture continues across the change -- the mic just re-locks to the new
+// BCLK (hence the settle reload). Everything downstream is still built for the
+// COMPILE-TIME rate: the USB endpoint size, the band-pass coefficients and the
+// spk elastic buffer all assume MIC_SAMPLE_RATE_HZ, so audio is pitch-shifted
+// and the USB FIFO drops while an override is in effect. That is fine for
+// counting cable errors, which happens in mic_task() well upstream of any of it.
+// This is a bench instrument, not an operating mode.
+static uint32_t s_fs      = MIC_SAMPLE_RATE_HZ;
+static uint32_t s_pad_ma   = MIC_PAD_DEFAULT_MA;
+static bool     s_pad_slow = MIC_PAD_DEFAULT_SLOW;
+static uint32_t s_dout_ma   = MIC_DOUT_DEFAULT_MA;
+static bool     s_dout_slow = MIC_DOUT_DEFAULT_SLOW;
+
+static float pio_clkdiv_for_rate(uint32_t fs) {
+    return (float)clock_get_hz(clk_sys) / (float)(fs * 256u);
+}
+
+void mic_set_sample_rate_hz(uint32_t fs) {
+    if (fs < MIC_RATE_MIN_HZ) fs = MIC_RATE_MIN_HZ;
+    if (fs > MIC_RATE_MAX_HZ) fs = MIC_RATE_MAX_HZ;
+    s_fs = fs;
+    if (!s_running) return;                     // mic_pio_init picks it up instead
+    pio_sm_set_clkdiv(MIC_PIO, MIC_SM, pio_clkdiv_for_rate(fs));
+    pio_sm_clkdiv_restart(MIC_PIO, MIC_SM);
+    s_settle = MIC_SETTLE_BLOCKS;               // mic re-locks; ignore the transition
+}
+
+// Drive strength + slew on the lines we source into the cable. DIN is an input
+// and has nothing to set.
+//
+// The clocks and DOUT are set SEPARATELY. Both currently want FAST, but DOUT is
+// the one that was measured: driving it harder halves the error rate, because
+// with 33R in series a weak pad is over-damped and still slewing at the latch.
+// See the table above MIC_DOUT_DEFAULT_MA -- weakest edge measured WORST.
+static uint32_t quantise_ma(uint32_t ma) {
+    return (ma >= 12u) ? 12u : (ma >= 8u) ? 8u : (ma >= 4u) ? 4u : 2u;
+}
+static enum gpio_drive_strength ds_for(uint32_t ma) {
+    return (ma >= 12u) ? GPIO_DRIVE_STRENGTH_12MA :
+           (ma >=  8u) ? GPIO_DRIVE_STRENGTH_8MA  :
+           (ma >=  4u) ? GPIO_DRIVE_STRENGTH_4MA  :
+                         GPIO_DRIVE_STRENGTH_2MA;
+}
+static void apply_pad(uint pin, uint32_t ma, bool slow) {
+    gpio_set_drive_strength(pin, ds_for(ma));
+    gpio_set_slew_rate(pin, slow ? GPIO_SLEW_RATE_SLOW : GPIO_SLEW_RATE_FAST);
+}
+
+void mic_set_pad_drive(uint32_t ma, bool slow) {      // BCLK + LRCLK
+    s_pad_ma = quantise_ma(ma); s_pad_slow = slow;
+    apply_pad(PIN_I2S_BCLK,  s_pad_ma, slow);
+    apply_pad(PIN_I2S_LRCLK, s_pad_ma, slow);
+}
+
+void mic_set_dout_drive(uint32_t ma, bool slow) {     // DOUT alone
+    s_dout_ma = quantise_ma(ma); s_dout_slow = slow;
+    apply_pad(PIN_I2S_DOUT, s_dout_ma, slow);
+}
+
+uint32_t mic_pad_ma(void)    { return s_pad_ma; }
+bool     mic_pad_slow(void)  { return s_pad_slow; }
+uint32_t mic_dout_ma(void)   { return s_dout_ma; }
+bool     mic_dout_slow(void) { return s_dout_slow; }
+
 // ---- PIO -------------------------------------------------------------------
 static void mic_pio_init(void) {
     uint off = pio_add_program(MIC_PIO, &i2s_duplex_program);
@@ -225,18 +329,8 @@ static void mic_pio_init(void) {
     // discarded slot reads as silence instead of floating.
     gpio_set_pulls(PIN_I2S_DIN, false, true);
 
-    // Slowest edges the pad can produce on the clocks. The handset cable is long
-    // and unterminated, so fast edges ring and reflect -- which is what puts the
-    // single-bit errors on DIN. 2 mA + slow slew trades drive for edge rate; at
-    // 1.024 MHz BCLK there is an enormous timing margin to spend on this.
-    gpio_set_drive_strength(PIN_I2S_BCLK,  GPIO_DRIVE_STRENGTH_2MA);
-    gpio_set_drive_strength(PIN_I2S_LRCLK, GPIO_DRIVE_STRENGTH_2MA);
-    gpio_set_slew_rate(PIN_I2S_BCLK,  GPIO_SLEW_RATE_SLOW);
-    gpio_set_slew_rate(PIN_I2S_LRCLK, GPIO_SLEW_RATE_SLOW);
-    // DOUT runs down the same cable as DIN, so it is an aggressor on exactly the
-    // line we just spent effort cleaning up. Same treatment.
-    gpio_set_drive_strength(PIN_I2S_DOUT, GPIO_DRIVE_STRENGTH_2MA);
-    gpio_set_slew_rate(PIN_I2S_DOUT, GPIO_SLEW_RATE_SLOW);
+    mic_set_pad_drive(MIC_PAD_DEFAULT_MA, MIC_PAD_DEFAULT_SLOW);
+    mic_set_dout_drive(MIC_DOUT_DEFAULT_MA, MIC_DOUT_DEFAULT_SLOW);
 
     pio_sm_config c = i2s_duplex_program_get_default_config(off);
     sm_config_set_sideset_pins(&c, PIN_I2S_BCLK);       // +0 = BCLK, +1 = LRCLK
@@ -247,8 +341,7 @@ static void mic_pio_init(void) {
     // No FIFO join: full duplex needs both halves, 4 entries each.
 
     // 64 BCLK/frame * 4 PIO cycles per BCLK = 256 cycles per frame.
-    sm_config_set_clkdiv(&c, (float)clock_get_hz(clk_sys) /
-                             (float)(MIC_SAMPLE_RATE_HZ * 256u));
+    sm_config_set_clkdiv(&c, pio_clkdiv_for_rate(s_fs));
 
     pio_sm_init(MIC_PIO, MIC_SM, off + i2s_duplex_offset_entry_point, &c);
     pio_sm_set_enabled(MIC_PIO, MIC_SM, true);
@@ -258,13 +351,14 @@ static void mic_pio_init(void) {
 void mic_init(void) {
     mic_pio_init();
     mic_dma_init();
+    s_stat_t0 = get_absolute_time();
     s_running = true;
 }
 
 bool     mic_running(void)        { return s_running; }
 PIO      mic_pio(void)            { return MIC_PIO; }
 uint     mic_sm(void)             { return MIC_SM; }
-uint32_t mic_sample_rate_hz(void) { return MIC_SAMPLE_RATE_HZ; }
+uint32_t mic_sample_rate_hz(void) { return s_fs; }   // live rate, not the macro
 
 // Capture runs continuously once enabled. It is NOT gated on the host opening the
 // stream: TinyUSB arms the first iso packet inside SET_INTERFACE, *before*
@@ -304,6 +398,15 @@ void mic_stats_read(mic_stats_t *out) {
     out->overruns = s_overruns;
     out->dropped  = s_dropped;
     out->clicks   = s_clicks;
+    out->click_max = s_click_max;
+    for (uint32_t i = 0; i < MIC_CLICK_BINS; i++) {
+        out->click_hist[i] = s_click_hist[i];
+        s_click_hist[i]    = 0;
+    }
+    s_click_max   = 0;
+    int64_t el = absolute_time_diff_us(s_stat_t0, get_absolute_time());
+    out->elapsed_us = (el > 0) ? (uint32_t)el : 0;
+    s_stat_t0     = get_absolute_time();
 
     s_stat_blocks = 0;
     s_stat_peak   = 0;
@@ -326,7 +429,7 @@ void mic_task(void) {
 
     const uint32_t *w = s_blk[idx];
 
-    // Diagnostics. The histogram is ~3000 inner iterations per 2 ms block, so it
+    // Diagnostics. The histogram is ~3000 inner iterations per 1.33 ms block, so it
     // is only built when MICRAW armed it — not on every block forever.
     for (uint32_t i = 0; i < MIC_RAW_SNAP && i < WORDS_PER_BLOCK; i++) s_raw[i] = w[i];
     if (s_hist_arm) {

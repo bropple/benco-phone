@@ -121,6 +121,124 @@ static void cdc_print(const char *s) {
     }
 }
 
+// ---------------------------------------------------------------------------
+// Signal-integrity sweep
+// ---------------------------------------------------------------------------
+// The question it answers: now that 33R series resistors are fitted at the Pico,
+// how fast can the handset cable be clocked before the impulsive bit errors come
+// back? BCLK is fs*64, so stepping the sample rate steps the edge rate, and the
+// declicker in mic.c doubles as the error counter (detection runs even with the
+// repair switched off). One flash, one table, instead of a rebuild per rate.
+//
+// READ THIS OR THE TABLE IS WORTHLESS: 84%% of the errors measured on this cable
+// occurred DURING SPEECH. A sweep run in a silent room reads near zero at every
+// rate and proves nothing at all. Talk into the handset continuously for the
+// whole run -- the peak column exists so that a too-quiet interval is visible as
+// such rather than passing for a clean one. For the worst case, start a `TONE
+// 1000 25` first: DOUT then runs down the same cable as an aggressor on DIN.
+//
+// Non-blocking by construction: a state machine ticked from the main loop, since
+// a busy-wait here would stall tud_task() and drop USB mid-measurement.
+static const uint32_t SI_RATES[] = { 16000u, 24000u, 32000u, 48000u };
+#define SI_NRATES     (sizeof SI_RATES / sizeof SI_RATES[0])
+#define SI_SETTLE_MS  400        // mic re-locks to the new BCLK; discard this window
+
+static int      s_sw_step = -1;  // -1 = idle, else index into SI_RATES
+static bool     s_sw_settling;
+static absolute_time_t s_sw_until;
+static uint32_t s_sw_secs = 5;
+static uint32_t s_sw_fs_save;
+static bool     s_sw_declick_save;
+
+static void si_sweep_enter_step(void) {
+    mic_set_sample_rate_hz(SI_RATES[s_sw_step]);
+    // A tone left running from before the sweep is the DOUT aggressor, and its
+    // phase step was computed against the old rate. Re-issue it so every step
+    // sees the same acoustic stimulus instead of one that climbs with fs.
+    if (spk_source() == SPK_TONE) spk_tone(spk_tone_hz(), spk_level());
+    s_sw_settling = true;
+    s_sw_until    = make_timeout_time_ms(SI_SETTLE_MS);
+}
+
+static void si_sweep_finish(const char *why) {
+    mic_set_sample_rate_hz(s_sw_fs_save);
+    mic_set_declick(s_sw_declick_save);
+    s_sw_step = -1;
+    char b[96];
+    snprintf(b, sizeof b, "SISWEEP %s - restored fs=%u declick=%d\r\n",
+             why, (unsigned)mic_sample_rate_hz(), mic_declick());
+    cdc_print(b);
+}
+
+static void si_sweep_task(void) {
+    if (s_sw_step < 0) return;
+    if (absolute_time_diff_us(get_absolute_time(), s_sw_until) > 0) return;
+
+    if (s_sw_settling) {                 // settle window over: start the measurement
+        mic_stats_t discard;
+        mic_stats_read(&discard);        // throw away the re-lock transient
+        s_sw_settling = false;
+        s_sw_until    = make_timeout_time_ms(s_sw_secs * 1000u);
+        return;
+    }
+
+    mic_stats_t st;
+    mic_stats_read(&st);
+
+    uint32_t fs   = SI_RATES[s_sw_step];
+    uint32_t bclk = fs * 64u / 1000u;                       // kHz
+    // Integer math throughout -- this build has no float printf.
+    uint32_t per_s10 = st.elapsed_us
+                     ? (uint32_t)(((uint64_t)st.clicks * 10000000ull) / st.elapsed_us) : 0;
+    uint32_t frames  = st.blocks * MIC_BLOCK_FRAMES;
+    // Errors per million frames: the rate-normalised figure. A cable that is
+    // merely running faster produces more errors/sec at the same per-bit quality,
+    // so this is the column that says whether the LINK actually got worse.
+    uint32_t per_mf  = frames ? (uint32_t)(((uint64_t)st.clicks * 1000000ull) / frames) : 0;
+    uint32_t pk      = (uint32_t)(((uint64_t)st.peak * 10000u) / MIC_FULL_SCALE);
+
+    char b[160];
+    snprintf(b, sizeof b,
+             "  fs=%-5u BCLK=%-4ukHz  clicks=%-5u (%u.%u/s, %u/Mframe)  peak=%u.%02u%%FS ovr=%u%s\r\n",
+             (unsigned)fs, (unsigned)bclk, (unsigned)st.clicks,
+             (unsigned)(per_s10 / 10), (unsigned)(per_s10 % 10), (unsigned)per_mf,
+             (unsigned)(pk / 100), (unsigned)(pk % 100), (unsigned)st.overruns,
+             (pk < 100u) ? "   <-- too quiet to mean anything" : "");
+    cdc_print(b);
+
+    if (++s_sw_step >= (int)SI_NRATES) si_sweep_finish("done");
+    else                               si_sweep_enter_step();
+}
+
+static void si_sweep_cmd(const char *arg) {
+    while (*arg == ' ') arg++;
+    if (strncmp(arg, "OFF", 3) == 0 || strncmp(arg, "STOP", 4) == 0) {
+        if (s_sw_step < 0) cdc_print("SISWEEP not running\r\n");
+        else               si_sweep_finish("aborted");
+        return;
+    }
+    if (s_sw_step >= 0) { cdc_print("ERR SISWEEP already running (SISWEEP OFF to abort)\r\n"); return;
+    }
+    int secs = atoi(arg);
+    s_sw_secs = (secs >= 1 && secs <= 60) ? (uint32_t)secs : 5u;
+
+    s_sw_fs_save      = mic_sample_rate_hz();
+    s_sw_declick_save = mic_declick();
+    mic_set_declick(false);              // measure the raw link, do not repair it
+
+    char b[160];
+    snprintf(b, sizeof b,
+             "SISWEEP %u rates x %u s, clk=%umA %s, DOUT=%umA %s, repair off.\r\n",
+             (unsigned)SI_NRATES, (unsigned)s_sw_secs,
+             (unsigned)mic_pad_ma(),  mic_pad_slow()  ? "slow" : "fast",
+             (unsigned)mic_dout_ma(), mic_dout_slow() ? "slow" : "fast");
+    cdc_print(b);
+    cdc_print("  TALK INTO THE HANDSET THE WHOLE TIME - 84% of cable errors happen during speech.\r\n");
+    cdc_print("  Do not type MIC during the sweep; it drains the same counters.\r\n");
+    s_sw_step = 0;
+    si_sweep_enter_step();
+}
+
 static void handle_command(char *line) {
     // upper-case the WHOLE line, not just the verb: multi-word commands (HV ON/OFF)
     // carry their keyword after the space, so a verb-only pass left "hv on" as
@@ -208,6 +326,70 @@ static void handle_command(char *line) {
             cdc_print("      no panic() -- it looped/deadlocked rather than asserting\r\n");
         }
     }
+    else if (strncmp(line, "SISWEEP", 7) == 0) { si_sweep_cmd(line + 7); }
+    else if (strncmp(line, "RATE", 4) == 0) {
+        // Bench override of the I2S clock. Downstream stages are still compiled
+        // for MIC_SAMPLE_RATE_HZ, so this is for counting cable errors, not for
+        // listening -- say so rather than letting someone chase phantom pitch bugs.
+        int hz = atoi(line + 4);
+        if (hz) mic_set_sample_rate_hz((uint32_t)hz);
+        uint32_t fs = mic_sample_rate_hz();
+        char b[144];
+        snprintf(b, sizeof b, "ACK RATE=%u (BCLK=%ukHz)%s\r\n", (unsigned)fs,
+                 (unsigned)(fs * 64u / 1000u),
+                 (fs == MIC_SAMPLE_RATE_HZ) ? "" :
+                 " - OVERRIDE: USB audio is pitch-shifted and the band-pass is mistuned");
+        cdc_print(b);
+    }
+    else if (strncmp(line, "DSTRESS", 7) == 0) {
+        // Anti-phase full-scale noise on DOUT: maximum electrical aggression with
+        // the amp averaging it to silence. This is the ONLY honest way to stress
+        // the link -- a tone or acoustic noise contaminates the mic and the
+        // detector then measures the room instead of the cable.
+        char *p2 = line + 7;
+        while (*p2 == ' ') p2++;
+        int pct = (strncmp(p2, "OFF", 3) == 0) ? 0 : atoi(p2);
+        if (pct == 0 && strncmp(p2, "OFF", 3) != 0 && *p2 != '0') pct = 100;
+        spk_stress(pct);
+        char b[160];
+        snprintf(b, sizeof b, "ACK DSTRESS=%d%% (src=%d)%s\r\n",
+                 spk_stress_pct(), (int)spk_source(),
+                 spk_stress_pct() ? " - amp should be SILENT; if you hear it, SD_MODE is not (L+R)/2" : "");
+        cdc_print(b);
+    }
+    else if (strncmp(line, "PADSD", 5) == 0) {   // must precede the "PADS" test
+        // DOUT alone. It is the aggressor -- 99.1% of DIN's single-bit errors stop
+        // when playback stops -- and it has 488 ns of setup before the amp latches
+        // it, so the weakest/slowest pad is free. Sweep this against the >=bin14
+        // count in MIC's `amp log2:` line with music playing.
+        int ma = atoi(line + 5);
+        // Omitting the slew keeps whatever is set. Defaulting to SLOW on omission
+        // silently mis-ran a whole sweep once -- `PADSD 12` looked like it set
+        // 12 mA fast and actually set 12 mA slow.
+        bool slow = (strstr(line, "SLOW") != NULL) ? true
+                  : (strstr(line, "FAST") != NULL) ? false
+                  : mic_dout_slow();
+        if (ma) mic_set_dout_drive((uint32_t)ma, slow);
+        char b[96];
+        snprintf(b, sizeof b, "ACK PADSD(DOUT)=%umA %s slew\r\n",
+                 (unsigned)mic_dout_ma(), mic_dout_slow() ? "slow" : "fast");
+        cdc_print(b);
+    }
+    else if (strncmp(line, "PADS", 4) == 0) {
+        // Drive strength + slew on BCLK/LRCLK only (DOUT is PADSD). With termination
+        // the slow-slew workaround may now be costing more than it buys; this is
+        // how that gets tested against a click count instead of an opinion.
+        int ma = atoi(line + 4);
+        bool slow = (strstr(line, "SLOW") != NULL) ? true
+                  : (strstr(line, "FAST") != NULL) ? false
+                  : mic_pad_slow();          // omitting the slew keeps the current one
+        if (ma) mic_set_pad_drive((uint32_t)ma, slow);
+        char b[96];
+        snprintf(b, sizeof b, "ACK PADS(BCLK/LRCLK)=%umA %s slew | DOUT=%umA %s slew\r\n",
+                 (unsigned)mic_pad_ma(),  mic_pad_slow()  ? "slow" : "fast",
+                 (unsigned)mic_dout_ma(), mic_dout_slow() ? "slow" : "fast");
+        cdc_print(b);
+    }
     else if (strncmp(line, "MICGAIN", 7) == 0) { // must precede the "MIC" test
         int g = atoi(line + 7);
         if (g) usb_audio_set_gain(g);
@@ -244,15 +426,54 @@ static void handle_command(char *line) {
         // %FS in hundredths via integer math — this build has no float printf.
         uint32_t pk = (uint32_t)(((uint64_t)st.peak * 10000u) / MIC_FULL_SCALE);
         uint32_t rm = (uint32_t)(((uint64_t)st.rms  * 10000u) / MIC_FULL_SCALE);
-        char b[128];
+        // Clicks are only comparable between runs once normalised by the interval
+        // the caller happened to leave between two MIC commands.
+        uint32_t cps10 = st.elapsed_us
+                       ? (uint32_t)(((uint64_t)st.clicks * 10000000ull) / st.elapsed_us) : 0;
+        char b[160];
+        // Frames actually decoded per second. Derived from the block count and the
+        // wall clock, so it owes nothing to the rate we *asked* for -- it is the
+        // check that a RATE override really reached the PIO divider.
+        uint32_t frames = st.blocks * MIC_BLOCK_FRAMES;
+        uint32_t fsmeas = st.elapsed_us
+                        ? (uint32_t)(((uint64_t)frames * 1000000ull) / st.elapsed_us) : 0;
+        uint32_t per_mf = frames
+                        ? (uint32_t)(((uint64_t)st.clicks * 1000000ull) / frames) : 0;
+        uint32_t cmax   = (uint32_t)(((uint64_t)st.click_max * 10000u) / MIC_FULL_SCALE);
+
         snprintf(b, sizeof b,
-                 "MIC fs=%u blocks=%u peak=%d (%u.%02u%%FS) rms=%d (%u.%02u%%FS) ovr=%u drop=%u clicks=%u (declick=%d)\r\n",
-                 (unsigned)mic_sample_rate_hz(), (unsigned)st.blocks,
+                 "MIC fs=%u (meas %u) blocks=%u peak=%d (%u.%02u%%FS) rms=%d (%u.%02u%%FS) ovr=%u drop=%u\r\n",
+                 (unsigned)mic_sample_rate_hz(), (unsigned)fsmeas, (unsigned)st.blocks,
                  (int)st.peak, (unsigned)(pk / 100), (unsigned)(pk % 100),
                  (int)st.rms,  (unsigned)(rm / 100), (unsigned)(rm % 100),
-                 (unsigned)st.overruns, (unsigned)st.dropped,
-                 (unsigned)st.clicks, mic_declick());
+                 (unsigned)st.overruns, (unsigned)st.dropped);
         cdc_print(b);
+        snprintf(b, sizeof b,
+                 "    clicks=%u (%u.%u/s, %u/Mframe) max=%d (%u.%02u%%FS) repair=%d\r\n",
+                 (unsigned)st.clicks, (unsigned)(cps10 / 10), (unsigned)(cps10 % 10),
+                 (unsigned)per_mf, (int)st.click_max,
+                 (unsigned)(cmax / 100), (unsigned)(cmax % 100), mic_declick());
+        cdc_print(b);
+
+        // Amplitude distribution, non-empty buckets only. Bucket N counts
+        // deviations in [2^N, 2^(N+1)); read it as "which bit got flipped".
+        // A tight cluster up in the high bins is the single-bit cable error
+        // signature; a smear across the low bins is this detector tripping on
+        // its own noise estimate, and those two want very different responses.
+        char   h[288];
+        size_t n = (size_t)snprintf(h, sizeof h, "    amp log2:");
+        if (n >= sizeof h) n = sizeof h - 1u;          // snprintf returns would-be length
+        bool any = false;
+        for (uint32_t i = 0; i < MIC_CLICK_BINS; i++) {
+            if (!st.click_hist[i]) continue;
+            if (n + 32u >= sizeof h) break;            // always room for one entry + tail
+            any = true;
+            n += (size_t)snprintf(h + n, sizeof h - n, " %u:%u",
+                                  (unsigned)i, (unsigned)st.click_hist[i]);
+            if (n >= sizeof h) { n = sizeof h - 1u; break; }
+        }
+        snprintf(h + n, sizeof h - n, "%s\r\n", any ? "" : " (none)");
+        cdc_print(h);
         snprintf(b, sizeof b,
                  "    spk: src=%d tone=%uHz level=%d%%FS vol=%d%% eq=%s under=%u | usbout=%d mute=%d "
                  "frames=%u buf=%u over=%u dry=%u\r\n",
@@ -290,6 +511,9 @@ static void handle_command(char *line) {
         cdc_print("cmds: RING | STOP | VOL <0-100> | HV ON|OFF | STATUS\r\n"
                   "      MIC | MICRAW | MICGAIN <1-64> | BAND OFF|WIDE|PHONE | DECLICK ON|OFF\r\n"
                   "      TONE <hz> [level%] | TONE OFF | SPKVOL <0-100> | SPKEQ FLAT|WARM|PHONE\r\n"
+                  "      RATE <hz> | PADS <2|4|8|12> [FAST|SLOW]  (BCLK/LRCLK)\r\n"
+                  "      PADSD <2|4|8|12> [FAST|SLOW]  (DOUT alone) | SISWEEP [secs] | SISWEEP OFF\r\n"
+                  "      DSTRESS <0-100> | DSTRESS OFF   (silent DOUT aggressor)\r\n"
                   "      TRACE [CLEAR] | DPIN | BOOTSEL\r\n");
     }
     else if (line[0]) cdc_print("ERR unknown (try HELP)\r\n");
@@ -355,6 +579,7 @@ int main(void) {
         mic_task();          // decode captured I2S blocks
         spk_task();          // refill earpiece TX blocks
         usb_audio_task();    // sweep stale iso endpoints (see usb_audio.c)
+        si_sweep_task();     // signal-integrity rate sweep, when one is running
 
         // dial -> keypad
         int d = dial_poll();
