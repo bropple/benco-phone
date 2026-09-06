@@ -36,12 +36,23 @@
 
 #define WORDS_PER_BLOCK  (SPK_BLOCK_FRAMES * 2u)     // both slots per frame
 
-// Where the 24-bit sample sits in a 32-bit slot: one dummy bit of I2S delay,
-// then D23..D0, then 7 bits of zero padding. Mirrors the RX layout except that
-// RX needs shift 6 to absorb the mic's output latency -- we are the transmitter,
-// so the textbook 1-bit delay applies. If the earpiece is grossly distorted or
-// the level is wildly wrong, this constant is the first suspect.
-#define SPK_DATA_SHIFT   7
+// Where the 24-bit sample sits in a 32-bit slot: D23..D0 in bits 31..8, then 8
+// bits of zero padding. If the earpiece is grossly distorted or the level is
+// wildly wrong, this constant is the first suspect.
+//
+// This was 7 (one explicit dummy bit of I2S delay, then D23..D0 in bits 30..7)
+// until 2026-09-06. It moved to 8 together with the instruction reorder in
+// i2s_duplex.pio: `out` now fires one cycle AFTER `in` rather than one cycle
+// before, so the amp latches the bit driven one iteration earlier and TX is
+// delayed by exactly one bit. Placing the sample one bit earlier in the word
+// cancels that, and the I2S delay bit becomes implicit in the transport instead
+// of explicit in the word -- the on-air framing is unchanged either way.
+//
+// THESE TWO MUST MOVE TOGETHER. Change the PIO ordering without this and the
+// earpiece plays every sample halved and sign-mangled; change this without the
+// PIO and it doubles into clipping. Read the long note at the top of the .pio
+// file for why the reorder exists at all (DOUT crosstalk onto DIN).
+#define SPK_DATA_SHIFT   8
 
 static uint32_t s_blk[2][WORDS_PER_BLOCK];
 static volatile int      s_refill  = -1;    // block index needing data, -1 = none

@@ -15,9 +15,9 @@ This drop implements three subsystems:
    ~62 V. Archived with a full write-up in `old/` — read the warning before running it.)
 2. **USB HID + CDC** — rotary dial decodes to keypad keystrokes; hook switch sends
    an HID telephony report; CDC command line triggers/tests the ringer.
-3. **Microphone capture** — ICS-43434 I2S mic via PIO + DMA, 16 kHz / 24-bit mono,
+3. **Microphone capture** — ICS-43434 I2S mic via PIO + DMA, 24 kHz / 24-bit mono,
    with a level meter on the `MIC` command for bring-up.
-4. **USB headset** — UAC2 mono in AND out, 16 kHz / 16-bit isochronous. The host
+4. **USB headset** — UAC2 mono in AND out, 24 kHz / 16-bit isochronous. The host
    sees a standard capture + playback device; no driver needed on
    Windows 10+/macOS/Linux.
 5. **Earpiece** — MAX98357A driven from the same full-duplex I2S state machine as
@@ -102,17 +102,26 @@ These are runtime-only; they compile fine as-is. Confirm on hardware, then edit:
    Bit alignment is CONFIRMED too — see MIC_DATA_SHIFT in mic.c.)
 
 ## Open TODOs
-1. **Quantify what the hardware fixes actually bought.** `phone4` measured 0 impulses/sec
-   (down from 291). Re-run a capture with `DECLICK OFF` and read `MIC`'s `clicks=`: if it
-   is still ~0, the lower BCLK + slow-slew pads fixed the cable errors AT SOURCE and the
-   declicker is only insurance. That decides whether Rev A's termination resistors /
-   extra caps / twisted pairs are a requirement or just margin — worth knowing before
-   spending board area. Five-second test, do it before bodging anything.
-2. **Revisit 16 kHz for Rev A.** `MIC_SAMPLE_RATE_HZ` = 16 kHz is below the ICS-43434's
-   specified 23 kHz minimum. It works on this unit; that is not a guarantee across parts,
-   batches or temperature. If the hardware signal-integrity fixes hold up, move to 24000u
-   — in spec, and still half the original BCLK. One constant plus regenerated band-pass
-   coefficients; the static assert in usb_audio.c blocks a mismatched build.
+1. ~~**Quantify what the hardware fixes actually bought.**~~ **DONE 2026-09-06.**
+   Answered, and the answer changed the design. The 33R series resistors plus
+   `PADS 4 FAST` are a real improvement, and the dominant mechanism turned out not to
+   be edge rate at all but DOUT/DIN timing — see "DOUT is the aggressor" under Signal
+   integrity. Put the 33R resistors on Rev A; they are cheap and part of the
+   measured-good configuration. **But the job is not finished:** under broadband DOUT
+   traffic 24 kHz still shows ~230 single-bit errors/Mframe, so the declicker remains
+   load-bearing. The PIO edge move is the outstanding fix.
+2. ~~**Revisit 16 kHz for Rev A.**~~ **DONE 2026-09-06 — now 24 kHz, in spec.**
+   `MIC_SAMPLE_RATE_HZ`, `CFG_TUD_AUDIO_FUNC_1_SAMPLE_RATE`, the four `BP_A_*`
+   coefficients, `spk.c`'s three voicing coefficients and the static asserts all
+   moved together. usb_audio.c now also static-asserts that the USB rate and
+   `MIC_SAMPLE_RATE_HZ` agree — nothing cross-checked them before, so moving one and
+   missing the other compiled cleanly and would have shipped a PIO running at one
+   rate while USB advertised another.
+   The band-pass was refitted to REPRODUCE the 16 kHz response, not the nominal
+   corners: the old comments claimed -3 dB at 300/3400 Hz, but evaluating the actual
+   4-section cascade puts the shipped 16 kHz filter at 274/5379 Hz. A rate port
+   should not change the voicing. If the nominal 300-3400 band is ever wanted for
+   real, it is HP 3707 / LP 43790 at 24 kHz — a deliberate change, not a port.
 3. **Series resistor at the earpiece (Rev A).** The MAX98357A's *minimum* hardware
    gain is 3 dB (R43 = 100K; the others are 6/9/12/15 dB), and that is still far too
    loud against an ear — comfortable listening lands near `SPKVOL 10` with the host
@@ -138,9 +147,18 @@ These are runtime-only; they compile fine as-is. Confirm on hardware, then edit:
 
 ## CDC command line
 `RING | STOP | VOL <0-100> | HV ON|OFF | STATUS | MIC | MICRAW | MICGAIN <1-64> |
- BAND ON|OFF | TRACE [CLEAR] | DPIN | BOOTSEL | HELP`
+ BAND ON|OFF | RATE <hz> | PADS <2|4|8|12> [FAST|SLOW] | SISWEEP [secs] |
+ TRACE [CLEAR] | DPIN | BOOTSEL | HELP`
 (9600/any baud; USB CDC).
-- `MIC` prints peak/RMS level (%FS) since the last call — the bring-up check for audio.
+- `MIC` prints three lines. Line 1: commanded fs, **measured** fs, block count, peak/RMS
+  (%FS), overruns, drops. `meas` is derived from blocks and the wall clock, so it owes
+  nothing to the rate that was requested — it is the proof a `RATE` override actually
+  reached the PIO divider. Line 2: clicks with per-second and per-Mframe rates, plus the
+  largest single deviation. Line 3: `amp log2:` — the click amplitude histogram, bucket
+  N counting deviations in [2^N, 2^(N+1)).
+  **Read the histogram, not the count** — see the signal-integrity section for why.
+  With `repair=0` the error spikes are still in the signal, so `peak=` may be an error
+  rather than speech; use `rms=` as the level check when matching runs.
 - `MICRAW` dumps undecoded slot words + a per-bit 1-density histogram. This is how the
   I2S bit alignment was pinned down; reach for it first if levels look wrong.
 - `MICGAIN <1-64>` sets the digital gain applied to the USB stream (default 4 = ~12 dB).
@@ -148,29 +166,252 @@ These are runtime-only; they compile fine as-is. Confirm on hardware, then edit:
 - `BAND OFF|WIDE|PHONE` picks the capture voicing (default PHONE, 300-3400 Hz). At
   48 kHz the band-pass lifted in-band SNR by 7.8 dB; at 16 kHz the mic's own decimator
   already removes most of the hiss. `WIDE` is 80 Hz-7 kHz, `OFF` is DC blocking only.
-- `DECLICK ON|OFF` toggles the median declicker (default ON). `MIC` reports `clicks=`
-  per interval — turn declick OFF to measure the raw cable error rate, ON to repair it.
+- `DECLICK ON|OFF` toggles the median declicker (default ON). Detection always runs;
+  the switch gates only the *repair*, so `DECLICK OFF` measures the raw cable error
+  rate while `MIC clicks=` keeps counting. (It used to return before the detector,
+  which silently made that documented measurement report zero forever.) `MIC` reports
+  clicks per interval and normalised as clicks/sec.
+- `RATE <hz>` overrides the I2S clock at runtime (8k-48k; BCLK = fs*64). Bench only:
+  the USB endpoint, band-pass coefficients and elastic buffer are all still compiled
+  for `MIC_SAMPLE_RATE_HZ`, so audio is pitch-shifted while an override is active.
+  Click counting happens upstream of all of it, so the measurement stays valid.
+- `PADS <2|4|8|12> [FAST|SLOW]` sets drive strength and slew on BCLK/LRCLK/DOUT live.
+- `SISWEEP [secs]` walks 16/24/32/48 kHz, `secs` each (default 5), and prints a table
+  (its per-rate counts inherit the false-alarm floor; it does not yet report amplitude)
+  of clicks/sec and clicks per million frames at each rate, then restores the previous
+  rate and declick setting. **Talk into the handset for the whole run** — 84% of the
+  measured cable errors happened during speech, so a silent sweep reads clean at every
+  rate and proves nothing; the `peak=` column flags an interval that was too quiet.
+  **Do not run a tone during a sweep** — the earpiece is acoustically coupled to the
+  mic and the tone swamps the measurement (see the signal-integrity section: it
+  accounted for ~96% of one table). Speech only. `SISWEEP OFF` aborts.
+  Note the per-rate counts are still subject to the false-alarm floor described there,
+  so read the `MIC amp log2:` histogram at each rate rather than trusting the tally.
 - `TONE <hz> [level%]` / `TONE OFF` — earpiece test tone, independent of USB.
 - `SPKVOL <0-100>` — master earpiece level, applies to every source. Default 25.
 - `SPKEQ FLAT|WARM|PHONE` — playback voicing. Default WARM (single-pole LP at 3 kHz):
   the receiver is small and tinny, and a gentle roll-off fixes that without gutting
   music the way a brick wall would.
+- `BOOTSEL` (alias `DFU`) stops the ringer, drops HV, then reboots into the ROM UF2
+  bootloader. No button, no unplugging. It never returns.
 
 ## Signal integrity on the handset cable
 The long handset cable induces impulsive single-bit errors on I2S DIN. Measured on a
 bench capture: ~230-290 events/sec, 1-3 samples wide, 84% during speech, amplitudes
 clustered on powers of two. Three mitigations, all in place:
-1. `MIC_SAMPLE_RATE_HZ` = 16 kHz, so BCLK is 1.024 MHz instead of 3.072 MHz.
-   **This is below the ICS-43434's specified 23 kHz minimum** — if `MIC` ever reports
-   `peak=0` while `blocks` climbs, the mic has gone to sleep: set it to 24000u
-   (in spec, BCLK 1.536 MHz) and regenerate the band-pass coefficients.
-2. BCLK/LRCLK pads at 2 mA with slow slew, to stop fast edges ringing on an
-   unterminated cable. There is enormous timing margin at 1 MHz to spend on this.
+1. `MIC_SAMPLE_RATE_HZ` = **24 kHz** (was 16 kHz until 2026-09-06), BCLK 1.536 MHz.
+   In spec — the ICS-43434 wants 23 kHz to 51.6 kHz, and the old 16 kHz sat below
+   that floor. See the DOUT-crosstalk section below for why 24 and not 32 or 48.
+2. BCLK/LRCLK/DOUT pads at **4 mA, FAST slew** (`MIC_PAD_DEFAULT_*` in mic.h).
+   The previous "2 mA, slow slew" was partly a no-op: `SLEWFAST_RESET` is 0 and
+   `DRIVE_RESET` is 0x1, so the RP2040 comes out of reset at 4 mA/SLOW already, and
+   only the drive strength was ever changed. Fast slew was never tried until
+   2026-09-06. 4 mA FAST is the configuration every clean measurement below was
+   taken under; the pad setting turned out not to be the dominant variable anyway
+   (see the crosstalk section), but ship what was measured.
 3. A 9-tap median declicker in `mic.c` repairs whatever still gets through. Its
    thresholds are swept against measured data — see the table above the constants;
-   do not "simplify" them to a bare 4-sigma test, which over-triggers 3x.
-- `BOOTSEL` (alias `DFU`) stops the ringer, drops HV, then reboots into the ROM UF2
-  bootloader. No button, no unplugging. It never returns.
+   do not "simplify" them to a bare 4-sigma test, which over-triggers 3x. It is also
+   the error *instrument*: detection runs regardless of `DECLICK ON|OFF`, so keep the
+   `s_clicks++` outside that gate.
+4. 33R series resistors on BCLK/WS/DOUT at the Pico (bodged on the bench, 2026-09).
+   Source-series termination for the unterminated handset cable.
+
+### The aggressor's BIT PATTERN matters as much as the rate (2026-09-06)
+**Read this before trusting any DOUT measurement.** An earlier round of tests used
+`TONE 150 40` as the DOUT aggressor and concluded 24 kHz was completely clean. That
+conclusion was WRONG, and the reason is instructive: a 150 Hz sine changes its sample
+value very slowly, so the high-order bits of DOUT almost never toggle. Crosstalk
+scales with edge count, so a low-frequency tone is a nearly static load and barely
+stresses the link at all.
+
+Same board, same rate, same everything except the DOUT content:
+
+| 24 kHz, `DECLICK OFF`, earpiece playing | total/Mframe | >=bucket14 /Mframe | peak bucket |
+|-----------------------------------------|--------------|--------------------|-------------|
+| `TONE 150 40` (slow sine)                |      39      |        **0**       |     12      |
+| broadband music over USB playback        |     364      |      **230**       |   **14**    |
+
+That is not a small correction — it is the difference between "no error population
+exists" and "the error population is the dominant feature of the histogram". Under
+broadband DOUT the distribution PEAKS at bucket 14 (43% of all detections) instead of
+decaying from the floor bucket, which is the unambiguous signature of a separate,
+fixed-amplitude single-bit population rather than a noise tail.
+
+For scale: 24 kHz under broadband DOUT (230/Mframe) is **worse than 32 kHz was under
+the tone** (14.8/Mframe). Every rate-vs-errors number taken with a tone understates
+the problem, probably by a lot.
+
+**Always drive DOUT with broadband content** — music or noise over USB playback — when
+measuring link quality. Never a tone.
+
+**Consequences:** 24 kHz is NOT clean under real playback load. Moving the rate down
+reduced the error population but did not remove it, and the declicker is therefore
+still load-bearing, not the insurance an earlier version of this file claimed. Audio
+sounds fine because the declicker is repairing them. The real fix is the PIO edge
+move described below.
+
+### !!! THE DECLICKER'S DETECTION RATE TRACKS SIGNAL LEVEL — READ FIRST !!!
+This invalidated most of a day's measurements and it will do it again if forgotten.
+
+The `amp log2:` peak bucket is **log2(signal rms), +/-1, in essentially every
+measurement ever taken on this board**:
+
+| window                 | rms %FS | log2(rms) bucket | actual peak bucket |
+|------------------------|---------|------------------|--------------------|
+| silence                |  0.07   |        12        |         12         |
+| DSTRESS 100 (silent)   |  0.06   |        12        |         12         |
+| music                  |  0.19   |        13        |         13         |
+| music, louder          |  0.24   |        14        |         14         |
+| white noise            |  0.85   |        16        |         16         |
+
+A 9-tap median false-alarms on ANY signal, and the deviations it flags scale with
+that signal. So `clicks` and the bucket histogram are **a loudness meter unless the
+threshold bucket sits well ABOVE log2(rms)**. Comparing two runs at different
+acoustic levels measures the room.
+
+**Rule: only compare windows whose rms is equal AND where the bucket you are
+counting is at least 2 above log2(rms).** In practice that means holding rms at the
+quiet-room floor (~0.06 %FS, bucket 12) and counting >=bucket14.
+
+### DOUT crosstalk is REAL, and 24 kHz is where it stops mattering
+Measured 2026-09-06 with `DSTRESS` (anti-phase full-scale noise: +v left, -v right;
+SD_MODE averages them so the amp is silent while DOUT toggles the whole word every
+frame). Machine-driven over the CDC port, 90 s windows, `DECLICK OFF`, ambient at
+0.030-0.040 %FS, windows with rms >> floor auto-rejected.
+
+| rate   | aggressor    | total/Mframe | >=bucket14/Mframe | histogram shape        |
+|--------|--------------|--------------|-------------------|------------------------|
+| 48 kHz | DSTRESS OFF  |     8-13     |     0.46, 0.92    | monotonic decay        |
+| 48 kHz | DSTRESS 100  |     440      |     **231.3**     | **HUMP peaking at 14** |
+| 24 kHz | DSTRESS OFF  |     5-7      |     0.00, 0.00    | monotonic decay        |
+| 24 kHz | DSTRESS 100  |     0-88     |     0.00 - 2.31   | monotonic decay        |
+
+**At 48 kHz, switching the aggressor on multiplies the error population by ~335x**
+and produces a distinct hump peaking at bucket 14 (1001 of 1913 detections) rather
+than the monotonic decay a pure noise floor gives. That hump is the fixed-amplitude
+single-bit signature. **At 24 kHz the identical aggressor produces nothing.**
+
+So the mechanism documented in `i2s_duplex.pio` is correct: DOUT's edge crosstalks
+onto DIN at a fixed offset from the latch, and the margin (one PIO cycle: 81 ns at
+48 kHz, 163 ns at 24 kHz) is what decides whether it lands. 24 kHz has enough. This
+is the real justification for the rate choice — not "the cable is marginal" and not
+the withdrawn pad tables.
+
+Note this corrects an earlier, narrower conclusion in this file that "DOUT's data
+line is not an aggressor". That was measured only at 24 kHz, where it is true, and
+wrongly generalised.
+
+### KNOWN DEFECT: `DSTRESS` decoheres and becomes audible
+Cancellation depends on `+v` in the left slot pairing with `-v` in the right. If the
+TX slot phase slips by one word, `-v[n]` pairs with `+v[n+1]` -- different random
+values, no cancellation, and the amp emits full-scale noise until it resyncs. It was
+audible on the bench and it happened in 3 of 4 windows in one run, most likely when
+`cdc_print` blocks the main loop (up to 200 ms) and starves `spk_task()`.
+
+It is self-diagnosing: when cancellation holds, mic rms sits at the ambient floor
+(~0.03 %FS); when it breaks, rms jumps 100x or more. **Any harness using `DSTRESS`
+MUST reject windows whose rms is far above the floor** -- the scripts in the bench
+scratchpad do this at a 0.6 %FS threshold. Fixing it properly needs a stress pattern
+that cancels under any slot alignment, which trades away bit-toggling density; the
+reject-and-retry approach is cheaper and works.
+
+### WITHDRAWN: the pad tables and the PIO-reorder evaluation### WITHDRAWN: the pad tables and the PIO-reorder evaluation
+Everything below that was measured with MUSIC PLAYING is void, because music put rms
+at bucket 13-14 where the >=bucket14 metric is just loudness:
+- the PIO reorder's "-42% improvement"
+- the DOUT pad table (2 mA slow / 4 mA fast / 12 mA fast)
+- the BCLK/LRCLK pad table and its "U-shaped impedance optimum"
+- "playback stopping collapses errors 112x, so DOUT is 99% of the problem"
+
+None of those are established. The settings themselves are harmless and are kept as
+defaults, but do not cite these numbers, and do not treat `MIC_PAD_DEFAULT_MA` /
+`MIC_DOUT_DEFAULT_MA` / the `i2s_duplex.pio` ordering as measured optima. Re-measure
+with `DSTRESS` and rms pinned at the noise floor if it ever matters.
+
+### What IS established about rate
+Runs with rms held at bucket 12, so >=bucket14 is a real threshold:
+
+| condition                | >=bucket14 /Mframe |
+|--------------------------|--------------------|
+| 48 kHz                   |        779         |
+| 32 kHz                   |         14.8       |
+| 24 kHz                   |          0         |
+| 24 kHz + DSTRESS 100     |          2.3       |
+
+Three orders of magnitude at constant signal level — a genuine rate effect. 24 kHz
+is clean, including under maximum electrical aggression. The rate choice stands.
+
+Still untested: the MAX98357A is class-D, and `DSTRESS` silences its output stage,
+so its switching current into the speaker has never been isolated as an aggressor.
+Testing that needs the handset acoustically muffled while real audio plays.
+
+### The original mechanism: DOUT is synchronous with the DIN latch (2026-09-06)
+This is the mechanism behind the whole signal-integrity story, and it is a firmware
+timing property, not a cable property. In `i2s_duplex.pio`:
+
+    out pins, 1    side 0b00   ; BCLK low  : drive TX bit   <- DOUT edge
+    in  pins, 1    side 0b01   ; BCLK high : sample RX bit  <- DIN latched, 1 cycle later
+
+**The DOUT transition fires exactly one PIO cycle — a quarter of a BCLK period —
+before DIN is sampled**, on the same state machine, every bit, forever. So DOUT's
+ringing couples into DIN at a fixed point in the frame and corrupts the SAME BIT
+every time. That is why detections cluster in one log2 bucket (bucket 14) instead of
+smearing. The file's header comment reasons only about giving the earpiece amp its
+setup time and never considers that the same edge is an aggressor on DIN.
+
+The gap scales with the clock, which is the entire rate dependence:
+
+| fs   | DOUT edge -> DIN latch | >=bucket14 detections | max deviation |
+|------|------------------------|-----------------------|---------------|
+| 48k  |  81 ns                 | 779 /Mframe           | 1.25 %FS      |
+| 32k  | 122 ns                 |  14.8 /Mframe         | 0.52 %FS      |
+| 24k  | 163 ns                 | **0** /Mframe         | 0.09 %FS      |
+
+Measured with the earpiece actively clocking (`TONE 150 40`), 33R fitted,
+`PADS 4 FAST`, `DECLICK OFF`. Ambient was identical across all three runs
+(0.06-0.08 %FS rms, with a 3D printer going) — room noise only ever reaches bucket
+12, so the measurement is robust to a noisy bench. **At 24 kHz not one detection
+landed above the detector's own noise floor.** The cable needs somewhere between
+122 and 163 ns for its ringing to settle, and 24 kHz gives it 163.
+
+This is why the earlier DOUT-idle measurements were misleading: a real call has the
+earpiece running continuously, so DOUT-idle numbers describe a condition that never
+occurs in use.
+
+**Future headroom, if a higher rate is ever wanted:** move the DOUT transition onto
+the BCLK falling edge (textbook I2S placement) instead of one cycle before the latch.
+That doubles the aggressor-to-latch gap to a half BCLK period and would make 48 kHz
+behave roughly like 24 kHz does now. It reorders the bit loop, so it will almost
+certainly shift `MIC_DATA_SHIFT` — do it with `MICRAW` open, not blind.
+
+### End-to-end validation at the host (2026-09-06)
+A capture taken through the normal USB path (declicker ON, `BAND PHONE`,
+`MICGAIN 4`, exported with no post-gain) confirms the rate change reached the host
+and that the DSP is doing what the constants say:
+
+- **24 kHz confirmed.** The spectrum sits at -38 dB through 11.5 kHz and drops to
+  -94.7 dB above 12 kHz — a ~56 dB wall exactly at the 24 kHz Nyquist, seen through
+  the host's 44.1 kHz resampler.
+- **Band-pass confirmed.** The near-silent noise floor rolls off at -10.6 dB/oct
+  between 2.7 and 10.8 kHz, against -12 dB/oct predicted for the two LP poles.
+  Measure this on SILENCE, not speech: speech's own spectral tilt reads as a much
+  shallower slope (-6.7 dB/oct) and will make a working filter look broken.
+- **Levels are healthy at the default gain.** Peak 42.7 %FS, 7.4 dB of headroom,
+  zero clipped samples, 13.9 dB crest — normal speech. `MICGAIN 4` is correct; do
+  not "fix" it. (An earlier capture that appeared to clip 10.6% of samples had
+  gain applied in Audacity before export. Check the export chain before believing
+  a clipping measurement.)
+- Impulses in the delivered audio: ~6/sec at a median amplitude of 0.95 %FS, i.e.
+  ~33 dB below speech peaks, with the declicker ON. No dropouts (longest constant
+  run 4 samples).
+
+### Do NOT use `TONE` as the sweep aggressor
+The earpiece and the mic share the handset body, so a test tone is picked up
+acoustically and dominates the mic signal — a 1 kHz tone at 25% put peaks at 26-49 %FS
+against a 14 %FS loud-speech reference. A `SISWEEP` run with `TONE 1000 25` read 8000
+/Mframe at 32 kHz; the same setup with the tone off read 333. **~96% of that table was
+the tone, not the cable.** Sweep with speech only.
 
 ## Conventions
 - C11, Pico SDK style. Keep modules self-contained (ringer/dial own their state).

@@ -13,16 +13,40 @@
 ;
 ; FOUR PIO cycles per BCLK (the mic-only version used two) because a bit now
 ; needs out + in + a loop instruction. BCLK is unchanged at fs*64 -- only the
-; state-machine clock doubles, to fs*256. The RX sampling instant relative to
-; BCLK is identical to before, so MIC_DATA_SHIFT does not change.
+; state-machine clock doubles, to fs*256.
 ;
 ; Side-set: bit 0 = BCLK (base + 0), bit 1 = LRCLK (base + 1); pins.h keeps them
 ; consecutive, which side-set requires.
 ;
-; Per bit:  out (BCLK low)  in (BCLK high)  nop (high)  jmp/set (low)
+; ---- WHY `out` COMES AFTER `in` (2026-09-06) --------------------------------
+; DOUT and DIN share the handset cable, so every DOUT edge crosstalks onto DIN.
+; Because both live on THIS state machine, that coupling is not random noise --
+; it lands at a fixed offset from the DIN sample, every bit, forever, and so
+; corrupts the SAME BIT of every affected word. Bench captures showed exactly
+; that: detections piled into one log2 bucket (14) instead of smearing.
+;
+; The original order put `out` one cycle BEFORE `in`:
+;     out (BCLK low)  in (BCLK high)  nop (high)  jmp (low)
+; i.e. the aggressor fired a quarter of a BCLK period before the latch, leaving
+; the cable's ringing no time to settle. That gap is 163 ns at 24 kHz and only
+; 81 ns at 48 kHz, which is the whole reason the error rate scaled with the
+; sample rate. Measured at 24 kHz with broadband audio on DOUT: ~230 single-bit
+; errors per Mframe.
+;
+; Now `out` fires one cycle AFTER the latch instead:
+;     nop (BCLK low)  in (BCLK high)  out (high)  jmp (low)
+; which puts THREE cycles between the DOUT edge and the next DIN sample -- 489 ns
+; at 24 kHz, triple the old margin. BCLK/LRCLK timing and the position of `in`
+; are byte-for-byte unchanged, so MIC_DATA_SHIFT (mic.c) does NOT move.
+;
+; The cost is that the amp latches the bit driven one iteration earlier, i.e. TX
+; is delayed by one bit. That is compensated in spk.c by SPK_DATA_SHIFT, which
+; moved 7 -> 8 to place the sample one bit earlier in the word. The two must be
+; changed together; the note above SPK_DATA_SHIFT says so too.
+;
 ;   - the mic drives DIN on the falling edge, so `in` samples on the rising one
-;   - we drive DOUT one cycle after the falling edge, giving the amp a full
-;     BCLK half-period of setup before it samples on the rising edge
+;   - the amp samples DOUT on the rising edge; driving it just after that edge
+;     gives most of a BCLK period of setup and a full quarter-period of hold
 
 .program i2s_duplex
 .side_set 2
@@ -32,22 +56,22 @@ public entry_point:
 .wrap_target
     ; ---- left slot (LRCLK = 0) ----
 bitloop_l:
-    out pins, 1          side 0b00   ; BCLK low  : drive TX bit
+    nop                  side 0b00   ; BCLK low
     in  pins, 1          side 0b01   ; BCLK high : sample RX bit
-    nop                  side 0b01   ; hold high
+    out pins, 1          side 0b01   ; drive TX bit, just AFTER the latch
     jmp x-- bitloop_l    side 0b00   ; BCLK low
-    out pins, 1          side 0b00   ; 32nd bit of this slot
+    nop                  side 0b00   ; 32nd bit of this slot
     in  pins, 1          side 0b01
-    nop                  side 0b01
+    out pins, 1          side 0b01
     set x, 30            side 0b10   ; LRCLK -> 1, one BCLK ahead of the MSB
     ; ---- right slot (LRCLK = 1) ----
 bitloop_r:
-    out pins, 1          side 0b10
+    nop                  side 0b10
     in  pins, 1          side 0b11
-    nop                  side 0b11
+    out pins, 1          side 0b11
     jmp x-- bitloop_r    side 0b10
-    out pins, 1          side 0b10
+    nop                  side 0b10
     in  pins, 1          side 0b11
-    nop                  side 0b11
+    out pins, 1          side 0b11
     set x, 30            side 0b00   ; LRCLK -> 0
 .wrap
