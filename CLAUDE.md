@@ -376,10 +376,41 @@ setting at 48 kHz, i.e. at twice the shipping BCLK.
 
 These buy MARGIN, not correctness: at 24 kHz the error count is zero either way.
 
-### Still withdrawn: the PIO-reorder's measured benefit
-The "-42% from moving the DOUT edge" number was taken with music playing and is void.
-The reorder's rationale is sound a priori and is kept, but its benefit has never been
-measured cleanly. An A/B with `DSTRESS` at 48 kHz would settle it.
+### The PIO reorder HALVES DOUT-induced noise (measured 2026-09-06)
+The earlier "-42%" figure was taken with music playing and was void. Replaced with a
+firmware A/B that isolates the variable: the current tree with ONLY `i2s_duplex.pio`
+and the paired `SPK_DATA_SHIFT` reverted, so pad defaults, rate, declicker and
+`DSTRESS` are identical between arms. 48 kHz, alternating order, reflashing between
+every measurement.
+
+The metric is the mic's NOISE FLOOR, not a bucket count -- threshold-free, so it
+cannot become a loudness meter, and measured as a difference of differences
+(stress-off then stress-on, back to back) so ambient noise largely cancels:
+
+| build | stress OFF   | stress ON    | rise caused by DOUT |
+|-------|--------------|--------------|---------------------|
+| NEW   | 0.140, 0.140 | 0.170, 0.170 | **+0.030 %FS**      |
+| OLD   | 0.140, 0.140 | 0.200, 0.200 | **+0.060 %FS**      |
+
+**Identical baselines, divergence only under the aggressor, every value reproduced
+exactly across two separate flashes.** The reorder halves the noise DOUT couples
+into DIN. Keep it.
+
+Note the raw >=bucket14 counts from the same A/B were NOT usable: OLD's floor of
+0.200 %FS is bucket 14, so the metric sat exactly on its own noise level. The floor
+delta is the honest measurement here.
+
+### Bench-harness lesson: reject on a MULTIPLE of the floor, not an absolute
+The A/B rejected contaminated windows at rms > 0.60 %FS. With a floor of 0.14 that is
+4x too loose, and a partially-misaligned `DSTRESS` window slipped through at 0.170
+carrying a tail out to bucket 19 -- it produced a 76.7 /Mframe outlier that dragged
+the summary into claiming "reorder helps" for entirely the wrong reason. Reject at
+~3x the measured floor, and re-measure the floor per session: it is 0.030 %FS at
+24 kHz and 0.140 %FS at 48 kHz, because the mic's own noise rises with rate.
+
+Also: true silence is not available on this bench (AC cycling, traffic). Prefer
+metrics that difference two back-to-back windows over metrics that compare absolute
+levels across time.
 
 ### What IS established about rate
 Runs with rms held at bucket 12, so >=bucket14 is a real threshold:
