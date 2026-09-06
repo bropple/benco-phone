@@ -326,18 +326,60 @@ instead. The `DSTRESS` ACK now prints the source it actually ended up in.
 is a claim about hardware behaviour (SD_MODE averaging), not a guarantee, and rms is
 the cheap way to verify it every time.
 
-### WITHDRAWN: the pad tables and the PIO-reorder evaluation### WITHDRAWN: the pad tables and the PIO-reorder evaluation
-Everything below that was measured with MUSIC PLAYING is void, because music put rms
-at bucket 13-14 where the >=bucket14 metric is just loudness:
-- the PIO reorder's "-42% improvement"
-- the DOUT pad table (2 mA slow / 4 mA fast / 12 mA fast)
-- the BCLK/LRCLK pad table and its "U-shaped impedance optimum"
-- "playback stopping collapses errors 112x, so DOUT is 99% of the problem"
+### Pad drive: MEASURED (2026-09-06, and this time with a control)
+Earlier pad tables in this file were withdrawn because they were taken with music
+playing, which put rms at the very bucket being counted -- they measured loudness.
+These were taken with `DSTRESS` (silent, full-scale, rms pinned at the noise floor),
+at 48 kHz because **24 kHz shows zero errors at every pad setting**, machine-timed
+90 s windows, 3 reps, interleaved.
 
-None of those are established. The settings themselves are harmless and are kept as
-defaults, but do not cite these numbers, and do not treat `MIC_PAD_DEFAULT_MA` /
-`MIC_DOUT_DEFAULT_MA` / the `i2s_duplex.pio` ordering as measured optima. Re-measure
-with `DSTRESS` and rms pinned at the noise floor if it ever matters.
+**BCLK/LRCLK want the WEAKEST drive** (>=bucket14 per Mframe):
+
+| clocks     | mean | note                        |
+|------------|------|-----------------------------|
+| **2 mA fast** | **10.1** | best                     |
+| 4 mA fast  | 15.6 |                             |
+| 8 mA fast  | 17.4 |                             |
+| 12 mA fast | 19.7 | worst                       |
+
+**DOUT wants a STRONG drive** -- the opposite:
+
+| DOUT       | mean | note                                              |
+|------------|------|---------------------------------------------------|
+| 2 mA fast  | 22.0 | clearly worst: best window 20 > every other worst 19 |
+| 4 mA fast  | 16.0 | \                                                 |
+| 8 mA fast  | 15.4 |  > indistinguishable from each other               |
+| 12 mA fast | 15.1 | /                                                  |
+| 12 mA slow | 15.5 | /                                                  |
+
+**Why opposite:** the DIN latch IS the BCLK rising edge, so clock crosstalk couples
+in at exactly the sampling instant and less drive simply means less coupling. DOUT's
+edge fires three PIO cycles BEFORE the latch, so a weak high-impedance pad is
+over-damped and still settling when DIN is sampled. Same physics, different timing,
+opposite optima. (The earlier "U-shaped impedance match, 8 mA best" story was wrong
+in both shape and direction.)
+
+**The control is what makes these trustworthy.** The first clock sweep ran settings
+in a fixed order and produced a clean monotonic trend -- which turned out to be a
+time drift: total detections climbed through every rep regardless of setting. Re-run
+with the direction alternating per rep, the ranking held by SETTING (10.1 -> 19.7
+monotonic) while POSITION-within-run explained nothing (means 12.8-17.2, no trend).
+**Any future pad or rate comparison must alternate sweep direction**; interleaving
+across reps alone does not cancel a within-rep drift.
+
+Defaults are therefore `MIC_PAD_DEFAULT_MA` 2 mA FAST (clocks) and
+`MIC_DOUT_DEFAULT_MA` 12 mA FAST (DOUT). The DOUT figure is NOT an optimum -- 4, 8
+and 12 are equivalent and 12 is simply the incumbent; the only real finding there is
+"not 2 mA". 2 mA clocks are verified safe at the shipping rate (24 kHz: meas=24001,
+rms at the floor, zero detections under full-scale aggression) and are also the best
+setting at 48 kHz, i.e. at twice the shipping BCLK.
+
+These buy MARGIN, not correctness: at 24 kHz the error count is zero either way.
+
+### Still withdrawn: the PIO-reorder's measured benefit
+The "-42% from moving the DOUT edge" number was taken with music playing and is void.
+The reorder's rationale is sound a priori and is kept, but its benefit has never been
+measured cleanly. An A/B with `DSTRESS` at 48 kHz would settle it.
 
 ### What IS established about rate
 Runs with rms held at bucket 12, so >=bucket14 is a real threshold:

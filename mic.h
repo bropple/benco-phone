@@ -35,36 +35,55 @@
 // the drive strength -- fast slew was never actually tried until 2026-09-06.
 // This is the configuration every clean measurement in CLAUDE.md was taken under,
 // with the 33R series resistors fitted; ship what was measured.
-// BCLK/LRCLK. Measured optimum, DOUT held at 12 mA FAST, >=bucket14 per Mframe:
-//     4 mA fast : 131.9    (1.82x worse, p=1.4e-12)
-//     8 mA fast :  72.4    <- best
-//    12 mA fast : 314.0    (4.33x worse, p=1e-103)
-// U-SHAPED. Drive strength here is an impedance match, not a "more/less is better"
-// knob: too weak over-damps and is still settling at the latch, too strong rings.
-// The optimum is where Zdriver + 33R ~= the cable's ~100 ohm Z0. Do not nudge this
-// in either direction without re-measuring; both neighbours are much worse.
-#define MIC_PAD_DEFAULT_MA   8u
+// BCLK/LRCLK want the WEAKEST drive, and DOUT (below) wants a strong one. That is
+// not a contradiction -- it falls out of when each aggressor fires relative to the
+// DIN latch.
+//
+// Measured 2026-09-06 at 48 kHz (where errors are visible at all), full-scale
+// DSTRESS, 90 s windows, 3 reps, >=bucket14 per Mframe:
+//     2 mA fast : 10.1   <- best
+//     4 mA fast : 15.6
+//     8 mA fast : 17.4
+//    12 mA fast : 19.7   <- worst
+// Monotonic, and it SURVIVED an order-reversal control: sweeping the settings in
+// alternating directions left the ranking intact while position-within-run
+// explained nothing (position means 12.8-17.2, no trend). That control matters --
+// the first version of this measurement ran the settings in a fixed order and the
+// apparent trend was almost entirely a time drift.
+//
+// Why weak wins here: the DIN latch IS the BCLK rising edge, so clock crosstalk
+// couples in at exactly the sampling instant. Less drive, less coupling. There is
+// no settling-time argument to trade against, because the edge in question is the
+// one we sample on.
+//
+// Verified safe at the shipping rate: 2 mA at 24 kHz gives meas=24001, rms at the
+// noise floor and ZERO detections with the aggressor at full scale. A weak clock
+// being marginal for the mic would show up as MORE corruption, not less -- and
+// 2 mA is also the best setting at 48 kHz, i.e. at twice the shipping BCLK.
+#define MIC_PAD_DEFAULT_MA   2u
 #define MIC_PAD_DEFAULT_SLOW false
 
-// DOUT gets its OWN setting, and it is the STRONGEST the pad offers. That is not
-// a typo, and it is the opposite of what "reduce the aggressor" intuition predicts.
+// DOUT wants a STRONG drive -- the opposite of the clocks above, for a reason.
 //
-// Measured 2026-09-06, same song, same session, rms held at 0.19 %FS, counting
-// >=bucket14 detections per Mframe with the earpiece playing:
-//     DOUT  2 mA slow : 150.9      <- weakest edge, WORST
-//     DOUT  4 mA fast : 139.3         (not significantly different, p=0.33)
-//     DOUT 12 mA fast :  78.7      <- strongest edge, BEST (0.52x, p=1.3e-14)
+// Measured 2026-09-06 at 48 kHz, full-scale DSTRESS, 90 s windows, 3 reps,
+// >=bucket14 per Mframe:
+//     2 mA fast : 22.0   <- clearly worst; its BEST window (20) is worse than
+//                           every other setting's WORST window (19)
+//     4 mA fast : 16.0
+//     8 mA fast : 15.4
+//    12 mA fast : 15.1
+//    12 mA slow : 15.5
+// So the finding is a single negative: do not use 2 mA. Everything from 4 to
+// 12 mA, fast or slow, is indistinguishable (means 15.1-16.0, overlapping
+// ranges) -- this is NOT a measured optimum, and 12 mA is not special.
 //
-// Why: with the 33R series resistors fitted, what matters is SETTLING, not slew
-// rate. A 2 mA pad has high output impedance; add 33R and the total is far above
-// the cable's Z0, so the line is badly over-damped and the edge is still moving
-// when DIN is latched. A 12 mA pad has low output impedance, so 12 mA + 33R lands
-// near a real source-series match and the edge settles cleanly well before the
-// latch. Crosstalk here is about residual motion at the sampling instant, not
-// about dV/dt.
+// Why strong wins here: DOUT's edge fires three PIO cycles BEFORE the latch
+// (see i2s_duplex.pio), so a weak, high-impedance pad is over-damped and still
+// settling when DIN is sampled. Strong drive settles inside the window.
 //
-// DOUT is ~99% of the remaining error population (it collapses 112x when playback
-// stops), so this one setting matters more than anything else in this header.
+// Note this is measured at 48 kHz because 24 kHz shows ZERO errors at any pad
+// setting -- there is nothing there to optimise. Treat these as margin, not as a
+// fix for anything currently broken at the shipping rate.
 #define MIC_DOUT_DEFAULT_MA   12u
 #define MIC_DOUT_DEFAULT_SLOW false
 

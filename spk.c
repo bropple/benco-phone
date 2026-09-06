@@ -181,28 +181,55 @@ static inline int16_t urb_pop(void) {
     return s_ulast;
 }
 
-// DOUT stress pattern: a CONSTANT magnitude with alternating sign, +A, -A, +A...
+// DOUT stress pattern: RANDOM, but confined to the low bits, and anti-phase.
 //
-// It used to be xorshift random, +v[n] against -v[n]. That only cancels while the
-// two slots stay paired: if the TX slot phase ever slips a word, -v[n] meets
-// +v[n+1], which are different numbers, and the amp emits full-scale noise. It
-// happened, it was audible, and because it persisted across RATE changes it
-// silently wrecked a 48 kHz pad sweep -- every window read ~3 %FS instead of the
-// 0.03 %FS floor.
+// Two failed designs got us here, both worth keeping written down.
 //
-// A constant A fixes it structurally: EVERY adjacent pair is (+A,-A) or (-A,+A),
-// and both average to exactly zero, so cancellation cannot depend on alignment.
-// A = 0x555555 is chosen because -A = 0xAAAAAB, so consecutive words differ in
-// nearly every bit -- more DOUT transitions than random data gives, not fewer.
-#define STRESS_MAGNITUDE 0x555555
+// 1. Full-scale random, +v left / -v right. Cancels only while the slots stay
+//    paired; the TX slot phase can slip a word and STAY slipped, after which
+//    -v[n] meets +v[n+1] and the amp screams. Wrecked a 48 kHz sweep.
+// 2. Constant magnitude, alternating sign, meant to cancel under any alignment.
+//    It would have -- except the per-frame sign flip made the sequence
+//    +a,-a,-a,+a,..., so a one-word slip pairs (-a,-a) and (+a,+a): the worst
+//    case rather than the intended best. And even working, it measured a ~100x
+//    WEAKER aggressor than random (2.3 vs 231 /Mframe of bucket-14 errors),
+//    because a line that toggles every bit settles into a bounded oscillation,
+//    while random data has quiet runs followed by full-amplitude edges. Run
+//    length matters, not just transition count.
+//
+// So: random values (the aggressor that actually works), still anti-phase so it
+// cancels when aligned -- but confined to the low STRESS_BITS bits so that when
+// alignment slips the residual is ~1.6 %FS instead of full scale. The point is
+// that correctness no longer DEPENDS on cancellation; misalignment degrades the
+// silence gracefully instead of catastrophically.
+//
+// FULL SCALE, and the amplitude is not the lever it looked like.
+//
+// Narrowing the range was an attempt to make a slip survivable, and it works for
+// that -- but it also guts the aggressor (18 bits measured 9.7 /Mframe against
+// full scale's 231) and it never touched the actual leak. Measurement settles
+// it: with the slots ALIGNED, full-scale stress leaves mic rms bit-identical to
+// stress-off (0.150 both ways at 48 kHz). Cancellation is exact at any
+// amplitude. Reducing amplitude only shrinks the damage while MISALIGNED, and
+// pays for that with a useless aggressor.
+//
+// So run full scale, and treat misalignment as something to detect and recover
+// from rather than to cushion. It is loudly self-announcing (mic rms jumps 100x)
+// and a soft reboot restores alignment; the bench harness rejects such windows
+// and reboots the board via `TRACE CLEAR` after repeated rejections.
+#define STRESS_BITS  24
+static uint32_t s_stress_rng = 0x12345678u;
 static int      s_stress_pct = 0;
-static bool     s_stress_neg = false;
+static inline uint32_t xs32(void) {
+    uint32_t x = s_stress_rng;
+    x ^= x << 13; x ^= x >> 17; x ^= x << 5;
+    return s_stress_rng = x;
+}
 
 void spk_stress(int level_pct) {
     if (level_pct < 0)   level_pct = 0;
     if (level_pct > 100) level_pct = 100;
     s_stress_pct = level_pct;
-    s_stress_neg = false;
     s_src = level_pct ? SPK_STRESS : SPK_SILENT;
 }
 int spk_stress_pct(void) { return s_stress_pct; }
@@ -214,14 +241,14 @@ static void fill_block(uint32_t *w) {
         // bypasses voice() and the master volume -- the electrical amplitude IS
         // the experiment, and filtering it would correlate successive samples and
         // reduce the bit toggling we are trying to maximise.
-        int32_t a = (int32_t)(((int64_t)STRESS_MAGNITUDE * s_stress_pct) / 100);
         for (uint32_t f = 0; f < SPK_BLOCK_FRAMES; f++) {
-            int32_t v = s_stress_neg ? -a : a;
-            s_stress_neg = !s_stress_neg;              // flips per FRAME as well, so
+            int32_t v = (int32_t)(xs32() & ((1u << STRESS_BITS) - 1u))
+                      - (int32_t)(1u << (STRESS_BITS - 1));
+            v = (int32_t)(((int64_t)v * s_stress_pct) / 100);
             w[f * 2u]      = ((uint32_t)(( v) & 0x00FFFFFF)) << SPK_DATA_SHIFT;
             w[f * 2u + 1u] = ((uint32_t)((-v) & 0x00FFFFFF)) << SPK_DATA_SHIFT;
-        }                                              // every adjacent word pair is
-        return;                                        // (+a,-a) or (-a,+a): both zero
+        }
+        return;
     }
     if (s_src == SPK_USB) {
         for (uint32_t f = 0; f < SPK_BLOCK_FRAMES; f++) {
