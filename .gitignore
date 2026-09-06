@@ -31,3 +31,7 @@ compile_commands.json
 # in CLAUDE.md and in the source comments, which is what actually needs preserving.
 audiotest/
 *.wav
+
+# Python bytecode from tools/
+__pycache__/
+*.pyc
