@@ -72,13 +72,16 @@ static volatile int     s_master_pct = SPK_VOL_DEFAULT_PCT;
 // ---- playback voicing -------------------------------------------------------
 // The earpiece is a small, hard-mounted receiver with no low end and a peaky top
 // -- "tinny". Rolling the treble off costs nothing and is what a real telephone
-// receiver does anyway. Coefficients are for 16 kHz; see the note on the capture
+// receiver does anyway. Coefficients are for 24 kHz; see the note on the capture
 // side about regenerating them if the sample rate moves.
-//   WARM  single-pole LP at 3 kHz: -0.5 dB at 1k, -4.4 at 4k, -9.1 at 8k
-//   PHONE 300 Hz - 3400 Hz, the same voicing the capture path uses
-#define SPK_A_LP_WARM    45360
-#define SPK_A_HP_PHONE    4785
-#define SPK_A_LP_PHONE   57304
+//   WARM  single-pole LP, pole at 3 kHz: -0.4 dB at 1k, -4.1 at 4k, -7.5 at 8k
+//         (the pole is preserved across the rate change; the measured points move
+//          slightly because 8 kHz sits differently against Nyquist at 24 kHz)
+//   PHONE the same voicing the capture path uses -- keep these two in step with
+//         BP_A_HP_PHONE / BP_A_LP_PHONE in usb_audio.c
+#define SPK_A_LP_WARM    35656
+#define SPK_A_HP_PHONE    3197
+#define SPK_A_LP_PHONE   53047
 
 static volatile spk_voice_t s_voice = SPK_VOICE_WARM;
 static int64_t v_lp1, v_lp2, v_hp1, v_hp2;

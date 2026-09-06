@@ -7,11 +7,22 @@
 // Sample rate drives EVERYTHING downstream: BCLK is fs*64, the USB endpoint size,
 // the DMA block length, and the band-pass coefficients in usb_audio.c.
 //
-// Dropped from 48 kHz to 16 kHz to fix signal integrity on the long handset cable.
-// !! OUT OF SPEC !!  The ICS-43434 datasheet specifies 23 kHz to 51.6 kHz. Changing
-// this is a COMPILE ERROR until the band-pass coefficients in usb_audio.c are
-// regenerated for the new rate.
-#define MIC_SAMPLE_RATE_HZ  16000u
+// 48 kHz -> 16 kHz was the original signal-integrity fix. 16 kHz -> 24 kHz on
+// 2026-09-06, once the cable was measured rather than assumed. 24 kHz is IN SPEC
+// (the ICS-43434 wants 23 kHz to 51.6 kHz; 16 kHz sat below that floor and relied
+// on this particular part not dropping into sleep), and BCLK is 1.536 MHz, still
+// half the original 3.072 MHz.
+//
+// Why 24 and not 32 or 48: the aggressor is DOUT, and it is SYNCHRONOUS with the
+// DIN latch — one PIO cycle apart, see i2s_duplex.pio. Measured with the earpiece
+// clocking, detections above the noise floor went 779/Mframe at 48 kHz, 14.8 at
+// 32 kHz, and ZERO at 24 kHz. That one-cycle gap is 81 ns at 48 kHz and 163 ns at
+// 24 kHz, so the cable's ringing needs somewhere between 122 and 163 ns to settle.
+// Full write-up in CLAUDE.md.
+//
+// Changing this is a COMPILE ERROR until the band-pass coefficients in usb_audio.c
+// (and the earpiece voicing in spk.c) are regenerated for the new rate.
+#define MIC_SAMPLE_RATE_HZ  24000u
 
 // Bounds for the runtime override below. The low end is well under anything
 // usable and exists only so a fat-fingered RATE cannot stall the state machine;

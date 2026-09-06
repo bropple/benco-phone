@@ -36,7 +36,7 @@
 #define CFG_TUD_HID_EP_BUFSIZE 16
 
 //--------------------------------------------------------------------
-// Audio: UAC2 mono microphone, 48 kHz / 16-bit.
+// Audio: UAC2 mono microphone, 24 kHz / 16-bit.
 //--------------------------------------------------------------------
 #if BENCO_USB_AUDIO
 // NOTE: TinyUSB's audio driver implements Audio Class *2.0* (the descriptor
@@ -46,7 +46,7 @@
 // The mic's own rate (see mic.h) is the audio rate, so nothing resamples. 16-bit
 // is a straight >>8 from the ICS-43434's 24-bit words.
 // Must track MIC_SAMPLE_RATE_HZ in mic.h -- the mic clock IS the audio clock.
-#define CFG_TUD_AUDIO_FUNC_1_SAMPLE_RATE              16000
+#define CFG_TUD_AUDIO_FUNC_1_SAMPLE_RATE              24000
 // Hand-rolled mono-in + mono-out block; usb_descriptors.c static-asserts that
 // this matches the array it actually emits.
 #define CFG_TUD_AUDIO_FUNC_1_DESC_LEN                 230

@@ -6,15 +6,16 @@
 // Signal conditioning, in order:
 //   1. DC block. The ICS-43434 has no DC blocking in hardware and sits about
 //      -3900 counts off zero (measured). A leaky-integrator estimate of the DC
-//      level is subtracted; tau = 4096 samples (~85 ms, corner ~1.9 Hz) so it
+//      level is subtracted; tau = 2048 samples (~85 ms at 24 kHz, corner ~1.9 Hz) so it
 //      removes the offset without touching speech.
 //   2. Gain, then 24 -> 16 bit with saturation. See USB_AUDIO_GAIN_DEFAULT.
 //
 // Clock domains: the mic is clocked by the RP2040's own PIO divider and the USB
-// frame rate comes from the host, so the two drift apart (the PIO divider lands
-// on ~48001.9 Hz, about +1.9 samples/sec). Every packet is nevertheless a FIXED
-// 48 samples; the drift is shed by discarding surplus backlog from the mic FIFO
-// (~2 samples/sec, inaudible) rather than by varying the packet length.
+// frame rate comes from the host, so the two drift apart. At 24 kHz the 16.8
+// fixed-point divider lands on 20+88/256, giving ~24001.5 Hz -- about
+// +1.5 samples/sec (bench `MIC` reports `meas 24001`). Every packet is
+// nevertheless a FIXED 24 samples; the drift is shed by discarding surplus
+// backlog from the mic FIFO rather than by varying the packet length.
 //
 // Fixed-size packets are deliberate. TinyUSB arms the first iso packet from
 // inside SET_INTERFACE (audio_device.c:1899) -- before tud_audio_set_itf_cb at
@@ -52,18 +53,19 @@ const char *usb_audio_band_name(void) { return "off"; }
 int      usb_audio_volume_db(void)    { return 0; }
 #else
 
-// 48 samples/frame nominal at 48 kHz; the endpoint has room for one spare.
+// 24 samples/frame nominal at 24 kHz; the endpoint has room for one spare.
 #define SAMPLES_NOMINAL  (CFG_TUD_AUDIO_FUNC_1_SAMPLE_RATE / 1000u)
 #define SAMPLES_MAX      (CFG_TUD_AUDIO_EP_SZ_IN / CFG_TUD_AUDIO_FUNC_1_N_BYTES_PER_SAMPLE_TX)
 // Backlog we allow before shedding drift. This must clear the NATURAL oscillation
-// of the FIFO, not just the drift: mic.c delivers 96 samples at a time (one 2 ms
-// DMA block) while USB drains 48 per frame, so the level normally sawtooths over a
-// ~96-sample range. A high-water mark close to that range sheds good samples on
-// every peak -- measured 607 discards in 10 s at 3 ms, ~30x the true drift rate.
-// 6 ms leaves the sawtooth room, so only genuine drift (~2 samples/sec) is shed.
+// of the FIFO, not just the drift: mic.c delivers 32 mono samples at a time (one
+// 1.33 ms DMA block) while USB drains 24 per frame, so the level normally
+// sawtooths. A high-water mark close to that range sheds good samples on every
+// peak -- measured 607 discards in 10 s at 3 ms, ~30x the true drift rate, back
+// when this ran at 48 kHz. 6 ms leaves the sawtooth room, so only genuine drift
+// is shed.
 #define FIFO_HIGH_WATER  (SAMPLES_NOMINAL * 6u)     // ~6 ms of backlog
 
-#define DC_SHIFT         11                          // tau = 2048 samples (~128 ms at 16 kHz)
+#define DC_SHIFT         11                          // tau = 2048 samples (~85 ms at 24 kHz)
 
 // ---- telephone band-pass ----------------------------------------------------
 // 300 Hz - 3400 Hz, built from four one-pole sections (two high-pass, two
@@ -83,17 +85,29 @@ int      usb_audio_volume_db(void)    { return 0; }
 // keeps natural presence and only sheds the worst of it.
 //   PHONE  300-3400 Hz : -3 dB at both corners, -13.5 dB at 100 Hz
 //   WIDE    80-7000 Hz : -2 dB at 100 Hz, -3.4 dB at 7.5 kHz
-// At 16 kHz the mic's own decimator already band-limits to 8 kHz, so most of the
-// hiss that made the 48 kHz capture harsh is gone before we see it -- WIDE is
-// now close to a high-pass, and that is fine.
-// Recomputed for 16 kHz. These are rate-dependent -- the static assert below
-// fails if the sample rate moves without regenerating them.
-#define BP_A_HP_PHONE   4785      // pole  193 Hz -> -3 dB at  300 Hz
-#define BP_A_LP_PHONE  57304      // pole 5283 Hz -> -3 dB at 3400 Hz
-#define BP_A_HP_WIDE    1312      // pole   51 Hz -> -3 dB at   80 Hz
-#define BP_A_LP_WIDE   64621      // pole 10876 Hz -> -3 dB at 7000 Hz
-TU_VERIFY_STATIC(CFG_TUD_AUDIO_FUNC_1_SAMPLE_RATE == 16000,
-                 "band-pass coefficients were computed for 16 kHz; regenerate them");
+// At 24 kHz the mic's own decimator band-limits to 12 kHz, so most of the hiss
+// that made the 48 kHz capture harsh is gone before we see it -- WIDE is close to
+// a high-pass, and that is fine.
+//
+// Recomputed for 24 kHz (2026-09-06). These were fitted to REPRODUCE THE 16 kHz
+// RESPONSE, not to re-derive the nominal corners, because a rate port should not
+// change how the thing sounds. Note the old comments here claimed -3 dB at 300
+// and 3400 Hz; evaluating the actual 4-section cascade puts the shipped 16 kHz
+// filter at -3 dB at 274 and 5379 Hz. The numbers below match that measured
+// response at the new rate. If you ever want the nominal 300/3400 band for real,
+// it is HP 3707 / LP 43790 -- but that is a deliberate voicing change, not a port.
+#define BP_A_HP_PHONE   3197      // -3 dB at  274 Hz (matches the 16 kHz build)
+#define BP_A_LP_PHONE  53047      // -3 dB at 5379 Hz (matches the 16 kHz build)
+#define BP_A_HP_WIDE     878      // pole 51.5 Hz -> -3 dB at 80 Hz
+#define BP_A_LP_WIDE   61736      // pole 10877 Hz, above the passband; WIDE is a high-pass
+TU_VERIFY_STATIC(CFG_TUD_AUDIO_FUNC_1_SAMPLE_RATE == 24000,
+                 "band-pass coefficients were computed for 24 kHz; regenerate them");
+// The mic clock IS the audio clock -- there is no resampler anywhere in the path.
+// Nothing used to cross-check these two, so moving one and missing the other built
+// cleanly and would have shipped a PIO running at one rate while USB advertised
+// another. It cost a silent wrong build once; it does not get to happen twice.
+TU_VERIFY_STATIC(CFG_TUD_AUDIO_FUNC_1_SAMPLE_RATE == MIC_SAMPLE_RATE_HZ,
+                 "USB audio rate and MIC_SAMPLE_RATE_HZ disagree -- there is no resampler");
 
 static int64_t bp_hp1, bp_hp2, bp_lp1, bp_lp2;
 static band_mode_t s_band  = BAND_PHONE;
