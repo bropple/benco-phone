@@ -302,19 +302,29 @@ Note this corrects an earlier, narrower conclusion in this file that "DOUT's dat
 line is not an aggressor". That was measured only at 24 kHz, where it is true, and
 wrongly generalised.
 
-### KNOWN DEFECT: `DSTRESS` decoheres and becomes audible
-Cancellation depends on `+v` in the left slot pairing with `-v` in the right. If the
-TX slot phase slips by one word, `-v[n]` pairs with `+v[n+1]` -- different random
-values, no cancellation, and the amp emits full-scale noise until it resyncs. It was
-audible on the bench and it happened in 3 of 4 windows in one run, most likely when
-`cdc_print` blocks the main loop (up to 200 ms) and starves `spk_task()`.
+### `DSTRESS` cancellation: FIXED, and why the first design was wrong
+The original pattern was xorshift random, `+v[n]` in the left slot against `-v[n]` in
+the right. That only cancels while the two slots stay paired. The TX slot phase can
+slip a word -- and once it does it STAYS slipped -- after which `-v[n]` meets
+`+v[n+1]`, two unrelated numbers, and the amp emits near-full-scale noise. It was
+audible, it survived every `RATE` change, and it silently destroyed a 48 kHz pad
+sweep: all 22 windows read ~3 %FS instead of the 0.03 %FS floor. `spk under=`/`dry=`
+did not move, so it was never an underrun.
 
-It is self-diagnosing: when cancellation holds, mic rms sits at the ambient floor
-(~0.03 %FS); when it breaks, rms jumps 100x or more. **Any harness using `DSTRESS`
-MUST reject windows whose rms is far above the floor** -- the scripts in the bench
-scratchpad do this at a 0.6 %FS threshold. Fixing it properly needs a stress pattern
-that cancels under any slot alignment, which trades away bit-toggling density; the
-reject-and-retry approach is cheaper and works.
+Fixed by using a CONSTANT magnitude with alternating sign (`+A, -A, +A, ...`,
+A = 0x555555). Every adjacent pair is `(+A,-A)` or `(-A,+A)` and both average to
+exactly zero, so cancellation cannot depend on alignment. It also toggles MORE bits
+than random data did: -0x555555 is 0xAAAAAB, so consecutive words differ in nearly
+every bit. Verified silent at both 24 and 48 kHz (rms identical to stress-off).
+
+`spk_usb_enable()` no longer steals `s_src` when stress is active either -- a host
+opening the playback stream used to take the earpiece over silently, so a run could
+believe it was driving DOUT with the anti-phase pattern while the host's audio played
+instead. The `DSTRESS` ACK now prints the source it actually ended up in.
+
+**Still check mic rms against the floor before trusting any `DSTRESS` run.** Silence
+is a claim about hardware behaviour (SD_MODE averaging), not a guarantee, and rms is
+the cheap way to verify it every time.
 
 ### WITHDRAWN: the pad tables and the PIO-reorder evaluation### WITHDRAWN: the pad tables and the PIO-reorder evaluation
 Everything below that was measured with MUSIC PLAYING is void, because music put rms

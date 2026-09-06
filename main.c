@@ -352,9 +352,15 @@ static void handle_command(char *line) {
         if (pct == 0 && strncmp(p2, "OFF", 3) != 0 && *p2 != '0') pct = 100;
         spk_stress(pct);
         char b[160];
-        snprintf(b, sizeof b, "ACK DSTRESS=%d%% (src=%d)%s\r\n",
+        // Report the source we actually ended up in, not the one we asked for --
+        // and say plainly that silence is a claim to be checked, not a promise.
+        snprintf(b, sizeof b, "ACK DSTRESS=%d%% src=%d%s%s\r\n",
                  spk_stress_pct(), (int)spk_source(),
-                 spk_stress_pct() ? " - amp should be SILENT; if you hear it, SD_MODE is not (L+R)/2" : "");
+                 (spk_stress_pct() && spk_source() != SPK_STRESS)
+                     ? " !! NOT IN STRESS MODE - something else owns the earpiece" : "",
+                 spk_stress_pct()
+                     ? " | amp should be silent: CHECK mic rms is at the floor before trusting a run"
+                     : "");
         cdc_print(b);
     }
     else if (strncmp(line, "PADSD", 5) == 0) {   // must precede the "PADS" test

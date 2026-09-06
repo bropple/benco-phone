@@ -181,20 +181,28 @@ static inline int16_t urb_pop(void) {
     return s_ulast;
 }
 
-// xorshift32: cheap, and we only need "many bits changing every frame", not
-// statistical quality.
-static uint32_t s_stress_rng = 0x12345678u;
+// DOUT stress pattern: a CONSTANT magnitude with alternating sign, +A, -A, +A...
+//
+// It used to be xorshift random, +v[n] against -v[n]. That only cancels while the
+// two slots stay paired: if the TX slot phase ever slips a word, -v[n] meets
+// +v[n+1], which are different numbers, and the amp emits full-scale noise. It
+// happened, it was audible, and because it persisted across RATE changes it
+// silently wrecked a 48 kHz pad sweep -- every window read ~3 %FS instead of the
+// 0.03 %FS floor.
+//
+// A constant A fixes it structurally: EVERY adjacent pair is (+A,-A) or (-A,+A),
+// and both average to exactly zero, so cancellation cannot depend on alignment.
+// A = 0x555555 is chosen because -A = 0xAAAAAB, so consecutive words differ in
+// nearly every bit -- more DOUT transitions than random data gives, not fewer.
+#define STRESS_MAGNITUDE 0x555555
 static int      s_stress_pct = 0;
-static inline uint32_t xs32(void) {
-    uint32_t x = s_stress_rng;
-    x ^= x << 13; x ^= x >> 17; x ^= x << 5;
-    return s_stress_rng = x;
-}
+static bool     s_stress_neg = false;
 
 void spk_stress(int level_pct) {
     if (level_pct < 0)   level_pct = 0;
     if (level_pct > 100) level_pct = 100;
     s_stress_pct = level_pct;
+    s_stress_neg = false;
     s_src = level_pct ? SPK_STRESS : SPK_SILENT;
 }
 int spk_stress_pct(void) { return s_stress_pct; }
@@ -206,14 +214,14 @@ static void fill_block(uint32_t *w) {
         // bypasses voice() and the master volume -- the electrical amplitude IS
         // the experiment, and filtering it would correlate successive samples and
         // reduce the bit toggling we are trying to maximise.
+        int32_t a = (int32_t)(((int64_t)STRESS_MAGNITUDE * s_stress_pct) / 100);
         for (uint32_t f = 0; f < SPK_BLOCK_FRAMES; f++) {
-            int32_t v = (int32_t)(xs32() & 0x00FFFFFFu) - 0x800000;
-            if (v < -0x7FFFFF) v = -0x7FFFFF;          // so -v stays in 24-bit range
-            v = (int32_t)(((int64_t)v * s_stress_pct) / 100);
+            int32_t v = s_stress_neg ? -a : a;
+            s_stress_neg = !s_stress_neg;              // flips per FRAME as well, so
             w[f * 2u]      = ((uint32_t)(( v) & 0x00FFFFFF)) << SPK_DATA_SHIFT;
             w[f * 2u + 1u] = ((uint32_t)((-v) & 0x00FFFFFF)) << SPK_DATA_SHIFT;
-        }
-        return;
+        }                                              // every adjacent word pair is
+        return;                                        // (+a,-a) or (-a,+a): both zero
     }
     if (s_src == SPK_USB) {
         for (uint32_t f = 0; f < SPK_BLOCK_FRAMES; f++) {
@@ -329,8 +337,19 @@ void spk_set_volume_pct(int pct) {
 int spk_volume_pct(void) { return s_master_pct; }
 
 void spk_usb_enable(bool on) {
-    if (on) { spk_usb_reset(); s_src = SPK_USB; }
-    else if (s_src == SPK_USB) { s_src = SPK_SILENT; }
+    // SPK_STRESS wins. A host opening the playback stream used to steal s_src
+    // silently, so a bench run could believe it was driving DOUT with the
+    // anti-phase pattern while the earpiece was actually playing whatever the
+    // host sent -- audible, acoustically coupled into the mic, and invisible in
+    // the telemetry because the DSTRESS ACK had already been printed. That cost
+    // a whole 48 kHz pad sweep. The stress generator is a deliberate bench mode;
+    // nothing gets to override it except turning it off.
+    if (on) {
+        spk_usb_reset();
+        if (s_src != SPK_STRESS) s_src = SPK_USB;
+    } else if (s_src == SPK_USB) {
+        s_src = SPK_SILENT;
+    }
 }
 
 spk_src_t spk_source(void)    { return s_src; }
