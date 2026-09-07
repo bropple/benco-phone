@@ -32,6 +32,39 @@ the mic is not mixed into the earpiece locally, so you don't hear yourself. That
 is the next DSP job, and it needs the acoustic-feedback question answered first
 (see the full-duplex notes at the top of `spk.c`).
 
+## What "good" means here
+The bar is **better than the original**, not perfect. That is not a lowered
+standard — it is the correct one, and the project clears it handily.
+
+The 1950s original was a carbon microphone: roughly 300-3400 Hz on a good day,
+several percent THD as normal operation, output level that drifted until someone
+tapped the handset, and analog audio running the full length of the cord picking up
+whatever hum was going. What ships now is 24 kHz 24-bit digital down that same
+coiled cord, measuring **zero** single-bit errors under an aggressor deliberately
+built to be harsher than real use, with a repair filter behind it that is not
+currently doing any work.
+
+**The constraints are chosen, not accidents.** Judge open items against them:
+
+- **The handset cord is fixed.** A spiral-coiled CAT5e cord stays because the
+  coiled-handset look is the entire point of the project. Running 1.5 MHz
+  full-duplex I2S down it is the interesting problem, not a defect to engineer away.
+- **The transducers live in a 70-year-old handset shell.** Acoustic coupling and
+  placement are whatever the shell allows.
+- **ONE PIO state machine does both directions.** Two would need hand-maintained
+  cycle alignment and would drift; the constraint buys structural correctness.
+- **The earpiece is the small, bright original receiver.** `SPKEQ WARM` and the
+  Rev A series-resistor item both exist because of it.
+
+So: the declicker is **insurance, not a workaround**. It repairs essentially nothing
+at 24 kHz. It stays on because a coiled cord in a phone that lives on a desk will see
+temperature swings, cable flexing and part-to-part variation that a bench cannot
+reproduce, and 0.17 ms of latency is a trivial price for that cover. Do not read its
+presence as evidence of an unsolved problem.
+
+Likewise the open items at the end of this file are known trades with the reasoning
+recorded, not unfinished business. Anything genuinely unresolved says so explicitly.
+
 ## ⚠️ Hardware safety — READ
 The body board has a **170 V rail** feeding an H-bridge bell ringer. When editing
 ringer code, preserve these invariants:

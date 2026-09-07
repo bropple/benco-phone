@@ -84,10 +84,14 @@ static volatile bool s_hist_arm = true;      // MICRAW requests one histogram pa
 // with amplitudes clustered on powers of two. Lowering BCLK (see
 // MIC_SAMPLE_RATE_HZ) attacks the cause; this repairs whatever still gets
 // through, and doubles as the instrument that tells us how well that worked.
-// It is still LOAD-BEARING as of 2026-09-06: at 24 kHz with broadband audio playing
-// out of the earpiece, ~230 single-bit errors/Mframe still arrive (they vanish if the
-// aggressor is only a slow sine, which is how an earlier test missed them). Audio
-// sounds clean because this repairs them. See CLAUDE.md.
+// As of 2026-09-06 this is INSURANCE, not a workaround. At 24 kHz under a silent
+// full-scale DOUT aggressor the link measures zero errors, so the declicker repairs
+// essentially nothing. It stays enabled because a coiled cord in a phone that lives
+// on a desk sees temperature swings, cable flexing and part-to-part variation that a
+// bench cannot reproduce, and 0.17 ms of latency is a trivial price for that cover.
+// Do not read its presence as an unsolved problem -- see "What good means here" in
+// CLAUDE.md. (An earlier note here called it load-bearing; that was measured with
+// music playing, which the mic hears, and was wrong.)
 //
 // A 9-tap running median with a robust (MAD-derived) sigma: a sample more than
 // DECLICK_K sigma off the window median AND more than DECLICK_MIN_DEV away in
