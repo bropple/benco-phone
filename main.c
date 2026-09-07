@@ -18,6 +18,7 @@
 #include "spk.h"
 #include "usb_audio.h"
 #include "trace.h"
+#include "banner.h"
 #include "hardware/watchdog.h"
 
 #include <stdio.h>
@@ -237,6 +238,34 @@ static void si_sweep_cmd(const char *arg) {
     cdc_print("  Do not type MIC during the sweep; it drains the same counters.\r\n");
     s_sw_step = 0;
     si_sweep_enter_step();
+}
+
+// A terminal opening the port asserts DTR. Print the banner then -- but from the
+// MAIN LOOP, not from the callback: cdc_print() pumps tud_task() while it drains
+// the TX FIFO, and doing that inside a TinyUSB callback re-enters the stack.
+static volatile bool s_banner_due = false;
+
+void tud_cdc_line_state_cb(uint8_t itf, bool dtr, bool rts) {
+    (void)itf; (void)rts;
+    static bool was_open = false;
+    if (dtr && !was_open) s_banner_due = true;    // rising edge only, not every poll
+    was_open = dtr;
+}
+
+static void banner_task(void) {
+    if (!s_banner_due) return;
+    s_banner_due = false;
+    cdc_print("\r\n");
+    for (size_t i = 0; i < sizeof BENCO_BANNER / sizeof BENCO_BANNER[0]; i++)
+        cdc_print(BENCO_BANNER[i]);
+    char b[128];
+    // Build stamp: until now there was no way to ask the board what it was running,
+    // which made "is the latest firmware on it?" a question you could only answer by
+    // comparing files on the host and inferring.
+    snprintf(b, sizeof b, "\r\n  USB Rotary Phone   %u kHz   built %s %s\r\n",
+             (unsigned)(MIC_SAMPLE_RATE_HZ / 1000u), __DATE__, __TIME__);
+    cdc_print(b);
+    cdc_print("  type HELP for commands\r\n\r\n");
 }
 
 static void handle_command(char *line) {
@@ -581,6 +610,7 @@ int main(void) {
         TRACE(TR_MAIN_LOOP);
         tud_task();          // USB device stack
         cdc_task();          // parse RING/STOP/VOL/...
+        banner_task();       // greet a terminal that just opened the port
         ringer_task();       // cadence + safety timeout
         mic_task();          // decode captured I2S blocks
         spk_task();          // refill earpiece TX blocks
