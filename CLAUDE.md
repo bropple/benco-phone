@@ -137,6 +137,33 @@ These are runtime-only; they compile fine as-is. Confirm on hardware, then edit:
    level — and would also change the answer on the series resistor in item 3, since a
    different driver has a different sensitivity.
 
+## Automated bring-up test
+`tools/bringup.py` drives the CDC command line and reports PASS/FAIL for everything
+reachable in software: command line, mic streaming, sample-rate accuracy, DMA
+overruns, I2S L/R strap, earpiece->mic acoustic loopback, `DSTRESS` cancellation
+(which also proves SD_MODE is the (L+R)/2 pull-up), and link integrity at 24 kHz.
+It starts from a soft reboot for a known state and parks the board afterwards.
+
+    python3 tools/bringup.py            # ~5 min
+    python3 tools/bringup.py --quick
+
+Two design points worth keeping:
+- **The 48 kHz check asserts errors ARE present.** It is a positive control: if a
+  board reads clean at every rate, the instrument cannot see anything and a silent
+  pass would be meaningless. A test that can only pass is decoration.
+- **Link checks are gated on the ambient noise floor.** Detection rate scales
+  steeply with room noise (0-2 /Mframe at a 0.030 %FS floor, 25-63 at 0.06), so
+  above `QUIET_FLOOR` they report INCONCLUSIVE rather than loosening the limit until
+  everything passes.
+
+**Thresholds are PROVISIONAL and must be re-baselined at Rev A.** They were taken on
+the prototype, where the mic and earpiece are not permanently fixed in the handset --
+the loopback measured 4.3x and 1.6x an hour apart on the same board because the
+transducers moved. See the header of the script for the re-baselining checklist.
+
+It does NOT test the 170 V ringer (never automate HV -- do stages 3-4 below by hand
+with a scope), the dial, the hook switch, HID, or host-side audio.
+
 ## Bring-up order (do NOT skip)
 1. USB-only, **12 V disconnected**. Flash, confirm enumeration, exercise dial/hook via
    the CDC terminal and confirm HID keystrokes. No HV.

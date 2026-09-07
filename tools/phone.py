@@ -54,7 +54,7 @@ class Phone:
     def close(self):
         os.close(self.fd)
 
-MIC_RE  = re.compile(r'MIC fs=(\d+) \(meas (\d+)\) blocks=(\d+).*?rms=\d+ \(([\d.]+)%FS\)', re.S)
+MIC_RE  = re.compile(r'MIC fs=(\d+) \(meas (\d+)\) blocks=(\d+).*?rms=\d+ \(([\d.]+)%FS\) ovr=(\d+) drop=(\d+)', re.S)
 CLK_RE  = re.compile(r'clicks=(\d+) \(([\d.]+)/s, (\d+)/Mframe\) max=(\d+)')
 AMP_RE  = re.compile(r'amp log2:((?: \d+:\d+)*)')
 
@@ -68,7 +68,8 @@ def parse_mic(txt):
     blocks = int(m.group(3)); frames = blocks*32
     hi = sum(v for k,v in bins.items() if k >= 14)
     return dict(fs=int(m.group(1)), meas=int(m.group(2)), blocks=blocks, frames=frames,
-                rms=float(m.group(4)), clicks=int(c.group(1)),
+                rms=float(m.group(4)), overruns=int(m.group(5)), dropped=int(m.group(6)),
+                clicks=int(c.group(1)),
                 per_mf=int(c.group(3)), maxdev=int(c.group(4)), bins=bins,
                 hi14=hi, hi14_mf=hi/frames*1e6 if frames else 0.0)
 
