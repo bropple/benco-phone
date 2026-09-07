@@ -155,16 +155,20 @@ These are runtime-only; they compile fine as-is. Confirm on hardware, then edit:
    4-section cascade puts the shipped 16 kHz filter at 274/5379 Hz. A rate port
    should not change the voicing. If the nominal 300-3400 band is ever wanted for
    real, it is HP 3707 / LP 43790 at 24 kHz — a deliberate change, not a port.
-3. **Series resistor at the earpiece (Rev A).** The MAX98357A's *minimum* hardware
+3. **Strain relief at the board-side RJ45 (Rev A).** The connector is microphonic --
+   moving the cord crackles, because cord movement reaches the signal pins. Add relief
+   that pulls the cord DOWN board-side. Likely the cause of the cross-session
+   measurement variance; see the signal-integrity section.
+4. **Series resistor at the earpiece (Rev A).** The MAX98357A's *minimum* hardware
    gain is 3 dB (R43 = 100K; the others are 6/9/12/15 dB), and that is still far too
    loud against an ear — comfortable listening lands near `SPKVOL 10` with the host
    slider low as well. All that attenuation is currently digital, and every halving
    throws away a bit of a 16-bit source. Provision an inline series resistor at the
    speaker (0R stuffed by default) so the pad can be padded in hardware and the
    digital path can run nearer unity.
-4. **Sidetone.** Mic into earpiece so the user hears themselves. Needs the acoustic
+5. **Sidetone.** Mic into earpiece so the user hears themselves. Needs the acoustic
    feedback margin measured first — see the full-duplex notes at the top of `spk.c`.
-5. **Revisit playback defaults if the receiver changes.** `SPKEQ WARM` (single-pole LP
+6. **Revisit playback defaults if the receiver changes.** `SPKEQ WARM` (single-pole LP
    at 3 kHz) and `SPKVOL 25` are tuned for the small, bright stock earpiece. Swapping in
    a full-range driver would likely want `SPKEQ FLAT` as the default and a different
    level — and would also change the answer on the series resistor in item 3, since a
@@ -459,6 +463,30 @@ into DIN. Keep it.
 Note the raw >=bucket14 counts from the same A/B were NOT usable: OLD's floor of
 0.200 %FS is bucket 14, so the metric sat exactly on its own noise level. The floor
 delta is the honest measurement here.
+
+### The board-side RJ45 is microphonic (found 2026-09-06)
+Moving the cord at the board-side RJ45 audibly crackles. The contact is
+intermittent under mechanical load, and cord movement is reaching the signal pins.
+
+**This probably explains the unresolved 10x variance between sessions.** Two 48 kHz
+measurements at nominally identical settings, hours apart, gave 231/Mframe and
+~13-25. Within a single run repeats agreed tightly (nothing was touched); across
+runs they did not (the handset had been moved). An intermittent connector whose
+contact state changes when the cable is disturbed produces exactly that signature.
+
+**Fix for Rev A: strain relief that pulls the cord DOWN board-side**, so movement
+never reaches the plug and cord weight works with the latch instead of levering it
+out. Cheaper and more effective than a connector change. If a connector swap is ever
+wanted anyway, the things that matter are: through-hole (never SMD), board locks,
+a shielded shell with THT shield tabs soldered (they take the load instead of the
+contacts, even with UTP cord), 30 uin gold rather than gold flash, and NO integrated
+magnetics -- most RJ45 jacks sold are MagJacks with LAN transformers, which would
+block DC and destroy these signals outright.
+
+**Methodology consequence:** do not disturb the cord between runs being compared,
+and treat cross-session comparisons as suspect until this is fixed. Same-session,
+back-to-back measurements remain trustworthy -- which is what the rest of this file
+already recommends for other reasons.
 
 ### Bench-harness lesson: reject on a MULTIPLE of the floor, not an absolute
 The A/B rejected contaminated windows at rms > 0.60 %FS. With a floor of 0.14 that is
