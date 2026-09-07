@@ -488,6 +488,19 @@ and treat cross-session comparisons as suspect until this is fixed. Same-session
 back-to-back measurements remain trustworthy -- which is what the rest of this file
 already recommends for other reasons.
 
+**The prototype has ADHESIVE at the board-side jack** (2026-09-06), bonding the
+connector body down alongside the strain relief. Two consequences:
+- **The jack is not desolderable without removing it first.** If you are reworking
+  that area, expect to cut or heat the adhesive away rather than wondering why the
+  part will not lift.
+- **It is a prototype fix, not the Rev A answer.** Rev A should have designed-in
+  relief -- a cord slot or P-clip that pulls down before the plug -- so the joint
+  never needs glue. Use a FLEXIBLE adhesive if you repeat this (RTV, hot glue,
+  urethane): rigid adhesive such as CA does not absorb shock, it transmits it into
+  the solder joints as a bending moment, and can turn an intermittent contact into
+  a cracked joint, which fails silently instead of crackling. Keep it clear of the
+  jack opening and the latch detent -- CA wicks along seams into the contact springs.
+
 ### Bench-harness lesson: reject on a MULTIPLE of the floor, not an absolute
 The A/B rejected contaminated windows at rms > 0.60 %FS. With a floor of 0.14 that is
 4x too loose, and a partially-misaligned `DSTRESS` window slipped through at 0.170
