@@ -1,0 +1,592 @@
+** Drc report for USB_Rotary_Phone.kicad_pcb **
+** Created on 2026-06-23T01:30:45-0700 **
+
+** Found 154 DRC violations **
+[items_not_allowed]: Items not allowed (keepout area 'Mounting Hole Keepout')
+    Rule: keepout area 'Mounting Hole Keepout'; error
+    @(186.2400 mm, 124.4000 mm): Footprint J20
+[items_not_allowed]: Items not allowed (keepout area 'Mounting Hole Keepout')
+    Rule: keepout area 'Mounting Hole Keepout'; error
+    @(128.2200 mm, 137.6600 mm): Footprint J2
+[items_not_allowed]: Items not allowed (keepout area 'Mounting Hole Keepout')
+    Rule: keepout area 'Mounting Hole Keepout'; error
+    @(197.8000 mm, 115.3000 mm): Footprint L2
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(172.0949 mm, 42.5000 mm): Arc on Edge.Cuts
+    @(177.0800 mm, 42.7800 mm): Segment of C21 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(172.0949 mm, 42.5000 mm): Arc on Edge.Cuts
+    @(177.0800 mm, 42.7800 mm): Segment of C21 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7800 mm, 43.6323 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7800 mm, 43.6723 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7790 mm, 43.7123 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7790 mm, 43.7523 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7770 mm, 43.7923 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7760 mm, 43.8323 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7740 mm, 43.8723 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7720 mm, 43.9123 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7700 mm, 43.9523 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7670 mm, 43.9923 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7640 mm, 44.0323 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7610 mm, 44.0723 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7570 mm, 44.1123 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7540 mm, 44.1523 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7490 mm, 44.1923 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7450 mm, 44.2323 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7400 mm, 44.2723 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7350 mm, 44.3123 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7290 mm, 44.3523 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7230 mm, 44.3923 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7170 mm, 44.4323 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7110 mm, 44.4723 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.7040 mm, 44.5123 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.6970 mm, 44.5523 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.6890 mm, 44.5923 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.6810 mm, 44.6323 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.6730 mm, 44.6723 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.6650 mm, 44.7123 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.6560 mm, 44.7523 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.6470 mm, 44.7923 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.6370 mm, 44.8323 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.6280 mm, 44.8723 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.6170 mm, 44.9123 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.6070 mm, 44.9523 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.5960 mm, 44.9923 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.5850 mm, 45.0323 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.5730 mm, 45.0723 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.5610 mm, 45.1123 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.5490 mm, 45.1523 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.5370 mm, 45.1923 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.5240 mm, 45.2323 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.5100 mm, 45.2723 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.4970 mm, 45.3123 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.4820 mm, 45.3523 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.4680 mm, 45.3923 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.4530 mm, 45.4323 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.4380 mm, 45.4723 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.4220 mm, 45.5123 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.4060 mm, 45.5523 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.3900 mm, 45.5923 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.3730 mm, 45.6323 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.3560 mm, 45.6723 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.3380 mm, 45.7123 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.3200 mm, 45.7523 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.3020 mm, 45.7923 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.2830 mm, 45.8323 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.2640 mm, 45.8723 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.2440 mm, 45.9123 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.2240 mm, 45.9523 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.2040 mm, 45.9923 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.1830 mm, 46.0323 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.1610 mm, 46.0723 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.1390 mm, 46.1123 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.1170 mm, 46.1523 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.0940 mm, 46.1923 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.0710 mm, 46.2323 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(200.0470 mm, 46.2723 mm): Segment of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0949 mm, 37.5000 mm): Segment on Edge.Cuts
+    @(195.7000 mm, 43.6323 mm): Circle of C20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(148.1018 mm, 54.5000 mm): Segment on Edge.Cuts
+    @(151.1500 mm, 54.6850 mm): Segment of U6 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(154.1018 mm, 83.2250 mm): Segment on Edge.Cuts
+    @(151.1500 mm, 54.6850 mm): Segment of U6 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(148.1018 mm, 54.5000 mm): Segment on Edge.Cuts
+    @(151.1500 mm, 65.2050 mm): Segment of U6 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(154.1018 mm, 83.2250 mm): Segment on Edge.Cuts
+    @(151.1500 mm, 65.2050 mm): Segment of U6 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(207.0949 mm, 128.9487 mm): Segment on Edge.Cuts
+    @(183.7000 mm, 129.0000 mm): Segment of J20 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(207.0949 mm, 128.9487 mm): Segment on Edge.Cuts
+    @(204.0200 mm, 119.2000 mm): Segment of J20 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(179.7000 mm, 87.0000 mm): Reference field of C35
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(178.6150 mm, 105.0700 mm): Reference field of Q2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(75.6000 mm, 63.8000 mm): Reference field of C9
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(86.7000 mm, 74.9000 mm): Reference field of C12
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(84.0000 mm, 35.1000 mm): Reference field of R7
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(97.5000 mm, 72.0000 mm): Reference field of J4
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(171.9000 mm, 59.2000 mm): Reference field of Q11
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(164.4500 mm, 50.7000 mm): Reference field of U10
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(111.2350 mm, 71.8000 mm): Reference field of J5
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(159.2000 mm, 89.6000 mm): Reference field of R33
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(144.0000 mm, 56.1000 mm): Reference field of C1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(161.6000 mm, 111.7500 mm): Reference field of J3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(168.0500 mm, 49.3000 mm): Reference field of C13
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(177.7000 mm, 74.6000 mm): Reference field of C31
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(162.8500 mm, 64.5500 mm): Reference field of R4
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(162.8500 mm, 60.8500 mm): Reference field of R2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(168.6000 mm, 90.8000 mm): Reference field of R30
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(72.0000 mm, 63.8000 mm): Reference field of R9
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(161.1500 mm, 56.2000 mm): Reference field of C4
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(175.1000 mm, 91.6000 mm): Reference field of R32
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(78.8000 mm, 68.6000 mm): Reference field of R1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(167.7250 mm, 102.8675 mm): Reference field of R31
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(72.0000 mm, 65.5000 mm): Reference field of C8
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(67.8000 mm, 65.6000 mm): Reference field of C7
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(160.2500 mm, 50.7000 mm): Reference field of C11
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(170.6000 mm, 68.0000 mm): Reference field of R11
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(170.7000 mm, 65.0000 mm): Reference field of Q10
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(67.8000 mm, 63.8000 mm): Reference field of R8
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(168.0500 mm, 52.2600 mm): Reference field of C10
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(78.8000 mm, 64.8000 mm): Reference field of LED1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(171.9000 mm, 56.0000 mm): Reference field of R12
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(167.7000 mm, 65.1000 mm): Reference field of R10
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(176.6250 mm, 68.9500 mm): Rectangle of M1 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(186.2400 mm, 124.4000 mm): Reference field of J20
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(159.1500 mm, 56.1000 mm): Reference field of C2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(87.3000 mm, 72.1000 mm): Reference field of U7
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(162.8500 mm, 62.7500 mm): Reference field of R3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(83.9600 mm, 37.6000 mm): Reference field of C5
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(128.0950 mm, 134.8680 mm): Reference field of J2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(169.1000 mm, 116.7000 mm): Reference field of C40
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(160.1100 mm, 74.3000 mm): Reference field of C34
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(142.2000 mm, 56.1000 mm): Reference field of C3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(162.5000 mm, 87.2000 mm): Reference field of C30
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(171.1500 mm, 81.5245 mm): Segment of D21 on F.Silkscreen
+    @(171.1500 mm, 79.2000 mm): Reference field of D21
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(180.8500 mm, 83.4000 mm): Segment of U21 on F.Silkscreen
+    @(178.4000 mm, 81.8000 mm): Reference field of U21
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(175.9500 mm, 80.2000 mm): Segment of U21 on F.Silkscreen
+    @(178.4000 mm, 81.8000 mm): Reference field of U21
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(171.9000 mm, 56.3000 mm): Segment of R12 on F.Silkscreen
+    @(171.9000 mm, 56.0000 mm): Reference field of R12
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(168.0500 mm, 52.2600 mm): Reference field of C10
+    @(168.0500 mm, 49.3000 mm): Reference field of C13
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(172.1500 mm, 65.1750 mm): Segment of Q10 on F.Silkscreen
+    @(170.7000 mm, 65.0000 mm): Reference field of Q10
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(169.2500 mm, 64.8250 mm): Segment of Q10 on F.Silkscreen
+    @(170.7000 mm, 65.0000 mm): Reference field of Q10
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(162.8500 mm, 64.2500 mm): Segment of R4 on F.Silkscreen
+    @(162.8500 mm, 64.5500 mm): Reference field of R4
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(170.6000 mm, 68.3000 mm): Segment of R11 on F.Silkscreen
+    @(170.6000 mm, 68.0000 mm): Reference field of R11
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(168.0000 mm, 65.1000 mm): Segment of R10 on F.Silkscreen
+    @(167.7000 mm, 65.1000 mm): Reference field of R10
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(162.8500 mm, 60.6500 mm): Segment of R2 on F.Silkscreen
+    @(162.8500 mm, 60.8500 mm): Reference field of R2
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(162.8500 mm, 62.7500 mm): Reference field of R3
+    @(162.8500 mm, 62.4500 mm): Segment of R3 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(87.3000 mm, 72.1000 mm): Reference field of U7
+    @(87.6000 mm, 70.6500 mm): Segment of U7 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(77.9750 mm, 64.0000 mm): Segment of LED1 on F.Silkscreen
+    @(78.8000 mm, 64.8000 mm): Reference field of LED1
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(87.0000 mm, 73.5500 mm): Segment of U7 on F.Silkscreen
+    @(87.3000 mm, 72.1000 mm): Reference field of U7
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(78.8000 mm, 68.6000 mm): Reference field of R1
+    @(79.1000 mm, 68.6000 mm): Segment of R1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(77.9750 mm, 66.4000 mm): Segment of LED1 on F.Silkscreen
+    @(78.8000 mm, 64.8000 mm): Reference field of LED1
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(173.3600 mm, 59.5500 mm): Segment of Q11 on F.Silkscreen
+    @(171.9000 mm, 59.2000 mm): Reference field of Q11
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(171.9000 mm, 59.2000 mm): Reference field of Q11
+    @(170.4400 mm, 58.8500 mm): Segment of Q11 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(164.1500 mm, 52.1500 mm): Segment of U10 on F.Silkscreen
+    @(164.4500 mm, 50.7000 mm): Reference field of U10
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(164.7500 mm, 49.2500 mm): Segment of U10 on F.Silkscreen
+    @(164.4500 mm, 50.7000 mm): Reference field of U10
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(159.7250 mm, 50.7000 mm): Segment of C11 on F.Silkscreen
+    @(160.2500 mm, 50.7000 mm): Reference field of C11
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(84.0000 mm, 34.8000 mm): Segment of R7 on F.Silkscreen
+    @(84.0000 mm, 35.1000 mm): Reference field of R7
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(72.0000 mm, 63.8000 mm): Reference field of R9
+    @(72.0000 mm, 63.5000 mm): Segment of R9 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(67.8000 mm, 63.8000 mm): Reference field of R8
+    @(67.8000 mm, 64.1000 mm): Segment of R8 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(168.6000 mm, 90.8000 mm): Reference field of R30
+    @(168.6000 mm, 90.5000 mm): Segment of R30 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(197.8000 mm, 112.8000 mm): Arc of L2 on F.Silkscreen
+    @(193.4500 mm, 112.7000 mm): Reference field of C41
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(167.7250 mm, 102.8675 mm): Reference field of R31
+    @(167.7250 mm, 102.5675 mm): Segment of R31 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(159.0000 mm, 77.7000 mm): Segment of U20 on F.Silkscreen
+    @(161.4500 mm, 79.3000 mm): Reference field of U20
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(163.9000 mm, 80.9000 mm): Segment of U20 on F.Silkscreen
+    @(161.4500 mm, 79.3000 mm): Reference field of U20
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(159.2000 mm, 89.6000 mm): Reference field of R33
+    @(158.9000 mm, 89.6000 mm): Segment of R33 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(175.1000 mm, 91.6000 mm): Reference field of R32
+    @(174.8000 mm, 91.6000 mm): Segment of R32 on B.Silkscreen
+
+** Found 3 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(76.2600 mm, 60.3000 mm): Pad 4 [HOOK_SW] of U4 on F.Cu
+    @(76.2600 mm, 63.8000 mm): Pad 1 [HOOK_SW] of C9 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(163.3550 mm, 76.5880 mm): Track [+12V_HV] on F.Cu, length 1.4925 mm
+    @(160.8150 mm, 76.5880 mm): Pad 3 [+12V_HV] of U20 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(179.0350 mm, 84.5120 mm): Track [+12V_HV] on F.Cu, length 2.4830 mm
+    @(176.4950 mm, 85.0050 mm): Track [+12V_HV] on F.Cu, length 0.4930 mm
+
+** Found 0 Footprint errors **
+
+** End of Report **

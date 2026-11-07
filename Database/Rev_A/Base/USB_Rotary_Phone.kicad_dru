@@ -1,0 +1,18 @@
+(version 1)
+
+# The isolation barrier: any HV-side net stays 3 mm from any LV net.
+# Tests "B is NOT an HV net" (not "== Default") because every net is also a
+# Default member in KiCad. Skips unconnected (NC) pads on both sides.
+(rule "HV_to_LV_barrier"
+    (constraint clearance (min 3.0mm))
+    (condition "(A.NetClass == 'HV_170V' || A.NetClass == 'HV_LowV') && !(B.NetClass == 'HV_170V' || B.NetClass == 'HV_LowV') && !(A.NetName == 'unconnected-*') && !(B.NetName == 'unconnected-*')"))
+
+# Inside the HV side: 170 V node to 170 V/LowV node = 0.5 mm.
+# This is BASIC clearance for ~170 V at pollution degree 2 (~0.4-0.8 mm), which
+# is the correct intra-HV spacing. 1 mm was too tight to allow gate resistors
+# (0603 pads ~0.8 mm apart bridging two different HV_170V nets) and the dense
+# FET cluster. The 3 mm barrier above is what protects the LV side; this is
+# just node-to-node within the already-isolated HV domain.
+(rule "HV170_internal"
+    (constraint clearance (min 0.5mm))
+    (condition "A.NetClass == 'HV_170V' && (B.NetClass == 'HV_170V' || B.NetClass == 'HV_LowV')"))

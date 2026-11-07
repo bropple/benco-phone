@@ -35,3 +35,9 @@ audiotest/
 # Python bytecode from tools/
 __pycache__/
 *.pyc
+
+# KiCad: timestamped backup zips (git is the history now) and the footprint
+# library cache, which KiCad regenerates. Lock files are per-session.
+*-backups/
+fp-info-cache
+*.lck
