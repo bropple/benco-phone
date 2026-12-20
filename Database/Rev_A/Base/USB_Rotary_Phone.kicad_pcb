@@ -453,6 +453,42 @@
 				)
 			)
 		)
+		(property "Mouser Part Number" "78-IRFR320PBF-BE3"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d28dd0d7-bc23-4e2a-b609-1b2a259c20b7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Vishay"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "63e58c92-d894-46cc-bd7d-ed19f50fad53")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "IRFR320PBF-BE3"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "28cac61a-c0b4-4d07-b5f5-9365cc770c2a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/99c83d61-01fe-42ec-a267-16488872abf7/b7b22659-8fce-4da5-b298-b8c3942b1bba")
 		(sheetname "/HV_PhoneBody/")
 		(sheetfile "HV_PhoneBody.kicad_sch")
@@ -1328,6 +1364,42 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "04f4df16-b6e4-48f3-9d03-3a3d96bc7689")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part Number" "505-MKP2J011001B00KF"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dfd4a9da-3a1d-483a-997e-f83617887763")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "WIMA"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7850afe0-5fb8-481e-887b-f3f6528dac71")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "MKP2J011001B00KF00"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "49dd5296-171c-4584-9cf4-d699272b0ca4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3073,6 +3145,42 @@
 				)
 			)
 		)
+		(property "Mouser Part Number" "505-MKS4.1/250/10P"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3d520c47-d277-45ee-bebf-b0739bf82bed")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "WIMA"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4f8baffb-f3a2-4d38-8ba2-04b30b410fb7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "MKS4F031003C00KSSD"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "45365d21-7629-426b-83fc-97d7c34c95d8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/99c83d61-01fe-42ec-a267-16488872abf7/3261777e-5124-4eb8-b0e6-0af92e101711")
 		(sheetname "/HV_PhoneBody/")
@@ -3977,7 +4085,7 @@
 				)
 			)
 		)
-		(property "Value" "4k7, 1W, 1%"
+		(property "Value" "4k7, 1W, 5%"
 			(at 5.08 2.37 0)
 			(layer "F.Fab")
 			(uuid "8be25fd5-fb63-4c9e-8d27-c08f9dbd141a")
@@ -4007,6 +4115,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "94d1d935-479e-4770-b830-82b5dd8d0ed6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Vishay"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "106bd9c1-b471-4aeb-ae8e-b69c57cbb380")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "PR01000104701JR500"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f014eb38-1c15-4785-9c85-61f0590cbeaf")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5511,7 +5645,7 @@
 				)
 			)
 		)
-		(property "Value" "GRM32DR7LV104KW01L"
+		(property "Value" "100n, 630V, X7T, 1210"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5523,7 +5657,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.murata.com/~/media/webrenewal/support/library/catalog/products/capacitor/mlcc/c02e.pdf"
+		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7T2J104K160AC"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5560,7 +5694,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" ""
+		(property "Mouser Part Number" "810-C3225X7T2J104KAC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5586,7 +5720,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Murata Electronics"
+		(property "Manufacturer_Name" "TDK"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5599,7 +5733,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "GRM32DR7LV104KW01L"
+		(property "Manufacturer_Part_Number" "C3225X7T2J104K160AC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10886,6 +11020,42 @@
 				)
 			)
 		)
+		(property "Mouser Part Number" "647-UVZ2E100MPD"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9e647a26-f8a9-484b-812d-81014d5454ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Nichicon"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "70c6d7b1-ecc7-4ebe-a380-5fccae9db7ca")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "UVZ2E100MPD"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "93a0ada6-cabb-43ed-bc6a-4ae9e4f71fef")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/99c83d61-01fe-42ec-a267-16488872abf7/c5e2163b-7a14-4888-b926-15df565d20a3")
 		(sheetname "/HV_PhoneBody/")
@@ -13499,6 +13669,39 @@
 				)
 			)
 		)
+		(property "Mouser Part Number" "603-RC0603FR-0733RL"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7f479ad4-ff1d-42d4-a170-f80c7bbdbf51")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d7250d30-c37d-4064-b3c1-eee82cd2c83d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RC0603FR-0733RL"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6a0eda23-8700-49b8-bd1a-d4dcc2f8ec89")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/5d342eeb-97d4-4b8c-9d64-56ffca8be812/ffc126da-ecc8-45f3-98d3-0d33e8fdc8d3")
 		(sheetname "/LV_PhoneBody/")
@@ -14191,6 +14394,42 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "97cca285-9c86-4ea5-bd9a-f18dfa223338")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part Number" "306-B12BPHKSLFSNP"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "31f43ef0-a081-498f-9e8e-198f9a5eb8a7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "JST"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ca1eff74-3a8b-4bda-9d25-a7a51f840176")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "B12B-PH-K-S(LF)(SN)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26118ff4-8dd3-435a-979f-ff6946951eef")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18497,6 +18736,45 @@
 				)
 			)
 		)
+		(property "Mouser Part Number" "652-SMAJ15A"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b6a7a9a-f8fc-4f41-968a-03df9a7e6567")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Bourns"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd5d7e10-1874-4612-a8cc-dd35ecebbf0e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "SMAJ15A"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "10e8048b-9a53-4623-9322-3687c7ba9f2b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "D*SMA*")
 		(path "/99c83d61-01fe-42ec-a267-16488872abf7/5b77ee1e-d2d7-479d-9796-8991aac657e5")
 		(sheetname "/HV_PhoneBody/")
@@ -19034,7 +19312,7 @@
 				)
 			)
 		)
-		(property "Value" "4k7, 1W, 1%"
+		(property "Value" "4k7, 1W, 5%"
 			(at 5.08 2.37 0)
 			(layer "F.Fab")
 			(uuid "d7d311af-69fc-409f-83c1-68b18cf22213")
@@ -19064,6 +19342,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "76904f41-06e1-4f05-8e54-fbc24b849043")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Vishay"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "854c7cc8-010f-4cf5-bbd6-b10f2b6dc2c6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "PR01000104701JR500"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7a3f0332-3206-49ce-8c1e-98f75e52eba7")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19477,6 +19781,42 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b6bba856-a27a-4cbf-bb9c-6e5ef09549a0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part Number" "78-IRFR320PBF-BE3"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9c5eb82b-9823-457c-a916-380fdd415d8f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Vishay"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ccbca401-c756-49ec-b4d4-6a2fb2f67be2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "IRFR320PBF-BE3"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "41eb0af1-1b79-454e-8366-5856ebfeaece")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22448,6 +22788,45 @@
 				)
 			)
 		)
+		(property "Mouser Part Number" "594-5073NW100K0J"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aeaa7d6f-3cbd-44f7-aabf-71598fb91671")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Vishay"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b5533c19-1f77-4d98-9d1f-cc2262bb3342")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "PR01000101003JR500"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fb030256-5472-47aa-b65d-73d9b343cfc4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/99c83d61-01fe-42ec-a267-16488872abf7/f87ac87d-c6d3-47aa-be53-c50a7455a130")
 		(sheetname "/HV_PhoneBody/")
@@ -24120,6 +24499,42 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8ad36693-65ba-436e-b51d-d10484fac108")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part Number" "505-M10.047/250/5P"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "226f18bc-a8b6-4a6c-8046-09fbb9f847ab")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "WIMA"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c0d6a42e-9343-4cf7-9446-2007b29bba45")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "MKP1F024703C00JSSD"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "abd964d5-1e8a-43b4-9cf8-10b24684b907")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -47160,6 +47575,42 @@
 				)
 			)
 		)
+		(property "Mouser Part Number" "505-MKP2J011001B00KF"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2eb55bcc-912b-4544-a79e-e227eda29f86")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "WIMA"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3553e998-8815-44d7-92d1-0bc3e25fd01e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "MKP2J011001B00KF00"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "67e5ceee-090d-4fd9-94c2-ea614165e83f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/99c83d61-01fe-42ec-a267-16488872abf7/c7131002-ec8a-4bbb-b8fa-219d573e03d4")
 		(sheetname "/HV_PhoneBody/")
@@ -50392,6 +50843,39 @@
 				)
 			)
 		)
+		(property "Mouser Part Number" "603-RC0603FR-0733RL"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4824ca0c-0286-48ed-b72b-76cd35f80bb7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f2de879-7719-4444-8fd7-db9d66d0741f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RC0603FR-0733RL"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b3b6fb72-c92e-4a44-bfe4-139edcd1f144")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/5d342eeb-97d4-4b8c-9d64-56ffca8be812/89ab7b3b-e430-4645-a4fb-db619240b8ce")
 		(sheetname "/LV_PhoneBody/")
@@ -50533,6 +51017,42 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4dadacc9-5c1c-4b45-9556-7d71363f8081")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part Number" "505-M10.047/250/5P"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8376ef83-e582-4b58-855f-46e9751fd1b4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "WIMA"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab353eef-4ac5-446f-a00d-c7c3b5a2d6a1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "MKP1F024703C00JSSD"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0bb78f6c-740e-4d21-a0c4-0a09c6c22c9c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -52164,6 +52684,42 @@
 				(justify mirror)
 			)
 		)
+		(property "Mouser Part Number" "603-RC0603FR-0733RL"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6c3a7b86-a737-49f7-9bc7-f2cac6b2b4db")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9beaa83c-f52e-44bf-9cd1-aff2871ccf12")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RC0603FR-0733RL"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "07b2597e-0a30-4200-92a6-8a2cd5e28b9b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/5d342eeb-97d4-4b8c-9d64-56ffca8be812/dec0aa0b-b544-4d84-8873-e3a033be20d3")
 		(sheetname "/LV_PhoneBody/")
@@ -52599,6 +53155,42 @@
 				(justify mirror)
 			)
 		)
+		(property "Mouser Part Number" "603-RC0603FR-0733RL"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9465aea5-c332-4a75-b5a9-0f20f355d327")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d0e8e718-551a-4888-85c5-16b14782865c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RC0603FR-0733RL"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "462ed81e-9de5-45d3-8264-81c75e1848b1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/5d342eeb-97d4-4b8c-9d64-56ffca8be812/487bcaba-0d96-4ada-aa28-861064af8306")
 		(sheetname "/LV_PhoneBody/")
@@ -53021,6 +53613,45 @@
 				(justify mirror)
 			)
 		)
+		(property "Mouser Part Number" "78-IRFR320PBF-BE3"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e9c84172-66a4-4b28-ba12-b609a0c60a57")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer_Name" "Vishay"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cbfc55d3-4cf0-4e64-a49d-b626e648047c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer_Part_Number" "IRFR320PBF-BE3"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3e021ee2-f25b-42ce-82e8-6c15d159d41f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/99c83d61-01fe-42ec-a267-16488872abf7/4696584f-b838-4173-a6b2-60871a75837f")
 		(sheetname "/HV_PhoneBody/")
 		(sheetfile "HV_PhoneBody.kicad_sch")
@@ -53370,6 +54001,48 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "bb392405-2d35-4d36-8f5c-2768eadab70d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Mouser Part Number" "576-SMAJ200CA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "03e1277f-e9c0-480e-b80e-4cbed705850b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer_Name" "Littelfuse"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "128d0d88-27e0-4cfc-80f1-83b930c06736")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer_Part_Number" "SMAJ200CA"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fd26aa29-7592-412e-830e-d3154b280caa")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -53894,7 +54567,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "GRM32DR7LV104KW01L"
+		(property "Value" "100n, 630V, X7T, 1210"
 			(at 0 0 270)
 			(layer "B.SilkS")
 			(hide yes)
@@ -53907,7 +54580,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "http://www.murata.com/~/media/webrenewal/support/library/catalog/products/capacitor/mlcc/c02e.pdf"
+		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7T2J104K160AC"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -53947,7 +54620,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Mouser Part Number" ""
+		(property "Mouser Part Number" "810-C3225X7T2J104KAC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -53975,7 +54648,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer_Name" "Murata Electronics"
+		(property "Manufacturer_Name" "TDK"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -53989,7 +54662,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer_Part_Number" "GRM32DR7LV104KW01L"
+		(property "Manufacturer_Part_Number" "C3225X7T2J104K160AC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -54525,6 +55198,42 @@
 				(justify mirror)
 			)
 		)
+		(property "Mouser Part Number" "603-RC0603JR-070RL"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8d5d7151-0b13-4e6c-9798-0fbcdc2a000b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "530983cc-0667-40b8-84cc-2f5b75c0d3e8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RC0603JR-070RL"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8d24bbc1-b56f-4d68-8237-7aa48e48d49b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/5d342eeb-97d4-4b8c-9d64-56ffca8be812/30072b2d-de35-4cb9-9cda-09cf8036e3c3")
 		(sheetname "/LV_PhoneBody/")
@@ -54670,6 +55379,45 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "6229813b-3400-4d55-8cc4-82cb096b35ac")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Mouser Part Number" "78-IRFR320PBF-BE3"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1fba5051-712f-48f5-ae88-6c6576d7f436")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer_Name" "Vishay"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "24df970d-ea16-48ee-9662-26352e1442f5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer_Part_Number" "IRFR320PBF-BE3"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1d95784e-5b75-4a20-b58a-714cc7c55b9f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -55040,6 +55788,42 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0603FR-0733RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d56199e8-f17f-43fc-bdde-ba867f33cef6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6e98c498-ffd8-4335-b1e4-3c4b1270acfa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RC0603FR-0733RL"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "15809e9a-82a9-4208-aa41-a541bd4c05ab")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 				(justify mirror)
 			)

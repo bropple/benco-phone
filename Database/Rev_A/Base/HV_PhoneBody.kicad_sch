@@ -11238,6 +11238,39 @@
 				)
 			)
 		)
+		(property "Mouser Part Number" "78-IRFR320PBF-BE3"
+			(at 243.84 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Vishay"
+			(at 243.84 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "IRFR320PBF-BE3"
+			(at 243.84 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "2a725543-8a92-40d2-9fe0-7cb86f174d1c")
 		)
@@ -11324,6 +11357,39 @@
 				)
 			)
 		)
+		(property "Mouser Part Number" "78-IRFR320PBF-BE3"
+			(at 245.11 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Vishay"
+			(at 245.11 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "IRFR320PBF-BE3"
+			(at 245.11 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "d8468706-72ce-4d6c-ad3d-004b33c9dfac")
 		)
@@ -11363,7 +11429,7 @@
 				)
 			)
 		)
-		(property "Value" "GRM32DR7LV104KW01L"
+		(property "Value" "100n, 630V, X7T, 1210"
 			(at 266.446 13.462 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11385,7 +11451,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" "http://www.murata.com/~/media/webrenewal/support/library/catalog/products/capacitor/mlcc/c02e.pdf"
+		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7T2J104K160AC"
 			(at 251.46 -179.68 0)
 			(hide yes)
 			(show_name no)
@@ -11420,7 +11486,7 @@
 				(justify left top)
 			)
 		)
-		(property "Mouser Part Number" ""
+		(property "Mouser Part Number" "810-C3225X7T2J104KAC"
 			(at 251.46 -479.68 0)
 			(hide yes)
 			(show_name no)
@@ -11444,7 +11510,7 @@
 				(justify left top)
 			)
 		)
-		(property "Manufacturer_Name" "Murata Electronics"
+		(property "Manufacturer_Name" "TDK"
 			(at 251.46 -679.68 0)
 			(hide yes)
 			(show_name no)
@@ -11456,7 +11522,7 @@
 				(justify left top)
 			)
 		)
-		(property "Manufacturer_Part_Number" "GRM32DR7LV104KW01L"
+		(property "Manufacturer_Part_Number" "C3225X7T2J104K160AC"
 			(at 251.46 -779.68 0)
 			(hide yes)
 			(show_name no)
@@ -12306,6 +12372,39 @@
 				)
 			)
 		)
+		(property "Mouser Part Number" "505-MKS4.1/250/10P"
+			(at 109.22 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "WIMA"
+			(at 109.22 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "MKS4F031003C00KSSD"
+			(at 109.22 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "93e3af6b-8465-400a-add7-3578de3a82ac")
 		)
@@ -12421,7 +12520,7 @@
 				)
 			)
 		)
-		(property "Value" "GRM32DR7LV104KW01L"
+		(property "Value" "100n, 630V, X7T, 1210"
 			(at 261.874 81.788 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12443,7 +12542,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" "http://www.murata.com/~/media/webrenewal/support/library/catalog/products/capacitor/mlcc/c02e.pdf"
+		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7T2J104K160AC"
 			(at 250.19 -111.1 0)
 			(hide yes)
 			(show_name no)
@@ -12478,7 +12577,7 @@
 				(justify left top)
 			)
 		)
-		(property "Mouser Part Number" ""
+		(property "Mouser Part Number" "810-C3225X7T2J104KAC"
 			(at 250.19 -411.1 0)
 			(hide yes)
 			(show_name no)
@@ -12502,7 +12601,7 @@
 				(justify left top)
 			)
 		)
-		(property "Manufacturer_Name" "Murata Electronics"
+		(property "Manufacturer_Name" "TDK"
 			(at 250.19 -611.1 0)
 			(hide yes)
 			(show_name no)
@@ -12514,7 +12613,7 @@
 				(justify left top)
 			)
 		)
-		(property "Manufacturer_Part_Number" "GRM32DR7LV104KW01L"
+		(property "Manufacturer_Part_Number" "C3225X7T2J104K160AC"
 			(at 250.19 -711.1 0)
 			(hide yes)
 			(show_name no)
@@ -12895,6 +12994,39 @@
 				)
 			)
 		)
+		(property "Mouser Part Number" "78-IRFR320PBF-BE3"
+			(at 243.84 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Vishay"
+			(at 243.84 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "IRFR320PBF-BE3"
+			(at 243.84 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "eca039a8-98ab-458d-9a3e-10d7f8df2bf4")
 		)
@@ -13124,6 +13256,39 @@
 			)
 		)
 		(property "Description" "400W unidirectional Transient Voltage Suppressor, 5.0Vr, SMA(DO-214AC)"
+			(at 76.2 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "652-SMAJ15A"
+			(at 76.2 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Bourns"
+			(at 76.2 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "SMAJ15A"
 			(at 76.2 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -13600,7 +13765,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4k7, 1W, 1%"
+		(property "Value" "4k7, 1W, 5%"
 			(at 281.686 93.98 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13634,6 +13799,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 279.4 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Vishay"
+			(at 279.4 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "PR01000104701JR500"
 			(at 279.4 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -13901,7 +14088,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4k7, 1W, 1%"
+		(property "Value" "4k7, 1W, 5%"
 			(at 281.686 52.07 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13935,6 +14122,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 279.4 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Vishay"
+			(at 279.4 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "PR01000104701JR500"
 			(at 279.4 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -14174,6 +14383,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 279.4 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "505-MKP2J011001B00KF"
+			(at 279.4 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "WIMA"
+			(at 279.4 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "MKP2J011001B00KF00"
 			(at 279.4 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -15273,6 +15515,39 @@
 				)
 			)
 		)
+		(property "Mouser Part Number" "505-M10.047/250/5P"
+			(at 271.78 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "WIMA"
+			(at 271.78 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "MKP1F024703C00JSSD"
+			(at 271.78 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "ed8059fd-da17-4a25-b15b-3d26a1b4b51e")
 		)
@@ -15717,6 +15992,39 @@
 				)
 			)
 		)
+		(property "Mouser Part Number" "576-SMAJ200CA"
+			(at 271.78 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Littelfuse"
+			(at 271.78 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "SMAJ200CA"
+			(at 271.78 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "62b24d64-18f1-4377-a9db-b8b76018fd8d")
 		)
@@ -15929,6 +16237,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 271.78 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "505-M10.047/250/5P"
+			(at 271.78 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "WIMA"
+			(at 271.78 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "MKP1F024703C00JSSD"
 			(at 271.78 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -16587,6 +16928,39 @@
 			)
 		)
 		(property "Description" "N-MOSFET transistor"
+			(at 245.11 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "78-IRFR320PBF-BE3"
+			(at 245.11 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Vishay"
+			(at 245.11 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "IRFR320PBF-BE3"
 			(at 245.11 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -17338,6 +17712,39 @@
 				)
 			)
 		)
+		(property "Mouser Part Number" "647-UVZ2E100MPD"
+			(at 147.32 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Nichicon"
+			(at 147.32 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "UVZ2E100MPD"
+			(at 147.32 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "e5fc4c00-8801-40f1-aeac-d0ac5ca133f5")
 		)
@@ -17409,6 +17816,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 279.4 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "505-MKP2J011001B00KF"
+			(at 279.4 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "WIMA"
+			(at 279.4 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "MKP2J011001B00KF00"
 			(at 279.4 21.59 0)
 			(hide yes)
 			(show_name no)
@@ -19656,6 +20096,39 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 129.54 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "594-5073NW100K0J"
+			(at 129.54 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Vishay"
+			(at 129.54 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "PR01000101003JR500"
 			(at 129.54 113.03 0)
 			(hide yes)
 			(show_name no)
