@@ -1759,7 +1759,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "SamacSys_Parts:1812L050_30PR"
+		(symbol "SamacSys_Parts:1812L110_33MR"
 			(pin_names
 				(hide yes)
 			)
@@ -1779,7 +1779,7 @@
 					(justify left top)
 				)
 			)
-			(property "Value" "1812L050_30PR"
+			(property "Value" "1812L110_33MR"
 				(at 13.97 3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1790,7 +1790,7 @@
 					(justify left top)
 				)
 			)
-			(property "Footprint" "SamacSys_Parts:1812L010DR"
+			(property "Footprint" "1812L11033MR"
 				(at 13.97 -96.19 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1802,7 +1802,7 @@
 					(justify left top)
 				)
 			)
-			(property "Datasheet" "http://www.littelfuse.com/~/media/electronics/datasheets/resettable_ptcs/littelfuse_ptc_1812l_datasheet.pdf.pdf"
+			(property "Datasheet" ""
 				(at 13.97 -196.19 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1814,7 +1814,7 @@
 					(justify left top)
 				)
 			)
-			(property "Description" "Littelfuse 0.5A Resettable Surface Mount Fuse, 30V dc"
+			(property "Description" "Resettable POLYFUSE 20A 33V Littelfuse 1.1A Surface Mount Resettable Fuse, 33 V dc"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1825,7 +1825,7 @@
 					)
 				)
 			)
-			(property "Height" "1.25"
+			(property "Height" "2"
 				(at 13.97 -396.19 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1837,7 +1837,7 @@
 					(justify left top)
 				)
 			)
-			(property "Mouser Part Number" "576-1812L050/30PR"
+			(property "Mouser Part Number" "576-1812L110/33MR"
 				(at 13.97 -496.19 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1849,7 +1849,7 @@
 					(justify left top)
 				)
 			)
-			(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Littelfuse/1812L050-30PR?qs=fp%2Fo%2FcJ74om2njanDLCOLA%3D%3D"
+			(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Littelfuse/1812L110-33MR?qs=PWhpLWeW8wdL8%252Bas2HFkoA%3D%3D"
 				(at 13.97 -596.19 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1873,7 +1873,7 @@
 					(justify left top)
 				)
 			)
-			(property "Manufacturer_Part_Number" "1812L050/30PR"
+			(property "Manufacturer_Part_Number" "1812L110/33MR"
 				(at 13.97 -796.19 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1885,7 +1885,7 @@
 					(justify left top)
 				)
 			)
-			(symbol "1812L050_30PR_1_1"
+			(symbol "1812L110_33MR_1_1"
 				(rectangle
 					(start 5.08 1.27)
 					(end 12.7 -1.27)
@@ -1962,198 +1962,6 @@
 						)
 					)
 					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "SamacSys_Parts:BH3B-XH-2_LF__SN_"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 16.51 7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(property "Value" "BH3B-XH-2_LF__SN_"
-				(at 16.51 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(property "Footprint" "SamacSys_Parts:BH3BXH2LFSN"
-				(at 16.51 -94.92 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eXH-H.pdf?65a78ac2e6b23"
-				(at 16.51 -194.92 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(property "Description" "Connector Header Through Hole 3 position 0.098\" (2.50mm)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Height" "14.2"
-				(at 16.51 -394.92 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(property "Mouser Part Number" "306-BH3BXH2LFSN"
-				(at 16.51 -494.92 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/JST-Commercial/BH3B-XH-2LFSN?qs=QpmGXVUTftE60mbslUNONA%3D%3D"
-				(at 16.51 -594.92 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(property "Manufacturer_Name" "JST (JAPAN SOLDERLESS TERMINALS)"
-				(at 16.51 -694.92 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(property "Manufacturer_Part_Number" "BH3B-XH-2(LF)(SN)"
-				(at 16.51 -794.92 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(symbol "BH3B-XH-2_LF__SN__1_1"
-				(rectangle
-					(start 5.08 2.54)
-					(end 15.24 -7.62)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin passive line
-					(at 0 -5.08 0)
-					(length 5.08)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -2.54 0)
-					(length 5.08)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 0 0)
-					(length 5.08)
-					(name "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3318,6 +3126,243 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "SamacSys_Parts:EEE-FT1V101AP"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 8.89 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Value" "EEE-FT1V101AP"
+				(at 8.89 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Footprint" "EEE1AA101SP"
+				(at 8.89 -96.19 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Datasheet" ""
+				(at 8.89 -196.19 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Description" "Aluminum Electrolytic Capacitors - SMD 100uF 35volts 6.3x5.8mm SMD"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Height" "7.8"
+				(at 8.89 -396.19 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Mouser Part Number" "667-EEE-FT1V101AP"
+				(at 8.89 -496.19 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Panasonic/EEE-FT1V101AP?qs=CMJjuEs1%252BuEsbOqam%2FkTqg%3D%3D"
+				(at 8.89 -596.19 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Manufacturer_Name" "Panasonic"
+				(at 8.89 -696.19 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Manufacturer_Part_Number" "EEE-FT1V101AP"
+				(at 8.89 -796.19 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(symbol "EEE-FT1V101AP_1_1"
+				(polyline
+					(pts
+						(xy 2.54 0) (xy 5.08 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 4.064 1.778) (xy 4.064 0.762)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 4.572 1.27) (xy 3.556 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 5.08 2.54)
+					(end 5.842 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 7.62 2.54) (xy 7.62 -2.54) (xy 6.858 -2.54) (xy 6.858 2.54) (xy 7.62 2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 7.62 0) (xy 10.16 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 0 0 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 0 180)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "SamacSys_Parts:GRM219R61E475KA73D"
 			(pin_names
 				(hide yes)
@@ -3659,6 +3704,220 @@
 				)
 			)
 			(symbol "GRM21BR61E226ME44L_1_1"
+				(polyline
+					(pts
+						(xy 5.08 0) (xy 5.588 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.588 2.54) (xy 5.588 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 7.112 2.54) (xy 7.112 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 7.112 0) (xy 7.62 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 0 0 0)
+					(length 5.08)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 0 180)
+					(length 5.08)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "SamacSys_Parts:GRM31CR71E106KA12L"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 8.89 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Value" "GRM31CR71E106KA12L"
+				(at 8.89 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Footprint" "GRM31x"
+				(at 8.89 -96.19 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM31CR71E106KA12-01CA.pdf"
+				(at 8.89 -196.19 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Description" "MLCC, 1206"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Height" "1.25"
+				(at 8.89 -396.19 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Mouser Part Number" "81-GRM31CR71E106KA12"
+				(at 8.89 -496.19 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Murata-Electronics/GRM31CR71E106KA12L?qs=WYkmdVEdyYZYvAEW1b%252BVEA%3D%3D"
+				(at 8.89 -596.19 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Manufacturer_Name" "Murata Electronics"
+				(at 8.89 -696.19 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Manufacturer_Part_Number" "GRM31CR71E106KA12L"
+				(at 8.89 -796.19 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(symbol "GRM31CR71E106KA12L_1_1"
 				(polyline
 					(pts
 						(xy 5.08 0) (xy 5.588 0)
@@ -4977,6 +5236,198 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "SamacSys_Parts:S3B-XH-A-1_LF__SN_"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 16.51 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Value" "S3B-XH-A-1_LF__SN_"
+				(at 16.51 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Footprint" "SHDRRA3W64P0X250_1X3_990X1150X610P"
+				(at 16.51 -94.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Datasheet" "http://www.jst-mfg.com/product/pdf/eng/eXH.pdf?5de523f84a15d"
+				(at 16.51 -194.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Description" "Wire To Board / Wire To Wire Connector Through Hole,P=2.5mm RoHS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Height" "6.1"
+				(at 16.51 -394.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Mouser Part Number" "306-S3BXHA1LFSN"
+				(at 16.51 -494.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/JST-Commercial/S3B-XH-A-1LFSN?qs=QpmGXVUTftECC8e9QmmPaQ%3D%3D"
+				(at 16.51 -594.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Manufacturer_Name" "JST (JAPAN SOLDERLESS TERMINALS)"
+				(at 16.51 -694.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Manufacturer_Part_Number" "S3B-XH-A-1(LF)(SN)"
+				(at 16.51 -794.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(symbol "S3B-XH-A-1_LF__SN__1_1"
+				(rectangle
+					(start 5.08 2.54)
+					(end 15.24 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at 0 0 0)
+					(length 5.08)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 0)
+					(length 5.08)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 0)
+					(length 5.08)
+					(name "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6445,10 +6896,22 @@
 		(uuid "fbc8f598-cb56-4a6a-8d76-4715ff3f82c9")
 	)
 	(junction
+		(at 246.38 110.49)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0f573732-7faa-4189-b054-7ee886cf867a")
+	)
+	(junction
 		(at 214.63 38.1)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "11429349-4ff3-461a-b806-907815860bd2")
+	)
+	(junction
+		(at 247.65 17.78)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "173393af-9e0b-472b-8df2-cbae9e373dcd")
 	)
 	(junction
 		(at 246.38 85.09)
@@ -6481,6 +6944,18 @@
 		(uuid "2604315b-1425-4f78-bb82-4f2f4dcb17a7")
 	)
 	(junction
+		(at 247.65 48.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2615f6c6-7e1c-4ac8-9763-62313e2f43b1")
+	)
+	(junction
+		(at 234.95 78.74)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "28923de6-fa87-40de-a1bf-60b637221e0f")
+	)
+	(junction
 		(at 105.41 123.19)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6503,12 +6978,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "37e3a8ed-81fe-4ff5-8542-db8ce0697cd8")
-	)
-	(junction
-		(at 240.03 17.78)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3a77ee72-8bb3-4139-892d-709876fc9911")
 	)
 	(junction
 		(at 209.55 66.04)
@@ -6565,10 +7034,22 @@
 		(uuid "4f97f02f-6559-457c-ac19-2c8261a34bbf")
 	)
 	(junction
+		(at 234.95 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "544a8c54-bd6f-4713-8ee2-fbdbad811d1f")
+	)
+	(junction
 		(at 173.99 52.07)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5914309c-0a74-4a93-ae93-08b3e9d232d0")
+	)
+	(junction
+		(at 99.06 29.21)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5929b173-b159-4e71-b066-8f620c70a528")
 	)
 	(junction
 		(at 96.52 123.19)
@@ -6581,6 +7062,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5dc5ad93-2872-4c17-b862-76ef802e31eb")
+	)
+	(junction
+		(at 93.98 29.21)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "625ea742-3f8a-4e14-86b4-37ba1eae8cc8")
 	)
 	(junction
 		(at 162.56 33.02)
@@ -6599,6 +7086,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "647a69ff-1994-4246-825d-d70ffd987312")
+	)
+	(junction
+		(at 237.49 38.1)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6660a0c7-a366-471f-ac7a-60d5490013c7")
 	)
 	(junction
 		(at 40.64 81.28)
@@ -6625,6 +7118,12 @@
 		(uuid "70022ad2-ca27-40e7-ba7c-6807800d9192")
 	)
 	(junction
+		(at 236.22 40.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7bdc824e-c42d-4ec6-805d-04554f47f632")
+	)
+	(junction
 		(at 209.55 21.59)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6637,6 +7136,12 @@
 		(uuid "7f348cdb-302f-427a-ac84-c7a6c8149788")
 	)
 	(junction
+		(at 85.09 34.29)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8091257a-7db3-45b1-8d7e-c8a17013b42d")
+	)
+	(junction
 		(at 78.74 123.19)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6647,6 +7152,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8b2c0d66-7686-4822-a513-388cd96514f0")
+	)
+	(junction
+		(at 229.87 102.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "936ae6cc-79ec-46b0-a620-014b7e84f7c4")
 	)
 	(junction
 		(at 271.78 59.69)
@@ -6673,12 +7184,6 @@
 		(uuid "abfc7210-4f72-43c4-9e75-fa485801c382")
 	)
 	(junction
-		(at 35.56 39.37)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b2655a25-3708-4bec-bf14-d2ff41643a1d")
-	)
-	(junction
 		(at 50.8 134.62)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6695,6 +7200,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "bd8f07bf-6a2f-484b-8669-8b666a929c40")
+	)
+	(junction
+		(at 35.56 39.37)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c41cccb2-9935-454f-89f1-c9e4215cce7a")
 	)
 	(junction
 		(at 171.45 33.02)
@@ -6737,6 +7248,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e838f662-8198-479b-9cb5-690732b24a3b")
+	)
+	(junction
+		(at 237.49 20.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ec47fde7-deed-4f63-8ee6-928168cd8b72")
 	)
 	(junction
 		(at 271.78 68.58)
@@ -6796,6 +7313,16 @@
 	)
 	(wire
 		(pts
+			(xy 35.56 36.83) (xy 35.56 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a19c5c0-4133-40a8-a934-6e69a815089d")
+	)
+	(wire
+		(pts
 			(xy 99.06 29.21) (xy 101.6 29.21)
 		)
 		(stroke
@@ -6803,6 +7330,16 @@
 			(type default)
 		)
 		(uuid "0aa4dd61-fe7d-43ce-bb22-8440c6749a7b")
+	)
+	(wire
+		(pts
+			(xy 233.68 78.74) (xy 233.68 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c5bfac4-3dee-4b7e-b87c-3b74f84aa9db")
 	)
 	(wire
 		(pts
@@ -6816,13 +7353,33 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 35.56) (xy 240.03 35.56)
+			(xy 227.33 48.26) (xy 229.87 48.26)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "143b74b6-cbc6-4ece-9734-6313816b74d4")
+		(uuid "0fafd8f4-1533-4e64-aa34-fd94ccb3d996")
+	)
+	(wire
+		(pts
+			(xy 228.6 110.49) (xy 228.6 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0fbd8bb0-c4cd-42fb-aa42-6db8c54e4ab3")
+	)
+	(wire
+		(pts
+			(xy 237.49 20.32) (xy 240.03 20.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "12520a38-c8c6-4aad-a83c-a72d6185ee34")
 	)
 	(wire
 		(pts
@@ -6846,7 +7403,7 @@
 	)
 	(wire
 		(pts
-			(xy 233.68 81.28) (xy 238.76 81.28)
+			(xy 233.68 78.74) (xy 234.95 78.74)
 		)
 		(stroke
 			(width 0)
@@ -6866,6 +7423,16 @@
 	)
 	(wire
 		(pts
+			(xy 240.03 20.32) (xy 240.03 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1790b170-193f-4006-b5bd-8d455628d282")
+	)
+	(wire
+		(pts
 			(xy 162.56 33.02) (xy 162.56 39.37)
 		)
 		(stroke
@@ -6873,6 +7440,16 @@
 			(type default)
 		)
 		(uuid "17f93fac-ba34-4807-81e5-a390b35e9a5e")
+	)
+	(wire
+		(pts
+			(xy 234.95 78.74) (xy 238.76 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "195c76e3-deae-4c17-8c0e-d31d91f4e1a5")
 	)
 	(wire
 		(pts
@@ -6956,7 +7533,7 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 86.36) (xy 215.9 86.36)
+			(xy 209.55 86.36) (xy 212.09 86.36)
 		)
 		(stroke
 			(width 0)
@@ -7046,16 +7623,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 17.78) (xy 109.22 17.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "308fb968-ddcf-4ca7-b17f-760ebadda06b")
-	)
-	(wire
-		(pts
 			(xy 87.63 123.19) (xy 96.52 123.19)
 		)
 		(stroke
@@ -7136,26 +7703,6 @@
 	)
 	(wire
 		(pts
-			(xy 240.03 27.94) (xy 240.03 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3596b3b4-3018-44f0-a48d-86adc71add42")
-	)
-	(wire
-		(pts
-			(xy 238.76 81.28) (xy 238.76 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "35b7a0ac-e5a0-42b4-90ce-a021199250f5")
-	)
-	(wire
-		(pts
 			(xy 179.07 38.1) (xy 184.15 38.1)
 		)
 		(stroke
@@ -7166,7 +7713,7 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 45.72) (xy 247.65 50.8)
+			(xy 247.65 45.72) (xy 247.65 48.26)
 		)
 		(stroke
 			(width 0)
@@ -7276,6 +7823,16 @@
 	)
 	(wire
 		(pts
+			(xy 233.68 20.32) (xy 237.49 20.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "428180ac-96d6-441f-888d-294376572e50")
+	)
+	(wire
+		(pts
 			(xy 279.4 25.4) (xy 279.4 41.91)
 		)
 		(stroke
@@ -7283,6 +7840,16 @@
 			(type default)
 		)
 		(uuid "4294cd23-dac9-4f33-ac25-4bc41b2b2db5")
+	)
+	(wire
+		(pts
+			(xy 85.09 50.8) (xy 85.09 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "42efa873-0654-4042-8180-0ef33da4ea8c")
 	)
 	(wire
 		(pts
@@ -7316,7 +7883,7 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 40.64) (xy 219.71 40.64)
+			(xy 209.55 40.64) (xy 212.09 40.64)
 		)
 		(stroke
 			(width 0)
@@ -7386,7 +7953,7 @@
 	)
 	(wire
 		(pts
-			(xy 233.68 86.36) (xy 233.68 102.87)
+			(xy 229.87 86.36) (xy 229.87 102.87)
 		)
 		(stroke
 			(width 0)
@@ -7403,6 +7970,16 @@
 			(type default)
 		)
 		(uuid "512a2bd3-7ce9-4c0a-8c25-07c4114ff0dc")
+	)
+	(wire
+		(pts
+			(xy 236.22 44.45) (xy 227.33 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5400b97b-8bb5-4679-9c83-d09f8fc8cf98")
 	)
 	(wire
 		(pts
@@ -7426,16 +8003,6 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 40.64) (xy 240.03 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "594dc374-9c63-483c-9e0d-41a47c34fdb3")
-	)
-	(wire
-		(pts
 			(xy 109.22 105.41) (xy 125.73 105.41)
 		)
 		(stroke
@@ -7443,6 +8010,16 @@
 			(type default)
 		)
 		(uuid "5b51e6ce-f408-4b51-9b25-1fb99e1130f3")
+	)
+	(wire
+		(pts
+			(xy 93.98 29.21) (xy 93.98 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d8d8e83-5fb5-405c-94e1-c99f58839409")
 	)
 	(wire
 		(pts
@@ -7456,7 +8033,17 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 96.52) (xy 246.38 96.52)
+			(xy 227.33 44.45) (xy 227.33 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "63cb00b7-a55c-402a-977d-6a259491812c")
+	)
+	(wire
+		(pts
+			(xy 231.14 96.52) (xy 234.95 96.52)
 		)
 		(stroke
 			(width 0)
@@ -7506,16 +8093,6 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 39.37) (xy 35.56 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6ee8bf67-8c55-4207-ac1a-358aec5b3b90")
-	)
-	(wire
-		(pts
 			(xy 100.33 151.13) (xy 100.33 142.24)
 		)
 		(stroke
@@ -7556,16 +8133,6 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 17.78) (xy 240.03 17.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "766ba071-e52e-4394-a903-a7b8e1c5a7a9")
-	)
-	(wire
-		(pts
 			(xy 34.29 146.05) (xy 43.18 146.05)
 		)
 		(stroke
@@ -7586,7 +8153,7 @@
 	)
 	(wire
 		(pts
-			(xy 214.63 83.82) (xy 236.22 83.82)
+			(xy 214.63 83.82) (xy 231.14 83.82)
 		)
 		(stroke
 			(width 0)
@@ -7596,13 +8163,23 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 83.82) (xy 236.22 96.52)
+			(xy 231.14 83.82) (xy 231.14 96.52)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "78fc8588-dd32-4894-9a51-27758c5608fd")
+	)
+	(wire
+		(pts
+			(xy 246.38 110.49) (xy 246.38 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "794af92c-a265-4b3e-afd4-44172bc32809")
 	)
 	(wire
 		(pts
@@ -7636,6 +8213,16 @@
 	)
 	(wire
 		(pts
+			(xy 234.95 96.52) (xy 246.38 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d624a95-ca68-41b6-b553-b68f32f89046")
+	)
+	(wire
+		(pts
 			(xy 271.78 25.4) (xy 271.78 34.29)
 		)
 		(stroke
@@ -7663,6 +8250,16 @@
 			(type default)
 		)
 		(uuid "80dab7cc-7cb2-4f1f-ba32-e5689aaca1be")
+	)
+	(wire
+		(pts
+			(xy 236.22 40.64) (xy 236.22 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "810735d3-d4bd-4511-95c4-56ec011eb019")
 	)
 	(wire
 		(pts
@@ -7736,6 +8333,16 @@
 	)
 	(wire
 		(pts
+			(xy 233.68 20.32) (xy 233.68 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8ab22ae7-cf19-4879-a55a-961a5045f160")
+	)
+	(wire
+		(pts
 			(xy 252.73 59.69) (xy 271.78 59.69)
 		)
 		(stroke
@@ -7806,7 +8413,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 107.95) (xy 246.38 113.03)
+			(xy 246.38 107.95) (xy 246.38 110.49)
 		)
 		(stroke
 			(width 0)
@@ -7916,7 +8523,7 @@
 	)
 	(wire
 		(pts
-			(xy 233.68 102.87) (xy 238.76 102.87)
+			(xy 229.87 102.87) (xy 238.76 102.87)
 		)
 		(stroke
 			(width 0)
@@ -7933,6 +8540,16 @@
 			(type default)
 		)
 		(uuid "9d662445-862a-4c0e-b16c-4e68eae85882")
+	)
+	(wire
+		(pts
+			(xy 85.09 34.29) (xy 93.98 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e07c708-89a9-475d-8094-731aa39b5953")
 	)
 	(wire
 		(pts
@@ -8026,6 +8643,16 @@
 	)
 	(wire
 		(pts
+			(xy 99.06 17.78) (xy 109.22 17.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aea9243c-ca1e-477c-b625-7cd6be6c6ec2")
+	)
+	(wire
+		(pts
 			(xy 242.57 38.1) (xy 242.57 34.29)
 		)
 		(stroke
@@ -8076,7 +8703,7 @@
 	)
 	(wire
 		(pts
-			(xy 240.03 21.59) (xy 247.65 21.59)
+			(xy 240.03 17.78) (xy 247.65 17.78)
 		)
 		(stroke
 			(width 0)
@@ -8096,7 +8723,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 22.86) (xy 93.98 34.29)
+			(xy 93.98 22.86) (xy 93.98 29.21)
 		)
 		(stroke
 			(width 0)
@@ -8173,6 +8800,26 @@
 			(type default)
 		)
 		(uuid "be81c50b-024c-4cc2-bcb3-55705c71c6b2")
+	)
+	(wire
+		(pts
+			(xy 93.98 29.21) (xy 99.06 29.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0d19c1f-df72-4d98-b398-9a1a0996f9c0")
+	)
+	(wire
+		(pts
+			(xy 238.76 78.74) (xy 238.76 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1875624-cc80-4561-a42b-7046f84789bf")
 	)
 	(wire
 		(pts
@@ -8256,6 +8903,16 @@
 	)
 	(wire
 		(pts
+			(xy 85.09 34.29) (xy 85.09 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce1ef6bd-ea39-40d4-8b89-436999d3b701")
+	)
+	(wire
+		(pts
 			(xy 85.09 161.29) (xy 95.25 161.29)
 		)
 		(stroke
@@ -8266,7 +8923,7 @@
 	)
 	(wire
 		(pts
-			(xy 214.63 38.1) (xy 242.57 38.1)
+			(xy 214.63 38.1) (xy 237.49 38.1)
 		)
 		(stroke
 			(width 0)
@@ -8306,6 +8963,16 @@
 	)
 	(wire
 		(pts
+			(xy 237.49 38.1) (xy 242.57 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d6c3d299-a3f8-48df-b1c4-2a71797702c3")
+	)
+	(wire
+		(pts
 			(xy 184.15 52.07) (xy 173.99 52.07)
 		)
 		(stroke
@@ -8326,7 +8993,7 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 34.29) (xy 93.98 34.29)
+			(xy 76.2 34.29) (xy 85.09 34.29)
 		)
 		(stroke
 			(width 0)
@@ -8363,6 +9030,36 @@
 			(type default)
 		)
 		(uuid "e3827356-70fd-4994-814c-1ebd8a0b767f")
+	)
+	(wire
+		(pts
+			(xy 228.6 102.87) (xy 229.87 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6b7c346-3ad9-424e-972a-6c1534b9ec45")
+	)
+	(wire
+		(pts
+			(xy 247.65 48.26) (xy 247.65 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9abb825-6088-40fa-bbf7-a059124b0949")
+	)
+	(wire
+		(pts
+			(xy 229.87 40.64) (xy 236.22 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb55513d-722d-4989-8b57-78bfd53d9789")
 	)
 	(wire
 		(pts
@@ -8436,16 +9133,6 @@
 	)
 	(wire
 		(pts
-			(xy 240.03 17.78) (xy 240.03 21.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f1a16a2e-4e17-43e5-a349-e4d8228e050f")
-	)
-	(wire
-		(pts
 			(xy 179.07 35.56) (xy 184.15 35.56)
 		)
 		(stroke
@@ -8456,7 +9143,7 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 35.56) (xy 219.71 35.56)
+			(xy 209.55 35.56) (xy 215.9 35.56)
 		)
 		(stroke
 			(width 0)
@@ -8506,13 +9193,23 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 21.59) (xy 247.65 22.86)
+			(xy 247.65 17.78) (xy 247.65 22.86)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "fcde93af-9657-4fb6-b945-930b940b1f6d")
+	)
+	(wire
+		(pts
+			(xy 236.22 40.64) (xy 240.03 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fecbc69c-38c7-45f1-8d15-914b8101d5db")
 	)
 	(wire
 		(pts
@@ -9120,7 +9817,7 @@
 		)
 	)
 	(label "Q4_G"
-		(at 233.68 102.87 0)
+		(at 229.87 102.87 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9160,7 +9857,7 @@
 		(uuid "26c88cae-0928-4470-a8be-3b52d6c3466f")
 	)
 	(label "Q3_G"
-		(at 234.95 81.28 0)
+		(at 234.95 78.74 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9200,7 +9897,7 @@
 		(uuid "4264ed02-b117-4212-b21d-17f4f2f289e3")
 	)
 	(label "Q1_G"
-		(at 240.03 27.94 180)
+		(at 237.49 20.32 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9258,16 +9955,6 @@
 			(justify left bottom)
 		)
 		(uuid "7850ad65-acc5-4a17-aa98-229e1b0a5aad")
-	)
-	(label "U10_3-C13_1"
-		(at 101.6 17.78 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "81056a93-ed63-4c5b-923e-ed1d24c0b68b")
 	)
 	(label "U20_HO"
 		(at 212.09 35.56 90)
@@ -9666,6 +10353,149 @@
 			(project "USB_Rotary_Phone"
 				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
 					(reference "#PWR035")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SamacSys_Parts:RC0603FR-07100KL")
+		(at 237.49 20.32 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "060beb8f-d810-4cfc-b12b-4bb03014353e")
+		(property "Reference" "R21"
+			(at 234.696 27.178 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k, 1%, 1/10W"
+			(at 240.03 20.828 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "SamacSys_Parts:RESC1608X55N"
+			(at 141.3 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 41.3 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "100 kOhms +/-1% 0.1W, 1/10W Chip Resistor 0603 (1608 Metric) Moisture Resistant Thick Film"
+			(at 237.49 20.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "0.55"
+			(at -158.7 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0603FR-07100KL"
+			(at -258.7 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/YAGEO/RC0603FR-07100KL?qs=e1ok2LiJcmaihem8Va5%2Fsw%3D%3D"
+			(at -358.7 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Yageo Group"
+			(at -458.7 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RC0603FR-07100KL"
+			(at -558.7 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "1"
+			(uuid "2140321c-7c2e-4943-9c48-708d968eff03")
+		)
+		(pin "2"
+			(uuid "c3ff9705-ff4e-4494-ada6-739bfb3dd392")
+		)
+		(instances
+			(project "USB_Rotary_Phone"
+				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
+					(reference "R21")
 					(unit 1)
 				)
 			)
@@ -11116,6 +11946,151 @@
 		)
 	)
 	(symbol
+		(lib_id "SamacSys_Parts:S3B-XH-A-1_LF__SN_")
+		(at 35.56 34.29 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2d556911-288d-462b-b078-6bfdfa37a716")
+		(property "Reference" "J3"
+			(at 25.4 46.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "S3B-XH-A-1_LF__SN_"
+			(at 25.4 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SHDRRA3W64P0X250_1X3_990X1150X610P"
+			(at 19.05 129.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "http://www.jst-mfg.com/product/pdf/eng/eXH.pdf?5de523f84a15d"
+			(at 19.05 229.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Wire To Board / Wire To Wire Connector Through Hole,P=2.5mm RoHS"
+			(at 35.56 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "6.1"
+			(at 19.05 429.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" "306-S3BXHA1LFSN"
+			(at 19.05 529.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/JST-Commercial/S3B-XH-A-1LFSN?qs=QpmGXVUTftECC8e9QmmPaQ%3D%3D"
+			(at 19.05 629.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "JST (JAPAN SOLDERLESS TERMINALS)"
+			(at 19.05 729.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "S3B-XH-A-1(LF)(SN)"
+			(at 19.05 829.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "3"
+			(uuid "11d782e0-6356-4422-86d4-ed57c2548ba1")
+		)
+		(pin "1"
+			(uuid "d8e82149-8899-46ec-bf09-e2042ba4f6af")
+		)
+		(pin "2"
+			(uuid "2c219797-89a9-45c9-83ea-60b322e427d2")
+		)
+		(instances
+			(project "USB_Rotary_Phone"
+				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "SamacSys_Parts:1715747")
 		(at 252.73 59.69 0)
 		(mirror y)
@@ -11567,6 +12542,149 @@
 		)
 	)
 	(symbol
+		(lib_id "SamacSys_Parts:EEE-FT1V101AP")
+		(at 85.09 38.1 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4175e9a7-0733-4e93-bb4c-8d69061f787e")
+		(property "Reference" "C15"
+			(at 87.884 38.862 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100u, 35V"
+			(at 89.662 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "EEE1AA101SP"
+			(at -11.1 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" ""
+			(at -111.1 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Aluminum Electrolytic Capacitors - SMD 100uF 35volts 6.3x5.8mm SMD"
+			(at 85.09 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "7.8"
+			(at -311.1 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" "667-EEE-FT1V101AP"
+			(at -411.1 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Panasonic/EEE-FT1V101AP?qs=CMJjuEs1%252BuEsbOqam%2FkTqg%3D%3D"
+			(at -511.1 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Panasonic"
+			(at -611.1 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "EEE-FT1V101AP"
+			(at -711.1 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "2"
+			(uuid "b5eb3b73-c49e-476c-9e1d-726f4fe63d44")
+		)
+		(pin "1"
+			(uuid "5832dd01-269d-43c4-95d6-62fecad61bb2")
+		)
+		(instances
+			(project "USB_Rotary_Phone"
+				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
+					(reference "C15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "SamacSys_Parts:RC0603FR-0710KL")
 		(at 68.58 105.41 270)
 		(unit 1)
@@ -11790,290 +12908,6 @@
 			(project "USB_Rotary_Phone"
 				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
 					(reference "Q4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "SamacSys_Parts:1812L050_30PR")
-		(at 41.91 34.29 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4eedb51b-a57a-4ced-8fb3-1a81294bb9dc")
-		(property "Reference" "F1"
-			(at 51.562 28.194 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1812L110/33MR"
-			(at 51.054 30.734 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "SamacSys_Parts:1812L010DR"
-			(at 55.88 130.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Datasheet" "http://www.littelfuse.com/~/media/electronics/datasheets/resettable_ptcs/littelfuse_ptc_1812l_datasheet.pdf.pdf"
-			(at 55.88 230.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Description" "Littelfuse 0.5A Resettable Surface Mount Fuse, 30V dc"
-			(at 41.91 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Height" "1.25"
-			(at 55.88 430.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Part Number" "576-1812L050/30PR"
-			(at 55.88 530.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Littelfuse/1812L050-30PR?qs=fp%2Fo%2FcJ74om2njanDLCOLA%3D%3D"
-			(at 55.88 630.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Name" "LITTELFUSE"
-			(at 55.88 730.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Part_Number" "1812L050/30PR"
-			(at 55.88 830.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "1"
-			(uuid "5fb81ecf-299c-41a2-99aa-18654c65472f")
-		)
-		(pin "2"
-			(uuid "92b7b4f3-a4cd-4dc3-af77-95707802dec5")
-		)
-		(instances
-			(project "USB_Rotary_Phone"
-				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
-					(reference "F1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "SamacSys_Parts:GRM219R61E475KA73D")
-		(at 214.63 21.59 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4fdf0a62-d98a-4a4a-9801-59f90e84e15e")
-		(property "Reference" "C30"
-			(at 216.662 22.098 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7u, 25V, X5R, 0805"
-			(at 216.408 24.384 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "SamacSys_Parts:GRM21BR60J226ME39L"
-			(at 118.44 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM219R61E475KA73-01A.pdf"
-			(at 18.44 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Description" "MLCC, 0805"
-			(at 214.63 21.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Height" "1.45"
-			(at -181.56 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Part Number" "81-GRM219R61E75KA3D"
-			(at -281.56 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Murata-Electronics/GRM219R61E475KA73D?qs=eeBpzGFlv%252B%252BzmygRVZD15A%3D%3D"
-			(at -381.56 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Name" "Murata Electronics"
-			(at -481.56 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Part_Number" "GRM219R61E475KA73D"
-			(at -581.56 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "1"
-			(uuid "0d8a70cf-deb9-4865-8723-e73999c2f7c7")
-		)
-		(pin "2"
-			(uuid "c94eb885-dd1f-4b18-8be5-4c20f78a6cac")
-		)
-		(instances
-			(project "USB_Rotary_Phone"
-				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
-					(reference "C30")
 					(unit 1)
 				)
 			)
@@ -12316,7 +13150,7 @@
 		)
 	)
 	(symbol
-		(lib_id "SamacSys_Parts:GRM219R61E475KA73D")
+		(lib_id "SamacSys_Parts:GRM31CR71E106KA12L")
 		(at 214.63 66.04 270)
 		(unit 1)
 		(body_style 1)
@@ -12325,9 +13159,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5df212c7-3f66-4875-b73a-8ce6a2ca3472")
+		(uuid "5da57fdb-bd8b-4cd2-975d-da070615fb02")
 		(property "Reference" "C31"
-			(at 216.154 69.088 90)
+			(at 217.424 69.342 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12337,8 +13171,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7u, 25V, X5R, 0805"
-			(at 218.186 72.136 90)
+		(property "Value" "10 uF 25 VDC 10% 1206 X7R"
+			(at 197.612 61.976 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12348,7 +13182,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "SamacSys_Parts:GRM21BR60J226ME39L"
+		(property "Footprint" "GRM31x"
 			(at 118.44 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -12360,7 +13194,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM219R61E475KA73-01A.pdf"
+		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM31CR71E106KA12-01CA.pdf"
 			(at 18.44 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -12372,7 +13206,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "MLCC, 0805"
+		(property "Description" "MLCC, 1206"
 			(at 214.63 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -12383,7 +13217,7 @@
 				)
 			)
 		)
-		(property "Height" "1.45"
+		(property "Height" "1.25"
 			(at -181.56 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -12395,7 +13229,7 @@
 				(justify left top)
 			)
 		)
-		(property "Mouser Part Number" "81-GRM219R61E75KA3D"
+		(property "Mouser Part Number" "81-GRM31CR71E106KA12"
 			(at -281.56 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -12407,7 +13241,7 @@
 				(justify left top)
 			)
 		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Murata-Electronics/GRM219R61E475KA73D?qs=eeBpzGFlv%252B%252BzmygRVZD15A%3D%3D"
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Murata-Electronics/GRM31CR71E106KA12L?qs=WYkmdVEdyYZYvAEW1b%252BVEA%3D%3D"
 			(at -381.56 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -12431,7 +13265,7 @@
 				(justify left top)
 			)
 		)
-		(property "Manufacturer_Part_Number" "GRM219R61E475KA73D"
+		(property "Manufacturer_Part_Number" "GRM31CR71E106KA12L"
 			(at -581.56 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -12444,15 +13278,158 @@
 			)
 		)
 		(pin "1"
-			(uuid "8f851ec2-07f2-4706-8d4d-6bc1fde6a9a1")
+			(uuid "5955f715-f329-4a5f-aebd-ff070bc91a45")
 		)
 		(pin "2"
-			(uuid "d0eba7a0-b6b3-4737-bc2f-b8db4da5afe7")
+			(uuid "7d4d78d1-7911-4ceb-b37b-a9036e958c9d")
 		)
 		(instances
 			(project "USB_Rotary_Phone"
 				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
 					(reference "C31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SamacSys_Parts:RC0603FR-0710KL")
+		(at 247.65 48.26 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5e3f6a2a-b677-4c32-8595-e99a4249dc59")
+		(property "Reference" "R17"
+			(at 237.49 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k, 1%, 1/10W"
+			(at 246.888 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "SamacSys_Parts:RESC1608X55N"
+			(at 233.68 -47.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "http://www.yageo.com/documents/recent/PYu-RC0603_51_RoHS_L_v5.pdf"
+			(at 233.68 -147.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Yageo RC Series Thick Film Surface Mount Resistor 0603 Case 10k"
+			(at 247.65 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "0.55"
+			(at 233.68 -347.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0603FR-0710KL"
+			(at 233.68 -447.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/YAGEO/RC0603FR-0710KL?qs=grNVn54RoB%252B3GtjbJj3wJQ%3D%3D"
+			(at 233.68 -547.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Yageo Group"
+			(at 233.68 -647.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RC0603FR-0710KL"
+			(at 233.68 -747.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "2"
+			(uuid "4a490c8f-19a3-41fb-8230-ee0e949e74fd")
+		)
+		(pin "1"
+			(uuid "24afb5b0-df82-4ec6-bd1f-4013fad634f5")
+		)
+		(instances
+			(project "USB_Rotary_Phone"
+				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
+					(reference "R17")
 					(unit 1)
 				)
 			)
@@ -13460,7 +14437,7 @@
 	)
 	(symbol
 		(lib_id "SamacSys_Parts:RC0603FR-0710RL")
-		(at 219.71 35.56 0)
+		(at 215.9 35.56 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13471,7 +14448,7 @@
 		(fields_autoplaced yes)
 		(uuid "82d8a374-d08d-4d32-96c4-22bed0d6355a")
 		(property "Reference" "R30"
-			(at 228.6 29.21 0)
+			(at 224.79 29.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13481,7 +14458,7 @@
 			)
 		)
 		(property "Value" "10, 1%, 1/10 W"
-			(at 228.6 31.75 0)
+			(at 224.79 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13491,7 +14468,7 @@
 			)
 		)
 		(property "Footprint" "SamacSys_Parts:RESC1608X55N"
-			(at 233.68 131.75 0)
+			(at 229.87 131.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13503,7 +14480,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_11.pdf"
-			(at 233.68 231.75 0)
+			(at 229.87 231.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13515,7 +14492,7 @@
 			)
 		)
 		(property "Description" "GENERAL PURPOSE CHIP RESISTORS RC_L series +/-0.1%, +/-0.5%, +/-1%, +/-5%"
-			(at 219.71 35.56 0)
+			(at 215.9 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13526,7 +14503,7 @@
 			)
 		)
 		(property "Height" "0.55"
-			(at 233.68 431.75 0)
+			(at 229.87 431.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13538,7 +14515,7 @@
 			)
 		)
 		(property "Mouser Part Number" "603-RC0603FR-0710RL"
-			(at 233.68 531.75 0)
+			(at 229.87 531.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13550,7 +14527,7 @@
 			)
 		)
 		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/YAGEO/RC0603FR-0710RL?qs=womCuNp6NjhtCUybQ%252B6d6w%3D%3D"
-			(at 233.68 631.75 0)
+			(at 229.87 631.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13562,7 +14539,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "Yageo Group"
-			(at 233.68 731.75 0)
+			(at 229.87 731.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13574,7 +14551,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "RC0603FR-0710RL"
-			(at 233.68 831.75 0)
+			(at 229.87 831.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14757,7 +15734,7 @@
 	)
 	(symbol
 		(lib_id "SamacSys_Parts:RC0603FR-0710RL")
-		(at 219.71 40.64 0)
+		(at 212.09 40.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14767,7 +15744,7 @@
 		(dnp no)
 		(uuid "a043192e-be7b-4b44-b3f4-302e46294ee5")
 		(property "Reference" "R31"
-			(at 228.6 43.18 0)
+			(at 215.138 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14777,7 +15754,7 @@
 			)
 		)
 		(property "Value" "10, 1%, 1/10 W"
-			(at 228.6 45.72 0)
+			(at 226.822 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14787,7 +15764,7 @@
 			)
 		)
 		(property "Footprint" "SamacSys_Parts:RESC1608X55N"
-			(at 233.68 136.83 0)
+			(at 226.06 136.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14799,7 +15776,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_11.pdf"
-			(at 233.68 236.83 0)
+			(at 226.06 236.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14811,7 +15788,7 @@
 			)
 		)
 		(property "Description" "GENERAL PURPOSE CHIP RESISTORS RC_L series +/-0.1%, +/-0.5%, +/-1%, +/-5%"
-			(at 219.71 40.64 0)
+			(at 212.09 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14822,7 +15799,7 @@
 			)
 		)
 		(property "Height" "0.55"
-			(at 233.68 436.83 0)
+			(at 226.06 436.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14834,7 +15811,7 @@
 			)
 		)
 		(property "Mouser Part Number" "603-RC0603FR-0710RL"
-			(at 233.68 536.83 0)
+			(at 226.06 536.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14846,7 +15823,7 @@
 			)
 		)
 		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/YAGEO/RC0603FR-0710RL?qs=womCuNp6NjhtCUybQ%252B6d6w%3D%3D"
-			(at 233.68 636.83 0)
+			(at 226.06 636.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14858,7 +15835,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "Yageo Group"
-			(at 233.68 736.83 0)
+			(at 226.06 736.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14870,7 +15847,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "RC0603FR-0710RL"
-			(at 233.68 836.83 0)
+			(at 226.06 836.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15650,7 +16627,7 @@
 		(dnp no)
 		(uuid "b932111a-8a6e-4faa-9c26-40b02fa7f8d0")
 		(property "Reference" "C10"
-			(at 87.122 42.926 90)
+			(at 97.282 46.99 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15661,7 +16638,7 @@
 			)
 		)
 		(property "Value" "1u, X7R, 25V"
-			(at 77.978 49.022 90)
+			(at 97.282 48.768 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15776,6 +16753,148 @@
 			(project "USB_Rotary_Phone"
 				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
 					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SamacSys_Parts:1812L110_33MR")
+		(at 41.91 34.29 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b9dda255-2369-4cbc-bb99-d3b44a362cf6")
+		(property "Reference" "F1"
+			(at 50.8 26.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1812L110_33MR"
+			(at 50.8 29.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "1812L11033MR"
+			(at 55.88 130.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" ""
+			(at 55.88 230.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Resettable POLYFUSE 20A 33V Littelfuse 1.1A Surface Mount Resettable Fuse, 33 V dc"
+			(at 41.91 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "2"
+			(at 55.88 430.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" "576-1812L110/33MR"
+			(at 55.88 530.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Littelfuse/1812L110-33MR?qs=PWhpLWeW8wdL8%252Bas2HFkoA%3D%3D"
+			(at 55.88 630.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "LITTELFUSE"
+			(at 55.88 730.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "1812L110/33MR"
+			(at 55.88 830.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "1"
+			(uuid "7877216b-9291-481b-82ca-12f54e8074da")
+		)
+		(pin "2"
+			(uuid "1e1d8254-7dd7-4e01-b97a-7bb4cbc350d2")
+		)
+		(instances
+			(project "USB_Rotary_Phone"
+				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
+					(reference "F1")
 					(unit 1)
 				)
 			)
@@ -16229,151 +17348,6 @@
 			(project "USB_Rotary_Phone"
 				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
 					(reference "C20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "SamacSys_Parts:BH3B-XH-2_LF__SN_")
-		(at 35.56 39.37 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c62b8a03-ebc1-4394-8032-04619fd75ab5")
-		(property "Reference" "J3"
-			(at 25.4 26.67 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "BH3B-XH-2_LF__SN_"
-			(at 25.4 29.21 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "SamacSys_Parts:BH3BXH2LFSN"
-			(at 19.05 -55.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eXH-H.pdf?65a78ac2e6b23"
-			(at 19.05 -155.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Description" "Connector Header Through Hole 3 position 0.098\" (2.50mm)"
-			(at 35.56 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Height" "14.2"
-			(at 19.05 -355.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Part Number" "306-BH3BXH2LFSN"
-			(at 19.05 -455.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/JST-Commercial/BH3B-XH-2LFSN?qs=QpmGXVUTftE60mbslUNONA%3D%3D"
-			(at 19.05 -555.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Name" "JST (JAPAN SOLDERLESS TERMINALS)"
-			(at 19.05 -655.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Part_Number" "BH3B-XH-2(LF)(SN)"
-			(at 19.05 -755.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "3"
-			(uuid "1f8a542b-07f9-498c-bf39-41ec849f476b")
-		)
-		(pin "2"
-			(uuid "32313174-a103-43ca-8532-583f8f65e895")
-		)
-		(pin "1"
-			(uuid "4fb6165a-bf4b-47d7-a611-bec17bc58b3c")
-		)
-		(instances
-			(project "USB_Rotary_Phone"
-				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
-					(reference "J3")
 					(unit 1)
 				)
 			)
@@ -16903,6 +17877,149 @@
 		)
 	)
 	(symbol
+		(lib_id "SamacSys_Parts:RC0603FR-07100KL")
+		(at 234.95 78.74 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "daf27906-976b-4b0b-824e-0850530770ad")
+		(property "Reference" "R19"
+			(at 232.156 85.598 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k, 1%, 1/10W"
+			(at 237.49 79.248 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "SamacSys_Parts:RESC1608X55N"
+			(at 138.76 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 38.76 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "100 kOhms +/-1% 0.1W, 1/10W Chip Resistor 0603 (1608 Metric) Moisture Resistant Thick Film"
+			(at 234.95 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "0.55"
+			(at -161.24 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0603FR-07100KL"
+			(at -261.24 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/YAGEO/RC0603FR-07100KL?qs=e1ok2LiJcmaihem8Va5%2Fsw%3D%3D"
+			(at -361.24 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Yageo Group"
+			(at -461.24 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RC0603FR-07100KL"
+			(at -561.24 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "1"
+			(uuid "6a8720b6-dba1-4eb5-be5e-10ddd6ebd89c")
+		)
+		(pin "2"
+			(uuid "07b8269c-33d8-4f5c-af89-95f23e250384")
+		)
+		(instances
+			(project "USB_Rotary_Phone"
+				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
+					(reference "R19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "benco_power:GND1")
 		(at 85.09 57.15 0)
 		(mirror y)
@@ -17118,6 +18235,149 @@
 			(project "USB_Rotary_Phone"
 				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
 					(reference "C11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SamacSys_Parts:RC0603FR-0710KL")
+		(at 246.38 110.49 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e48970de-5073-41ad-a4e9-229302d739a3")
+		(property "Reference" "R18"
+			(at 236.22 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k, 1%, 1/10W"
+			(at 241.808 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "SamacSys_Parts:RESC1608X55N"
+			(at 232.41 14.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "http://www.yageo.com/documents/recent/PYu-RC0603_51_RoHS_L_v5.pdf"
+			(at 232.41 -85.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Yageo RC Series Thick Film Surface Mount Resistor 0603 Case 10k"
+			(at 246.38 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "0.55"
+			(at 232.41 -285.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0603FR-0710KL"
+			(at 232.41 -385.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/YAGEO/RC0603FR-0710KL?qs=grNVn54RoB%252B3GtjbJj3wJQ%3D%3D"
+			(at 232.41 -485.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Yageo Group"
+			(at 232.41 -585.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RC0603FR-0710KL"
+			(at 232.41 -685.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "2"
+			(uuid "7f9ec116-0fbe-4c23-a2e3-f9a98c9b8a48")
+		)
+		(pin "1"
+			(uuid "a76cfab5-796c-49ec-ad90-21f557eb69a2")
+		)
+		(instances
+			(project "USB_Rotary_Phone"
+				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
+					(reference "R18")
 					(unit 1)
 				)
 			)
@@ -17362,7 +18622,7 @@
 	)
 	(symbol
 		(lib_id "SamacSys_Parts:RC0603FR-0710RL")
-		(at 215.9 86.36 0)
+		(at 212.09 86.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17372,7 +18632,7 @@
 		(dnp no)
 		(uuid "eaac4c0a-d396-4bd4-beaf-f45c8a00ff96")
 		(property "Reference" "R33"
-			(at 224.79 88.9 0)
+			(at 220.98 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17382,7 +18642,7 @@
 			)
 		)
 		(property "Value" "10, 1%, 1/10 W"
-			(at 224.79 91.44 0)
+			(at 220.98 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17392,7 +18652,7 @@
 			)
 		)
 		(property "Footprint" "SamacSys_Parts:RESC1608X55N"
-			(at 229.87 182.55 0)
+			(at 226.06 182.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17404,7 +18664,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_11.pdf"
-			(at 229.87 282.55 0)
+			(at 226.06 282.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17416,7 +18676,7 @@
 			)
 		)
 		(property "Description" "GENERAL PURPOSE CHIP RESISTORS RC_L series +/-0.1%, +/-0.5%, +/-1%, +/-5%"
-			(at 215.9 86.36 0)
+			(at 212.09 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17427,7 +18687,7 @@
 			)
 		)
 		(property "Height" "0.55"
-			(at 229.87 482.55 0)
+			(at 226.06 482.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17439,7 +18699,7 @@
 			)
 		)
 		(property "Mouser Part Number" "603-RC0603FR-0710RL"
-			(at 229.87 582.55 0)
+			(at 226.06 582.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17451,7 +18711,7 @@
 			)
 		)
 		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/YAGEO/RC0603FR-0710RL?qs=womCuNp6NjhtCUybQ%252B6d6w%3D%3D"
-			(at 229.87 682.55 0)
+			(at 226.06 682.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17463,7 +18723,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "Yageo Group"
-			(at 229.87 782.55 0)
+			(at 226.06 782.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17475,7 +18735,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "RC0603FR-0710RL"
-			(at 229.87 882.55 0)
+			(at 226.06 882.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17892,6 +19152,149 @@
 			(project "USB_Rotary_Phone"
 				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
 					(reference "#PWR023")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SamacSys_Parts:GRM31CR71E106KA12L")
+		(at 214.63 21.59 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f2074845-a747-4d64-89ab-3638f928e650")
+		(property "Reference" "C30"
+			(at 216.408 24.892 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10 uF 25 VDC 10% 1206 X7R"
+			(at 202.692 17.526 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "GRM31x"
+			(at 118.44 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM31CR71E106KA12-01CA.pdf"
+			(at 18.44 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "MLCC, 1206"
+			(at 214.63 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "1.25"
+			(at -181.56 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" "81-GRM31CR71E106KA12"
+			(at -281.56 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Murata-Electronics/GRM31CR71E106KA12L?qs=WYkmdVEdyYZYvAEW1b%252BVEA%3D%3D"
+			(at -381.56 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Murata Electronics"
+			(at -481.56 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "GRM31CR71E106KA12L"
+			(at -581.56 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "1"
+			(uuid "5acf3b94-a5b7-46bf-a192-c3f2a2880364")
+		)
+		(pin "2"
+			(uuid "e4a48127-d5e6-4300-9bbf-b98b6339bfc0")
+		)
+		(instances
+			(project "USB_Rotary_Phone"
+				(path "/cbde58b1-5d81-4f88-9b00-5a71a275747c/99c83d61-01fe-42ec-a267-16488872abf7"
+					(reference "C30")
 					(unit 1)
 				)
 			)

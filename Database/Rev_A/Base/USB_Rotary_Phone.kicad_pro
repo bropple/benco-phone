@@ -63,7 +63,7 @@
           "min_clearance": 0.0,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
-          "pad_connection": 1,
+          "pad_connection": 2,
           "remove_islands": 0,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
@@ -78,12 +78,16 @@
       ],
       "drc_exclusions": [
         [
-          "clearance|165100000|50400000|17837260-7355-4dbd-931b-89a1bd3afe41|e59424e9-d85a-4fef-8094-e0cbee1ec2c7",
-          "Same Part Pads"
+          "clearance|163700000|50400000|17837260-7355-4dbd-931b-89a1bd3afe41|e59424e9-d85a-4fef-8094-e0cbee1ec2c7",
+          "Same part pads - U10 pin pitch, 12 V only"
         ],
         [
-          "clearance|165100000|51350000|c390894d-686d-4bea-8505-1721d6c494c4|17837260-7355-4dbd-931b-89a1bd3afe41",
-          "Same Part Pads"
+          "clearance|163700000|51000000|17837260-7355-4dbd-931b-89a1bd3afe41|c390894d-686d-4bea-8505-1721d6c494c4",
+          "Same part pads - U10 pin pitch, 12 V only"
+        ],
+        [
+          "courtyards_overlap|177223261|49505000|777c00a0-49ff-44a6-a5a3-4c96c906f800|cd889e4b-854c-42cd-b014-5ecfca96621a",
+          "Courtyards only - parts clear by ~0.6 mm"
         ],
         [
           "courtyards_overlap|194045000|108864255|43750a83-b404-4f5d-99d5-fed65535d0cd|f91d97b9-78c6-4129-bb06-485c09b8eed4",
@@ -94,8 +98,8 @@
           "ok - tp excluded on final build"
         ],
         [
-          "items_not_allowed|119600000|142476682|eedbff9b-b54d-4c0e-9779-a62125a80202|00000000-0000-0000-0000-000000000000",
-          "Corner Clip - Don't Care"
+          "items_not_allowed|120646048|143765792|d094d116-c8b4-4d2b-9326-56971a7064ed|00000000-0000-0000-0000-000000000000",
+          "H3 strain relief hole - courtyard only, 2.5 mm of board between holes"
         ],
         [
           "items_not_allowed|203410006|115200000|f61035f8-1eee-4d15-96ab-5755d9fc7c2f|00000000-0000-0000-0000-000000000000",
@@ -106,28 +110,12 @@
           "Corner Clip - Don't Care"
         ],
         [
-          "silk_over_copper|177882473|64811787|89e79999-76b1-4665-9f77-aaebde2e4744|00000000-0000-0000-0000-000000000000",
-          ""
+          "starved_thermal|111300000|35000000|4a06063c-a680-4fad-99ca-f7c6cc33b880|9ce11476-c632-4d88-a4bb-3cde86ccc85e|F.Cu",
+          "OK - pad also has 2 spokes each to In1 and B.Cu LGND"
         ],
         [
-          "silk_over_copper|178195511|67111531|8df0c71f-edb0-4f18-a5d3-4afcc78a58bc|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "silk_over_copper|186861634|67177500|40edf35a-2b50-493f-9319-01c9cd3ad44d|00000000-0000-0000-0000-000000000000",
-          "M1 silk is OK"
-        ],
-        [
-          "silk_over_copper|191741732|49397500|5084f203-2fbb-4725-9e87-aac2885df443|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "silk_overlap|178097618|49540917|d7b04781-8cb2-4722-afd6-e1200f44dc0b|dba68e0c-e75f-483d-8b72-6d6a4c4fa15a",
-          ""
-        ],
-        [
-          "starved_thermal|104450000|36050000|4a06063c-a680-4fad-99ca-f7c6cc33b880|9ce11476-c632-4d88-a4bb-3cde86ccc85e|F.Cu",
-          "This is OK - connected on other side and to internal DGND as well"
+          "starved_thermal|123300000|36091480|ed5558ee-230d-41ea-8245-4df1776d955f|304ebdbc-d7e7-463e-acd9-e3b81cff41de|B.Cu",
+          "OK - pad also has 2 spokes to In1 LGND plane"
         ]
       ],
       "meta": {
@@ -943,7 +931,7 @@
         "uuid": "cbde58b1-5d81-4f88-9b00-5a71a275747c"
       }
     ],
-    "used_designators": "R17-19,R37-40",
+    "used_designators": "R17-19,R21-22,R37-40,J1,C15,C32,F2",
     "variants": []
   },
   "sheets": [

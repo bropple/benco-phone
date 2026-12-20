@@ -1,10 +1,359 @@
 ** Drc report for USB_Rotary_Phone.kicad_pcb **
-** Created on 2026-07-28T23:06:00-0700 **
+** Created on 2026-12-20T00:07:53 **
+** Report includes: Errors, Warnings, Exclusions **
 
-** Found 0 DRC violations **
+** Found 95 DRC violations **
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(128.8000 mm, 61.5000 mm): Reference field of TP8
+    @(127.9100 mm, 60.5600 mm): Arc of U4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(128.0999 mm, 60.8300 mm): Segment of U4 on F.Silkscreen
+    @(128.8000 mm, 61.5000 mm): Reference field of TP8
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(128.8000 mm, 61.5000 mm): Reference field of TP8
+    @(128.5200 mm, 60.5600 mm): Segment of U4 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(180.5627 mm, 49.2879 mm): Segment of M1 on F.Silkscreen
+    @(180.9417 mm, 50.6675 mm): PTH pad 3 [+170V_HV] of M1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(180.5627 mm, 49.2879 mm): Segment of M1 on F.Silkscreen
+    @(193.6417 mm, 50.6675 mm): PTH pad 4 [HGND] of M1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(162.0000 mm, 54.5000 mm): Reference field of U10
+    @(161.1500 mm, 55.5400 mm): Pad 1 [+5V_HV] of C4 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(172.0250 mm, 53.8000 mm): Reference field of C15
+    @(169.9500 mm, 53.8000 mm): Pad 1 [+12V_HV] of C15 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(179.5623 mm, 66.2875 mm): Segment of M1 on F.Silkscreen
+    @(180.9417 mm, 50.6675 mm): PTH pad 3 [+170V_HV] of M1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(179.5623 mm, 66.2875 mm): Segment of M1 on F.Silkscreen
+    @(180.9417 mm, 65.8110 mm): PTH pad 1 [/HV_PhoneBody/Q10_Out] of M1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(172.0250 mm, 53.8000 mm): Reference field of C15
+    @(174.9500 mm, 53.8000 mm): Pad 2 [HGND] of C15 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(180.5627 mm, 66.2875 mm): Arc of M1 on F.Silkscreen
+    @(180.9417 mm, 65.8110 mm): PTH pad 1 [/HV_PhoneBody/Q10_Out] of M1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(195.5620 mm, 67.2879 mm): Segment of M1 on F.Silkscreen
+    @(188.5617 mm, 65.9075 mm): PTH pad 2 [HGND] of M1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(182.2500 mm, 68.6000 mm): Footprint C22
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(85.2000 mm, 63.8000 mm): Footprint C9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(164.5500 mm, 96.5000 mm): Footprint D1
+[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'
+    Local override; warning
+    @(166.7500 mm, 120.9500 mm): Footprint C42
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(169.3000 mm, 72.2005 mm): Footprint D21
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(82.1500 mm, 67.4000 mm): Footprint C12
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(93.8500 mm, 34.8500 mm): Footprint R7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(100.0000 mm, 72.0000 mm): Footprint J4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(173.6500 mm, 60.2000 mm): Footprint Q11
+[lib_footprint_mismatch]: Footprint 'C_Rect_L13.0mm_W4.0mm_P10.00mm_FKS3_FKP3_MKS4' does not match copy in library 'Capacitor_THT'
+    Local override; warning
+    @(178.7000 mm, 44.9000 mm): Footprint C21
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(163.0500 mm, 50.7000 mm): Footprint U10
+[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal' does not match copy in library 'Resistor_THT'
+    Local override; warning
+    @(170.7200 mm, 126.0000 mm): Footprint R16
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(161.4500 mm, 79.3000 mm): Footprint U20
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(144.0000 mm, 56.1000 mm): Footprint C1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(165.8000 mm, 49.3000 mm): Footprint C13
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(181.3500 mm, 90.2500 mm): Footprint C6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'benco_misc'
+    Local override; warning
+    @(102.9100 mm, 50.5600 mm): Footprint U4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(159.7000 mm, 101.2500 mm): Footprint F1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(188.7000 mm, 107.5500 mm): Footprint L1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(161.8000 mm, 86.3500 mm): Footprint C30
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(170.8500 mm, 62.9000 mm): Footprint R11
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(141.3500 mm, 61.3500 mm): Footprint R14
+[lib_footprint_mismatch]: Footprint 'CP_Radial_D10.0mm_P5.00mm' does not match copy in library 'Capacitor_THT'
+    Local override; warning
+    @(195.7000 mm, 41.1323 mm): Footprint C20
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(162.8500 mm, 64.5500 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(162.8500 mm, 60.9500 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(182.2500 mm, 70.2500 mm): Footprint R13
+[lib_footprint_mismatch]: Footprint 'JST_PH_B12B-PH-K_1x12_P2.00mm_Vertical' does not match copy in library 'Connector_JST'
+    Local override; warning
+    @(125.3000 mm, 35.0000 mm): Footprint J6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(178.4000 mm, 81.8000 mm): Footprint U21
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(170.9000 mm, 90.8000 mm): Footprint R30
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(78.7500 mm, 65.0000 mm): Footprint R9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(161.1500 mm, 56.2000 mm): Footprint C4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(170.5000 mm, 65.3500 mm): Footprint C36
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(135.2000 mm, 57.3500 mm): Footprint R6
+[lib_footprint_mismatch]: Footprint 'SOIC-16W_7.5x10.3mm_P1.27mm' does not match copy in library 'Package_SO'
+    Local override; warning
+    @(151.1500 mm, 59.9450 mm): Footprint U6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(88.9500 mm, 68.0000 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(170.0500 mm, 102.8675 mm): Footprint R31
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(77.0500 mm, 65.0000 mm): Footprint C8
+[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal' does not match copy in library 'Resistor_THT'
+    Local override; warning
+    @(180.8800 mm, 120.9500 mm): Footprint R15
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(73.1500 mm, 58.8600 mm): Footprint C7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(169.9000 mm, 106.3500 mm): Footprint R17
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(159.1000 mm, 50.7000 mm): Footprint C11
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(177.9500 mm, 76.1000 mm): Footprint C31
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(170.6000 mm, 67.9000 mm): Footprint Q10
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(170.6500 mm, 94.6000 mm): Footprint R21
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(74.9500 mm, 58.8600 mm): Footprint R8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(165.8000 mm, 52.2600 mm): Footprint C10
+[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal' does not match copy in library 'Resistor_THT'
+    Local override; warning
+    @(198.4000 mm, 54.6200 mm): Footprint R20
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(166.2500 mm, 86.3495 mm): Footprint D20
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(88.9500 mm, 64.2000 mm): Footprint LED1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(176.4500 mm, 60.2500 mm): Footprint R12
+[lib_footprint_mismatch]: Footprint 'C_Rect_L13.0mm_W4.0mm_P10.00mm_FKS3_FKP3_MKS4' does not match copy in library 'Capacitor_THT'
+    Local override; warning
+    @(181.2000 mm, 115.4500 mm): Footprint C41
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(135.2000 mm, 54.3000 mm): Footprint R5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(167.7000 mm, 63.9000 mm): Footprint R10
+[lib_footprint_issues]: The current configuration does not include the footprint library 'benco_misc'
+    Local override; warning
+    @(179.5623 mm, 67.2875 mm): Footprint M1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(172.4500 mm, 53.8000 mm): Footprint C15
+[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'
+    Local override; warning
+    @(161.7500 mm, 126.0000 mm): Footprint C43
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(186.2400 mm, 124.4000 mm): Footprint J20
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(161.6000 mm, 109.2500 mm): Footprint J3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(159.1500 mm, 56.1000 mm): Footprint C2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(84.9500 mm, 67.5500 mm): Footprint U7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(162.8500 mm, 62.7500 mm): Footprint R3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(93.8500 mm, 37.2000 mm): Footprint C5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(131.0200 mm, 118.8800 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(179.7000 mm, 87.0000 mm): Footprint C35
+[lib_footprint_mismatch]: Footprint 'C_Rect_L13.0mm_W4.0mm_P10.00mm_FKS3_FKP3_MKS4' does not match copy in library 'Capacitor_THT'
+    Local override; warning
+    @(171.2000 mm, 110.9000 mm): Footprint C40
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(200.2500 mm, 112.3500 mm): Footprint L2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(160.1100 mm, 74.3000 mm): Footprint C34
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(142.2000 mm, 56.1000 mm): Footprint C3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(159.2000 mm, 89.6000 mm): Footprint R33
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(159.4500 mm, 95.8000 mm): Footprint R18
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(175.1000 mm, 91.6000 mm): Footprint R32
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(171.6500 mm, 102.8000 mm): Footprint C14
+[lib_footprint_issues]: The current configuration does not include the footprint library 'SamacSys_Parts'
+    Local override; warning
+    @(169.9000 mm, 92.3500 mm): Footprint R19
+[starved_thermal]: Thermal relief connection to zone incomplete (layer B.Cu; 1 spokes connected to isolated island)
+    Local override; error (excluded)
+    @(37.8000 mm, 25.4000 mm): Zone 'B. Cu LGND' [LGND] on B.Cu, priority 0
+    @(123.3000 mm, 35.0000 mm): PTH pad 2 [LGND] of J6
+    OK - pad also has 2 spokes to In1 LGND plane
+[starved_thermal]: Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)
+    Local override; error (excluded)
+    @(37.5000 mm, 15.9000 mm): Zone 'F.Cu LGND' [LGND] on F.Cu, priority 0
+    @(111.3000 mm, 35.0000 mm): PTH pad 8 [LGND] of J6
+    OK - pad also has 2 spokes each to In1 and B.Cu LGND
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error (excluded)
+    @(188.7000 mm, 107.5500 mm): Footprint L1
+    @(194.5000 mm, 107.3000 mm): Footprint TP23
+    Should fit - tp excluded on final build
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error (excluded)
+    @(175.9000 mm, 48.5500 mm): Footprint TP14
+    @(172.4500 mm, 53.8000 mm): Footprint C15
+    Courtyards only - parts clear by ~0.6 mm
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error (excluded)
+    @(200.2500 mm, 112.3500 mm): Footprint L2
+    @(194.5000 mm, 107.3000 mm): Footprint TP23
+    ok - tp excluded on final build
+[clearance]: Clearance violation (netclass 'HV_LowV' clearance 0.4000 mm; actual 0.3500 mm)
+    Rule: netclass 'HV_LowV'; error (excluded)
+    @(164.3000 mm, 50.7000 mm): Pad 2 [HGND] of U10 on F.Cu
+    @(164.3000 mm, 51.6500 mm): Pad 1 [+12V_HV] of U10 on F.Cu
+    Same part pads - U10 pin pitch, 12 V only
+[clearance]: Clearance violation (netclass 'HV_LowV' clearance 0.4000 mm; actual 0.3500 mm)
+    Rule: netclass 'HV_LowV'; error (excluded)
+    @(164.3000 mm, 50.7000 mm): Pad 2 [HGND] of U10 on F.Cu
+    @(164.3000 mm, 49.7500 mm): Pad 3 [+12V_HV] of U10 on F.Cu
+    Same part pads - U10 pin pitch, 12 V only
+[items_not_allowed]: Items not allowed (keepout area 'Mounting Hole Keepout')
+    Rule: keepout area 'Mounting Hole Keepout'; error (excluded)
+    @(122.7500 mm, 146.5000 mm): Footprint H3
+    H3 strain relief hole - courtyard only, 2.5 mm of board between holes
+[items_not_allowed]: Items not allowed (keepout area 'Mounting Hole Keepout')
+    Rule: keepout area 'Mounting Hole Keepout'; error (excluded)
+    @(186.2400 mm, 124.4000 mm): Footprint J20
+    Corner Clip - Don't Care
+[items_not_allowed]: Items not allowed (keepout area 'Mounting Hole Keepout')
+    Rule: keepout area 'Mounting Hole Keepout'; error (excluded)
+    @(200.2500 mm, 112.3500 mm): Footprint L2
+    Round component with square keepout - should be OK
 
 ** Found 0 unconnected pads **
 
-** Found 0 Footprint errors **
+** Found 8 Footprint errors **
+[footprint_symbol_mismatch]: SamacSys_Parts:GRM32DR61C106KA01L doesn't match footprint given by symbol (GRM32DR61C106KA01L)
+    Local override; warning
+    @(181.3500 mm, 90.2500 mm): Footprint C6
+[footprint_symbol_mismatch]: SamacSys_Parts:GRM32DR61C106KA01L doesn't match footprint given by symbol (GRM32DR61C106KA01L)
+    Local override; warning
+    @(171.6500 mm, 102.8000 mm): Footprint C14
+[footprint_symbol_mismatch]: SamacSys_Parts:EEE1AA101SP doesn't match footprint given by symbol (EEE1AA101SP)
+    Local override; warning
+    @(172.4500 mm, 53.8000 mm): Footprint C15
+[footprint_symbol_mismatch]: SamacSys_Parts:GRM31x doesn't match footprint given by symbol (GRM31x)
+    Local override; warning
+    @(161.8000 mm, 86.3500 mm): Footprint C30
+[footprint_symbol_mismatch]: SamacSys_Parts:GRM31x doesn't match footprint given by symbol (GRM31x)
+    Local override; warning
+    @(177.9500 mm, 76.1000 mm): Footprint C31
+[footprint_symbol_mismatch]: SamacSys_Parts:DIOM5436X247N doesn't match footprint given by symbol (DIOM5436X247N)
+    Local override; warning
+    @(164.5500 mm, 96.5000 mm): Footprint D1
+[footprint_symbol_mismatch]: SamacSys_Parts:1812L11033MR doesn't match footprint given by symbol (1812L11033MR)
+    Local override; warning
+    @(159.7000 mm, 101.2500 mm): Footprint F1
+[footprint_symbol_mismatch]: SamacSys_Parts:SHDRRA3W64P0X250_1X3_990X1150X610P doesn't match footprint given by symbol (SHDRRA3W64P0X250_1X3_990X1150X610P)
+    Local override; warning
+    @(161.6000 mm, 109.2500 mm): Footprint J3
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Silkscreen clipped by board edge
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
 
 ** End of Report **
