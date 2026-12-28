@@ -41,3 +41,6 @@ __pycache__/
 *-backups/
 fp-info-cache
 *.lck
+
+# Datasheets: kept locally, not redistributed (public repo).
+/datasheets/

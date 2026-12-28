@@ -56,7 +56,7 @@ R40,1,,,"=MAX(0,2*B55-C55-D55)",10,"1M, 1%, 1/10W",0603,RC0603FR-071ML,603-RC060
 Series resistor,1,,,"=MAX(0,2*B56-C56-D56)",,To be chosen; start at 0 ohm,0805 or 1206,,,,New for Rev A. Wait until the board is designed
 HOOK SWITCH BOARD,,,,,,,,,,,
 Sensor,1,1,,"=MAX(0,2*B58-C58-D58)",2,"Slot sensor, 10 mm gap",,GP1A57HRJ00F,852-GP1A57HRJ00F,"OK: 1,133 (undated)",Worth reusing from prototype
-Connector,1,,,"=MAX(0,2*B59-C59-D59)",,3-pin JST XH header,,to be chosen,,,Wait until the board is designed
+Connector,0,,,"=MAX(0,2*B59-C59-D59)",,3-pin JST XH header,,to be chosen,,,Not needed: three loose wires soldered straight to the hook board
 "CABLES, PLUGS AND POWER",,,,,,,,,,,
 Coiled cord,1,2,,"=MAX(0,2*B61-C61-D61)",,"Coiled Cat5e, black",,Curlynet small,,Amazon,
 12V adapter,1,,,"=MAX(0,2*B62-C62-D62)",,"12 V 1.5 A, center positive, 5.5 x 2.1 mm",,any,,,
@@ -64,6 +64,6 @@ Barrel jack,1,,,"=MAX(0,2*B63-C63-D63)",,"Panel mount, 5.5 x 2.1 mm",,PJ-102AH t
 Pico sockets,2,,,"=MAX(0,2*B64-C64-D64)",,"1x20 female header, 2.54 mm",,PPPC201LFBN-RC or any,,,
 PH 5-pin plug,2,,,"=MAX(0,2*B65-C65-D65)",,Ribbon housing,,PHR-5,,,
 PH crimps,10,,,"=MAX(0,2*B66-C66-D66)",,,,SPH-002T-P0.5L,,,Get a few spares
-XH 3-pin plug,3,,,"=MAX(0,2*B67-C67-D67)",,"Housing for J3, J4, hook board",,XHP-3,,,Or pre-wired pigtails
+XH 3-pin plug,2,,,"=MAX(0,2*B67-C67-D67)",,Housing for J3 and J4,,XHP-3,,,Or pre-wired pigtails
 XH 4-pin plug,1,,,"=MAX(0,2*B68-C68-D68)",,Housing for J5 (dial),,XHP-4,,,Or a pre-wired pigtail
 XH crimps,13,,,"=MAX(0,2*B69-C69-D69)",,,,SXH-001T-P0.6,,,Get a few spares

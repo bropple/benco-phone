@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Hook_Switch")(type "KiCad")(uri "${KIPRJMOD}/Hook_Switch.pretty")(options "")(descr "Hook switch board parts"))
+)
