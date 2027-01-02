@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Upper Handset PCB")
-		(date "5/22/2026")
-		(rev "-")
+		(date "12/27/2026")
+		(rev "A")
 		(company "BENCO")
 	)
 	(lib_symbols
@@ -2374,16 +2374,6 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 156.21) (xy 59.69 156.21)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "087d0ba7-de58-4cb2-8635-9cf7b3c1c5cd")
-	)
-	(wire
-		(pts
 			(xy 116.84 102.87) (xy 116.84 119.38)
 		)
 		(stroke
@@ -2411,26 +2401,6 @@
 			(type default)
 		)
 		(uuid "0c323bc1-d2eb-4f36-90a0-8c7525a7e659")
-	)
-	(wire
-		(pts
-			(xy 45.72 166.37) (xy 59.69 166.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0cb42e21-3edf-4222-a029-e2cb1bf05f4c")
-	)
-	(wire
-		(pts
-			(xy 185.42 130.81) (xy 190.5 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0dd74a53-1c93-49a4-92e6-7dd4a4e74bd2")
 	)
 	(wire
 		(pts
@@ -2561,16 +2531,6 @@
 			(type default)
 		)
 		(uuid "52123ae5-8879-4377-b199-40c285147671")
-	)
-	(wire
-		(pts
-			(xy 185.42 128.27) (xy 190.5 128.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "540cc58b-da01-47da-b1f5-e8deb4473bf1")
 	)
 	(wire
 		(pts
@@ -2724,36 +2684,6 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 161.29) (xy 59.69 161.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9fe9b59f-7983-4dfa-8f54-dd5c60b9c45c")
-	)
-	(wire
-		(pts
-			(xy 68.58 135.89) (xy 72.39 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a49d29b3-f542-40c3-a457-944c80c12e4f")
-	)
-	(wire
-		(pts
-			(xy 44.45 135.89) (xy 50.8 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b041e881-66e7-4eb2-90b1-27803de5dc96")
-	)
-	(wire
-		(pts
 			(xy 151.13 149.86) (xy 151.13 147.32)
 		)
 		(stroke
@@ -2834,16 +2764,6 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 176.53) (xy 59.69 176.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d007c582-c047-4e7d-893f-70d3964bf504")
-	)
-	(wire
-		(pts
 			(xy 139.7 149.86) (xy 146.05 149.86)
 		)
 		(stroke
@@ -2851,16 +2771,6 @@
 			(type default)
 		)
 		(uuid "d35d20b9-47ab-4c62-9651-6fdc0722afa2")
-	)
-	(wire
-		(pts
-			(xy 45.72 171.45) (xy 59.69 171.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d606617d-f2c5-49f4-a149-4312a16e0c91")
 	)
 	(wire
 		(pts
@@ -2991,16 +2901,6 @@
 			(type default)
 		)
 		(uuid "f87a5f20-29c9-437e-a140-2cd645808244")
-	)
-	(wire
-		(pts
-			(xy 24.13 135.89) (xy 29.21 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ffdc9bca-60fd-41d3-b7eb-cfcdb44071fa")
 	)
 	(image
 		(at 229.87 173.99)
@@ -3547,28 +3447,6 @@
 			)
 		)
 	)
-	(global_label "I2S_BCLK"
-		(shape input)
-		(at 59.69 161.29 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "0a6f2e50-a42d-4baf-a4cb-d0ae75d7a5a1")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 71.5047 161.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "SPEAKER_NEG"
 		(shape output)
 		(at 162.56 100.33 0)
@@ -3626,28 +3504,6 @@
 		(uuid "42aef11c-5688-411b-95c1-98de381bcc12")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 103.6948 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "SPEAKER_NEG"
-		(shape input)
-		(at 185.42 130.81 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "52675825-05ef-449f-ab0f-398c1de5a15c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 169.3116 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3725,28 +3581,6 @@
 	)
 	(global_label "I2S_DOUT"
 		(shape input)
-		(at 59.69 171.45 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "80a05e1c-ef43-4885-be28-6c28eb82a4c0")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 71.5652 171.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "I2S_DOUT"
-		(shape input)
 		(at 33.02 96.52 180)
 		(fields_autoplaced yes)
 		(effects
@@ -3764,117 +3598,6 @@
 				)
 				(justify right)
 				(hide yes)
-			)
-		)
-	)
-	(global_label "I2S_LRCLK"
-		(shape input)
-		(at 59.69 166.37 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "cf7edf63-0c67-427b-873c-c1f66b654233")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 72.5328 166.37 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "SPEAKER_POS"
-		(shape input)
-		(at 185.42 128.27 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "eecde2ca-375a-4517-9c9c-06097701ac35")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 169.2511 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 45.72 171.45 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "011fb844-bc87-4a59-a0d3-c5db432cf0b5")
-		(property "Reference" "TP35"
-			(at 42.418 168.91 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 43.6879 168.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 45.72 166.37 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 45.72 166.37 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "test point"
-			(at 45.72 171.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "cf999007-30e9-40a0-904b-28df5865ce05")
-		)
-		(instances
-			(project "Upper_Handset"
-				(path "/4f41f897-5100-4a61-b684-fe8ce7cfbedf"
-					(reference "TP35")
-					(unit 1)
-				)
 			)
 		)
 	)
@@ -4566,7 +4289,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "40 mm dia, 8 ohm, 2W, neodymium, PEI cone, 360 Hz - 5 kHz"
+		(property "Value" "OWR-4007T-32C, 40 mm headphone driver, 36 ohm"
 			(at 200.66 130.8099 0)
 			(effects
 				(font
@@ -5136,445 +4859,6 @@
 		)
 	)
 	(symbol
-		(lib_id "SamacSys_Parts:RC0603FR-07620RL")
-		(at 50.8 135.89 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "47af7918-231c-41c9-8866-89d6d98adb62")
-		(property "Reference" "R42"
-			(at 59.69 129.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "620, 1%, 1/10W"
-			(at 59.69 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "SamacSys_Parts:RESC1608X55N"
-			(at 64.77 232.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.yageo.com/documents/recent/PYu-RC0603_51_RoHS_L_v5.pdf"
-			(at 64.77 332.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-				(hide yes)
-			)
-		)
-		(property "Description" "Thick Film Resistors - SMD 620 OHM 1%"
-			(at 50.8 135.89 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Height" "0.55"
-			(at 64.77 532.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-				(hide yes)
-			)
-		)
-		(property "Mouser Part Number" "603-RC0603FR-07620RL"
-			(at 64.77 632.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-				(hide yes)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Yageo/RC0603FR-07620RL?qs=2cAdsCoAWRGiT0d%2Fv83%2FAQ%3D%3D"
-			(at 64.77 732.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Name" "Yageo Group"
-			(at 64.77 832.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Part_Number" "RC0603FR-07620RL"
-			(at 64.77 932.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "9b8007a3-9c26-4cd3-b53d-8287add3c836")
-		)
-		(pin "1"
-			(uuid "10c36bb3-5576-4bb0-a5a4-4312424dd0af")
-		)
-		(instances
-			(project ""
-				(path "/4f41f897-5100-4a61-b684-fe8ce7cfbedf"
-					(reference "R42")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 45.72 156.21 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "64521b38-5149-48bb-9bad-9cc14f74d38f")
-		(property "Reference" "TP32"
-			(at 42.418 153.67 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 43.6879 153.67 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 45.72 151.13 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 45.72 151.13 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "test point"
-			(at 45.72 156.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "d9308811-90ef-49be-98a4-7ca19466a1f8")
-		)
-		(instances
-			(project ""
-				(path "/4f41f897-5100-4a61-b684-fe8ce7cfbedf"
-					(reference "TP32")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "benco_power:+5V")
-		(at 59.69 156.21 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "663d936a-bc92-4af3-a6f7-ff9f663bb67a")
-		(property "Reference" "#PWR013"
-			(at 59.69 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+5V"
-			(at 59.69 151.13 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 59.69 156.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 59.69 156.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 59.69 156.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "c04a64c2-f2af-4ba1-8c20-501fd4c74e4f")
-		)
-		(instances
-			(project "Upper_Handset"
-				(path "/4f41f897-5100-4a61-b684-fe8ce7cfbedf"
-					(reference "#PWR013")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "SamacSys_Parts:LTST-C190KRKT")
-		(at 44.45 135.89 0)
-		(mirror y)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "6cb90a69-6a96-44e2-8f8e-befeaeaf7aeb")
-		(property "Reference" "LED3"
-			(at 36.83 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "LTST-C190KRKT"
-			(at 36.83 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "SamacSys_Parts:LEDC1608X80N"
-			(at 31.75 229.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://componentsearchengine.com/Datasheets/1/LTST-C190KRKT.pdf"
-			(at 31.75 329.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-				(hide yes)
-			)
-		)
-		(property "Description" "LED,SMD,0603,Red,54mcd,130deg Lite-On LTST-C190KRKT Red LED, 631 nm, 1608 (0603), Rectangle Lens SMD Package"
-			(at 44.45 135.89 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Height" "0.8"
-			(at 31.75 529.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-				(hide yes)
-			)
-		)
-		(property "Mouser Part Number" "859-LTST-C190KRKT"
-			(at 31.75 629.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-				(hide yes)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/LITEON/LTST-C190KRKT?qs=kAD5fFa1n5VY3YYNWPC1Fg%3D%3D"
-			(at 31.75 729.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Name" "Lite-On"
-			(at 31.75 829.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Part_Number" "LTST-C190KRKT"
-			(at 31.75 929.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "094360b0-34e9-43fe-874c-f08c7023806c")
-		)
-		(pin "1"
-			(uuid "51bd592f-28cd-40f1-b6a0-2e298b650a1e")
-		)
-		(instances
-			(project ""
-				(path "/4f41f897-5100-4a61-b684-fe8ce7cfbedf"
-					(reference "LED3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "benco_power:+5V")
-		(at 24.13 135.89 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "7f266625-c859-410f-b24a-b515a3ea18df")
-		(property "Reference" "#PWR010"
-			(at 24.13 139.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+5V"
-			(at 24.13 130.81 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 24.13 135.89 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 24.13 135.89 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 24.13 135.89 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "dc5131f5-3dbb-4924-8ee1-9f0b7291de00")
-		)
-		(instances
-			(project "Upper_Handset"
-				(path "/4f41f897-5100-4a61-b684-fe8ce7cfbedf"
-					(reference "#PWR010")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "benco_power:+5V")
 		(at 17.78 85.09 0)
 		(unit 1)
@@ -5707,72 +4991,6 @@
 		)
 	)
 	(symbol
-		(lib_id "benco_power:GND")
-		(at 59.69 176.53 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "95328df3-cc55-42b8-8cd5-c4dfc6a5c4db")
-		(property "Reference" "#PWR014"
-			(at 59.69 182.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "LGND"
-			(at 59.69 181.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 59.69 176.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 59.69 176.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 59.69 176.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "b144f99f-9cff-4ba5-bf11-b1c888c3fc0c")
-		)
-		(instances
-			(project "Upper_Handset"
-				(path "/4f41f897-5100-4a61-b684-fe8ce7cfbedf"
-					(reference "#PWR014")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 93.98 96.52 90)
 		(unit 1)
@@ -5789,7 +5007,7 @@
 				)
 			)
 		)
-		(property "Value" "DNI"
+		(property "Value" "100k, 1%, 1/10W"
 			(at 94.234 94.234 90)
 			(effects
 				(font
@@ -5824,6 +5042,24 @@
 				(hide yes)
 			)
 		)
+		(property "Mouser Part Number" "603-RC0603FR-07100KL"
+			(at 93.98 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RC0603FR-07100KL"
+			(at 93.98 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "9ba839dc-225c-4470-8d49-770939bf9fde")
 		)
@@ -5834,73 +5070,6 @@
 			(project ""
 				(path "/4f41f897-5100-4a61-b684-fe8ce7cfbedf"
 					(reference "R43")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 45.72 161.29 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "acd62698-f6a7-4467-af7d-398d7b237bfa")
-		(property "Reference" "TP33"
-			(at 42.418 158.75 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 43.6879 158.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 45.72 156.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 45.72 156.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "test point"
-			(at 45.72 161.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a31c6948-3361-4b3b-b0d4-be5c61369bdd")
-		)
-		(instances
-			(project "Upper_Handset"
-				(path "/4f41f897-5100-4a61-b684-fe8ce7cfbedf"
-					(reference "TP33")
 					(unit 1)
 				)
 			)
@@ -5967,139 +5136,6 @@
 			(project "Upper_Handset"
 				(path "/4f41f897-5100-4a61-b684-fe8ce7cfbedf"
 					(reference "#PWR08")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "benco_power:GND")
-		(at 72.39 135.89 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "ce37f1a8-1478-4a71-8292-0b6e24552f6e")
-		(property "Reference" "#PWR09"
-			(at 72.39 142.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "LGND"
-			(at 72.39 140.97 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 72.39 135.89 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 72.39 135.89 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 72.39 135.89 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "5af9a517-5a06-4365-a1e5-b2ec49118080")
-		)
-		(instances
-			(project "Upper_Handset"
-				(path "/4f41f897-5100-4a61-b684-fe8ce7cfbedf"
-					(reference "#PWR09")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 45.72 176.53 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "ef4b60e7-c050-4ab8-8733-d73f5fbef423")
-		(property "Reference" "TP36"
-			(at 42.418 173.99 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 43.6879 173.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 45.72 171.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 45.72 171.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "test point"
-			(at 45.72 176.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "54b46d0e-cfa1-4767-b392-e3ef3e184366")
-		)
-		(instances
-			(project "Upper_Handset"
-				(path "/4f41f897-5100-4a61-b684-fe8ce7cfbedf"
-					(reference "TP36")
 					(unit 1)
 				)
 			)
@@ -6237,36 +5273,189 @@
 			)
 		)
 	)
+	(global_label "SPEAKER_NEG"
+		(shape input)
+		(at 168.91 130.81 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "52675825-05ef-449f-ab0f-398c1de5a15c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 152.8016 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "SPEAKER_POS"
+		(shape input)
+		(at 168.91 120.65 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "eecde2ca-375a-4517-9c9c-06097701ac35")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 152.7411 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 168.91 120.65) (xy 171.45 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af6d7d27-3c17-45f9-9fa4-a603a5373329")
+	)
+	(wire
+		(pts
+			(xy 179.07 120.65) (xy 182.88 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0aa035bf-7007-49ad-8d8e-7253a4368901")
+	)
+	(wire
+		(pts
+			(xy 182.88 120.65) (xy 187.96 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe3d177e-3a56-4a66-a404-5086375bb869")
+	)
+	(wire
+		(pts
+			(xy 187.96 120.65) (xy 187.96 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b4040c9-fe8d-42d0-ab81-8425cc074beb")
+	)
+	(wire
+		(pts
+			(xy 187.96 128.27) (xy 190.5 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b143f996-cec3-47bc-9734-0022f7651b85")
+	)
+	(wire
+		(pts
+			(xy 182.88 120.65) (xy 182.88 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "720e7f71-758e-4457-9bc1-0b48884b04c7")
+	)
+	(wire
+		(pts
+			(xy 182.88 129.54) (xy 182.88 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "100f3b66-165d-4e47-a30c-67d87897e9c4")
+	)
+	(wire
+		(pts
+			(xy 168.91 130.81) (xy 182.88 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3478788-7103-401c-be26-ed549ca04e4e")
+	)
+	(wire
+		(pts
+			(xy 182.88 130.81) (xy 190.5 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "911e5244-5d74-4122-86a3-124598762779")
+	)
+	(junction
+		(at 182.88 120.65)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "91bd4b68-b7ac-405d-b186-aff866b23968")
+	)
+	(junction
+		(at 182.88 130.81)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "399fb95c-f5c5-4e90-867a-1f6c5851cfc2")
+	)
+	(label "EAR_POS"
+		(at 187.96 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "812f4c57-beb3-41c8-9bd1-e337ea036e41")
+	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 45.72 166.37 90)
+		(lib_id "Device:R")
+		(at 175.26 120.65 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "fc1d59ee-1096-4eff-be0a-e70a921c00ee")
-		(property "Reference" "TP34"
-			(at 42.418 163.83 90)
+		(uuid "685abdca-94c2-49c3-9d6d-b4e634cb73e6")
+		(property "Reference" "R45"
+			(at 175.26 116.2 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 43.6879 163.83 0)
+		(property "Value" "330, 1%, 1/8W"
+			(at 175.26 118.3 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
-				(hide yes)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 45.72 161.29 0)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 175.26 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6275,7 +5464,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 45.72 161.29 0)
+			(at 175.26 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6283,8 +5472,26 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "test point"
-			(at 45.72 166.37 0)
+		(property "Description" "Resistor"
+			(at 175.26 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0805FR-07330RL"
+			(at 175.26 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RC0805FR-07330RL"
+			(at 175.26 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6293,16 +5500,115 @@
 			)
 		)
 		(pin "1"
-			(uuid "c0b0e547-464f-454f-b4e8-f781ebb32ee2")
+			(uuid "52d5b1fc-83ff-47d9-8d9e-2d5cb518fe63")
+		)
+		(pin "2"
+			(uuid "d4fd1f4f-155b-4505-9484-0f8a51991013")
 		)
 		(instances
 			(project "Upper_Handset"
 				(path "/4f41f897-5100-4a61-b684-fe8ce7cfbedf"
-					(reference "TP34")
+					(reference "R45")
 					(unit 1)
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 182.88 125.73 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e195c24b-513c-4b49-92d0-4d4c16048c97")
+		(property "Reference" "R46"
+			(at 174.2 124.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10, 1%, 1/8W"
+			(at 174.2 127.0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 182.88 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 182.88 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 182.88 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0805FR-0710RL"
+			(at 182.88 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RC0805FR-0710RL"
+			(at 182.88 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3ca63b8c-85f0-45f1-8f0a-f51f21ef65a1")
+		)
+		(pin "2"
+			(uuid "140cad8d-fa47-4c9c-b561-0323693cd070")
+		)
+		(instances
+			(project "Upper_Handset"
+				(path "/4f41f897-5100-4a61-b684-fe8ce7cfbedf"
+					(reference "R46")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "R45 and R46 LIMIT THE EARPIECE LOUDNESS. DO NOT BYPASS.\nWithout them the headphone driver could reach about 137 dB\nat the ear. With them, and R43 = 100K (3 dB), about 104 dB.\nToo quiet? Lower R45 in small steps."
+		(exclude_from_sim no)
+		(at 180.34 139.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "e7708514-c536-44bf-b6f2-61f0d857ec41")
 	)
 	(sheet_instances
 		(path "/"

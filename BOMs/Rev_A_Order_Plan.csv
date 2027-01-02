@@ -41,11 +41,12 @@ U20 U21,IR2104STRPBF,2,2,2,4,6,1.82,June order
 Hook sensor,GP1A57HRJ00F,1,1,1,2,3,3.09,June order
 U32 amp,MAX98357AETE+T,1,0,2,3,4,3.99,"Newark live, not counted"
 U33,MCP1700T-3302E/TT,1,0,2,3,4,0.51,"Newark live, not counted"
-LS1 speaker,CMS-4049-28S,1,0,2,3,4,4.48,"June order, not counted"
+LS1 headphone driver,OWR-4007T-32C,1,0,2,3,4,3.50,"DigiKey, rough guess ($2 to $5)"
+R45 earpiece series,RC0805FR-07330RL,1,0,2,3,4,0.10,guess
+R46 earpiece shunt,RC0805FR-0710RL,1,0,2,3,4,0.10,guess
 J30 top-entry RJ45,SS-74301-001,1,0,2,3,4,3.74,Newark live
 J31 J32,S5B-PH-K-S(LF)(SN),2,0,4,6,8,0.17,"Newark live, not counted"
 1M 0603,RC0603FR-071ML,1,0,10,10,10,0.02,"June order, not counted"
-Earpiece series resistor,to be chosen,1,0,2,3,4,0.10,guess
 Mating plugs and crimps,JST XH and PH housings,1,0,2,3,4,4.00,guess
 U31 mic,Adafruit 6049,1,6,0,0,0,4.95,old BOM
 M1 HV module,NCH8200HV,1,2,0,1,2,24.99,Omnixie site

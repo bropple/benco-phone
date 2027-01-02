@@ -3,19 +3,19 @@
     "GenerationSoftware": {
       "Vendor": "KiCad",
       "Application": "Pcbnew",
-      "Version": "9.0.1"
+      "Version": "10.0.9"
     },
-    "CreationDate": "2026-06-26T21:01:25-07:00"
+    "CreationDate": "2026-12-27T21:46:19-07:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "Upper_Handset",
       "GUID": "55707065-725f-4486-916e-647365742e6b",
-      "Revision": "rev?"
+      "Revision": "A"
     },
     "Size": {
-      "X": 40.05,
-      "Y": 40.05
+      "X": 21.6,
+      "Y": 23.3
     },
     "LayerNumber": 2,
     "BoardThickness": 1.581,
@@ -24,12 +24,12 @@
   "DesignRules": [
     {
       "Layers": "Outer",
-      "PadToPad": 0.2,
-      "PadToTrack": 0.2,
-      "TrackToTrack": 0.2,
+      "PadToPad": 0.15,
+      "PadToTrack": 0.15,
+      "TrackToTrack": 0.15,
       "MinLineWidth": 0.2,
-      "TrackToRegion": 0.5,
-      "RegionToRegion": 0.5
+      "TrackToRegion": 0.3,
+      "RegionToRegion": 0.3
     }
   ],
   "FilesAttributes": [
